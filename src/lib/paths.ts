@@ -1,3 +1,4 @@
+import { getGuide } from "./playbooks";
 import pathsData from "@/data/paths.json";
 import skillsData from "@/data/skills.json";
 import promptsData from "@/data/prompts.json";
@@ -5,7 +6,7 @@ import termsData from "@/data/terms.json";
 import explainersData from "@/data/explainers.json";
 import coursesData from "@/data/courses.json";
 
-export type AssetType = "course" | "chapter" | "prompt" | "skill" | "term" | "style" | "explainer";
+export type AssetType = "course" | "chapter" | "prompt" | "skill" | "term" | "style" | "explainer" | "guide";
 
 export type AssetRef = {
   type: AssetType;
@@ -33,7 +34,6 @@ export type PathEntry = {
   duration: string;
   steps: PathStep[];
   finish: string[];
-  next?: string;
 };
 
 export type ResolvedAsset = {
@@ -77,7 +77,8 @@ const TYPE_LABELS: Record<AssetType, string> = {
   skill: "技能",
   term: "概念",
   style: "风格",
-  explainer: "专题",
+  explainer: "案例",
+  guide: "指南",
 };
 
 function cleanTitle(title?: string): string {
@@ -124,6 +125,13 @@ export function resolveAsset(asset: AssetRef): ResolvedAsset | null {
       if (!term) return null;
       title = term.en ? `${term.name} · ${term.en}` : term.name;
       href = `/${asset.id}`;
+      break;
+    }
+    case "guide": {
+      const guide = getGuide(asset.id);
+      if (!guide) return null;
+      title = guide.title;
+      href = `/playbooks/${asset.id}`;
       break;
     }
     case "explainer": {
@@ -174,21 +182,6 @@ export function pathById(id: string): PathEntry | undefined {
   return PATHS.find((p) => p.id === id);
 }
 
-export function nextPath(path: PathEntry): PathEntry | undefined {
-  return path.next ? pathById(path.next) : undefined;
-}
-
-export function assetGroups(assets: ResolvedAsset[]) {
-  const order: AssetType[] = ["course", "chapter", "prompt", "skill", "term", "style", "explainer"];
-  return order
-    .map((type) => ({
-      type,
-      label: TYPE_LABELS[type],
-      items: assets.filter((a) => a.type === type),
-    }))
-    .filter((g) => g.items.length > 0);
-}
-
 export type CourseEntry = { id: string; title: string; chapters: number; href: string };
 
 /** 全部课程及章数；「课程」已从菜单收进路径，这里给路径页挂教材入口用 */
@@ -203,17 +196,4 @@ export function courseList(): CourseEntry[] {
       chapters: chapterKeys.filter((k) => k.startsWith(`${id}/`)).length,
       href: `/courses/${id}`,
     }));
-}
-
-/** 这门课在这条路径里被当成教材引进来了吗 */
-export function pathCourses(resolved: { assets: ResolvedAsset[] }): (CourseEntry & { usedChapters: number })[] {
-  const out: (CourseEntry & { usedChapters: number })[] = [];
-  for (const c of courseList()) {
-    if (!resolved.assets.some((a) => a.type === "course" && a.href === c.href)) continue;
-    out.push({
-      ...c,
-      usedChapters: resolved.assets.filter((a) => a.type === "chapter" && a.href.startsWith(`/courses/${c.id}/`)).length,
-    });
-  }
-  return out;
 }

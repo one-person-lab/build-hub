@@ -1,6 +1,6 @@
 {
   "title": "技能库",
-  "subtitle": "精选市面主流、真正好用的 Agent Skills，按用途分类。每个技能都附一键复制的安装命令。",
+  "subtitle": "按用途查找 Agent Skills，查看用法和安装命令。",
   "categories": [
     {
       "key": "meta",
@@ -393,7 +393,7 @@
           "id": "frontend-design",
           "name": "frontend-design",
           "category": "design",
-          "tagline": "治 AI 生成 UI「模板脸」的官方药方",
+          "tagline": "为页面确定视觉方向、排版和交互细节",
           "overview": "Anthropic 官方前端设计技能：要求 Agent 写 UI 时确立独特的视觉风格、大胆的字体排印、克制的动效和高质量信息密度，专治那种一眼「AI 做的」的页面。",
           "features": [
             "拒绝千篇一律的「默认 Tailwind 脸」",
@@ -429,7 +429,7 @@
           "id": "web-design-guidelines",
           "name": "web-design-guidelines",
           "category": "design",
-          "tagline": "给界面做体检的设计规范清单",
+          "tagline": "按清单检查界面的可访问性和交互",
           "overview": "Vercel 团队的界面规范技能：把间距、层级、表单、无障碍、交互状态等最佳实践写成上百条可执行规则，Agent 可以按清单逐条审计现有 UI，输出具体可改的问题列表。",
           "features": [
             "上百条可执行的界面设计规则",
@@ -463,7 +463,7 @@
           "id": "vercel-react-best-practices",
           "name": "vercel-react-best-practices",
           "category": "design",
-          "tagline": "把 React 性能规范写进 Agent 的肌肉记忆",
+          "tagline": "检查 React 渲染、数据请求和包体积",
           "overview": "Vercel 团队维护的 React / Next.js 性能与代码质量最佳实践。Agent 写代码时自动遵循：从 Server Component 边界划分到避免无谓重渲染，相当于给 AI 配了一位 React 核心团队出身 code reviewer。",
           "features": [
             "RSC / Client Component 边界决策规则",
@@ -493,7 +493,7 @@
           "id": "impeccable",
           "name": "impeccable",
           "category": "design",
-          "tagline": "把 UI 从「能用」打磨到「高级」的临门一脚",
+          "tagline": "检查并调整界面的排版、间距和状态",
           "overview": "skills.sh 上最火的 UI 打磨技能：专治专业与业余之间最后 5% 的差距——间距节奏、字号层级、阴影圆角、对齐和 hover 反馈这类细节。让 Agent 执行「做得更贵一点」时不再瞎猜，而是按清单逐项到位。",
           "features": [
             "间距、字阶、阴影、圆角等视觉打磨清单化",

@@ -568,10 +568,16 @@ export default function IcePanelDiagram({ spec }: { spec: DiagramSpec }) {
     });
   }, [spec.vb.w, spec.vb.h]);
 
-  const onWheel = useCallback((e: React.WheelEvent) => {
-    if (!e.ctrlKey && !e.metaKey) return;
-    e.preventDefault();
-    zoom(e.deltaY > 0 ? 1.12 : 0.89);
+  useEffect(() => {
+    const el = svgRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      zoom(e.deltaY > 0 ? 1.12 : 0.89);
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
   }, [zoom]);
 
   const onPointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
@@ -651,7 +657,6 @@ export default function IcePanelDiagram({ spec }: { spec: DiagramSpec }) {
         viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
         role="img"
         aria-label={spec.title}
-        onWheel={onWheel}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}

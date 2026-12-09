@@ -1,16 +1,37 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ArchitectureIndex } from "@/components/ArchitectureView";
+import explainers from "@/data/explainers.json";
+import { BOOKS, DRONE_BOOK_ID } from "@/lib/drone-book";
 
 export const metadata: Metadata = {
-  title: "架构｜BuildHub · 把系统画出来，讲清楚",
-  description:
-    "平台架构案例列表：每个平台一整套图——产品功能架构、核心业务流程、系统总体架构、核心技术架构、核心交互时序、系统部署架构，全部可交互。",
-  openGraph: {
-    title: "架构｜BuildHub",
-    description: "每个平台一整套能交互的架构图，从产品功能到部署。",
-  },
+  title: "架构与案例｜BuildHub",
+  description: "查看平台架构图、关键请求链路和实现取舍。",
 };
 
 export default function ArchitecturePage() {
-  return <ArchitectureIndex />;
+  const droneBook = BOOKS[DRONE_BOOK_ID];
+
+  return (
+    <ArchitectureIndex>
+      <section className="cat-section arc-case-section" id="case-studies">
+        <h2 className="cat-title">项目案例</h2>
+        <ul className="arc-case-list">
+          <li>
+            <h3>{droneBook.title}</h3>
+            <p>同一个系列，从资料问答到 Copilot。手册按专题解释实现。</p>
+            <ul>
+              <li><Link href="/explains/drone-qa-assistant">资料问答助手</Link></li>
+              <li><Link href="/explains/drone-copilot">Copilot 架构与请求链路</Link></li>
+              <li><Link href={`/explains/${DRONE_BOOK_ID}`}>实现手册</Link></li>
+            </ul>
+          </li>
+          <li>
+            <h3><Link href="/explains/qiankun-data-platform">乾坤数据平台</Link></h3>
+            <p>{explainers["qiankun-data-platform"].oneLiner}</p>
+          </li>
+        </ul>
+      </section>
+    </ArchitectureIndex>
+  );
 }

@@ -1,6 +1,6 @@
 {
   "title": "产品图鉴",
-  "subtitle": "网站、桌面工具、App 和开源项目：只讲好在哪、适合谁。",
+  "subtitle": "查找网站、桌面工具、App 和开源项目，了解它们的用途和适用场景。",
   "categories": [
     {
       "key": "ai",
@@ -75,16 +75,15 @@
           "name": "BuildHub",
           "category": "ai",
           "type": "web",
-          "tagline": "Vibe Coding 术语图鉴，看懂了再动手",
-          "overview": "BuildHub 就是本站自己：用大白话加可交互示例讲清前端、后端、产品、AI、Git 的高频术语，配套练习、技能库、提示词与产品图鉴。为「想用 AI 做产品，却被黑话挡在门外」的人而做。",
+          "tagline": "面向 AI 开发者的术语、界面参考和项目路径",
+          "overview": "从软件术语查起，也可以跟着建站路径完成需求、设计、实现和部署。站内提供提示词、交互示例和可安装的 BuildHub Skill。",
           "highlights": [
-            "每个术语配一个能直接在页面上玩的交互示例",
-            "中英双语整站，切换无门槛",
-            "技能库条目全部带验证过的安装命令，看完即用",
-            "整站开源，从术语到代码都可参与共建"
+            "常见软件概念的释义和示例",
+            "从需求到部署的建站路径",
+            "可安装的术语 Skill 和项目材料导出"
           ],
-          "bestFor": "被专业术语劝退过、又想认真用 AI 做点东西的人。",
-          "pricing": "完全免费，开源",
+          "bestFor": "第一次用 AI 做网站，或在开发中需要查术语和例子的人。",
+          "pricing": "站内阅读免费，离线包和进阶导出需 PRO",
           "platform": "Web",
           "url": "https://github.com/one-person-lab/build-hub",
           "logo": "/assets/buildhub-mark.png",
@@ -258,15 +257,14 @@
           "name": "Linear",
           "category": "productivity",
           "type": "both",
-          "tagline": "项目管理工具里的「品味」担当",
-          "overview": "极快的键盘操作、克制的界面、自带方法论的迭代流程——Linear 让 issue 管理从「不得不填的表单」变成一种享受，很多产品团队甚至把它的设计当作品味基准来研究。",
+          "tagline": "管理研发任务、迭代周期和项目路线图",
+          "overview": "用 Issue 跟踪单项任务，用 Cycle 组织一个迭代周期，再用 Project 汇总进度。体验时可以比较键盘和鼠标创建、分派、关闭任务各要几步。",
           "highlights": [
-            "秒级响应 + 全键盘流，工具不再拖慢思考",
-            "Cycles、Roadmap 把现代研发方法论直接固化进产品",
-            "Git 分支状态自动同步，代码与任务不断线",
-            "界面与动效克制精准，是 UI 教科书级别的存在"
+            "用键盘创建、搜索和修改 Issue",
+            "按迭代周期安排任务",
+            "把代码变更关联到 Issue"
           ],
-          "bestFor": "重视效率与审美的产品、研发团队；也想看看「好软件」长什么样。",
+          "bestFor": "需要管理研发任务和迭代进度的团队。",
           "pricing": "小团队免费，按成员数付费",
           "platform": "Web / macOS / iOS",
           "url": "https://linear.app",
@@ -279,15 +277,14 @@
           "name": "Raycast",
           "category": "productivity",
           "type": "app",
-          "tagline": "你 Mac 的第二大脑",
-          "overview": "替代 Spotlight 的启动器：一条命令呼出一切——窗口管理、剪贴板历史、QuickLinks，还有连接 GitHub、Notion、日历的扩展商店，AI 命令可以处理任意选中文字。用上之后很难回得去。",
+          "tagline": "用键盘启动应用、切换窗口和查剪贴板",
+          "overview": "在同一命令面板里搜索应用、打开常用链接、管理窗口和查找剪贴板历史。经常重复的操作可以绑定快捷键。",
           "highlights": [
-            "一个命令面板接管全系统操作，手指不离键盘",
-            "AI 常驻：选中任意文本即可问、译、改写",
-            "扩展商店覆盖常用 SaaS，商店本身由社区共建",
-            "Snippets、窗口布局等小功能单独看都是精品"
+            "搜索应用和扩展命令",
+            "查找剪贴板历史",
+            "设置常用链接和文本片段"
           ],
-          "bestFor": "所有想在 Mac 上把键盘效率拉满的人。",
+          "bestFor": "习惯通过快捷键切换应用和执行重复操作的人。",
           "pricing": "基础功能免费，Pro 付费",
           "platform": "macOS",
           "url": "https://www.raycast.com",
@@ -375,15 +372,13 @@
           "name": "Radio Garden",
           "category": "inspiration",
           "type": "web",
-          "tagline": "转动地球仪，听地球任何角落的电台",
-          "overview": "把全球数千个电台的实时直播流铺在 3D 地球上，转到哪听到哪。技术上并不神秘，但「呈现方式」本身就是产品——它是「数据可视化如何制造魔法」的最佳案例之一。",
+          "tagline": "在 3D 地球仪上选择并收听电台",
+          "overview": "转动地图找到城市，再选一个电台播放。地图位置和正在收听的电台共同回答两个问题：我在哪，以及我在听什么。",
           "highlights": [
-            "3D 地球 + 声音的空间化交互，旋转的瞬间就打动用户",
-            "内容是全球实时电台，永远不重样",
-            "网页打开即玩，零安装零门槛",
-            "示范了「同一份数据，换一种呈现就是新品类」"
+            "把电台按地理位置显示在地图上",
+            "转动地球仪探索城市并切换电台"
           ],
-          "bestFor": "想做「有惊喜感」产品的人去看交互，其他人拿它当睡前电台。",
+          "bestFor": "正在设计地图浏览、附近地点或按地理位置探索内容的人。",
           "pricing": "免费",
           "platform": "Web",
           "url": "https://radio.garden",
@@ -402,7 +397,7 @@
           "name": "AppFlowy",
           "category": "opensource",
           "type": "app",
-          "tagline": "最知名的开源 Notion 替代品",
+          "tagline": "支持自托管的开源文档与数据库工作区",
           "overview": "AppFlowy 用 Flutter + Rust 打造，定位是「数据归你自己」的 AI 协作工作区：文档、Grid/Board/Calendar 三种数据库视图、团队空间一应俱全，默认全部存在本地，不联网也能完整使用。需要同步与协作时，可以自建 AppFlowy Cloud，也可以用官方托管。",
           "highlights": [
             "本地优先：内容默认存在自己的设备上，不依赖厂商服务器",

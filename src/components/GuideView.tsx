@@ -10,7 +10,7 @@ import "./GuideView.css";
 const UI = {
   kind: "实践指南",
   verified: "最后核对",
-  back: "全部手册",
+  back: "参考资料",
   copy: "复制全文",
   copied: "已复制",
   copyFail: "复制失败",
@@ -201,7 +201,7 @@ export default function GuideView({ data }: { data: Guide }) {
           <header className="gd-head">
             <div className="gd-head-top">
               <p className="gd-kicker">{UI.kind}</p>
-              <Link className="gd-chip" href="/playbooks" title="返回手册列表">
+              <Link className="gd-chip" href="/paths#references" title="返回参考资料">
                 <svg className="ui-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M19 12H5m6-6-6 6 6 6" />
                 </svg>

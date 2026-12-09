@@ -1100,11 +1100,11 @@ export default function ExplainerView({ data }: { data: Explainer }) {
             <div className="exp-hero-top">
               <p className="exp-eyebrow">专题 · Deep Dive</p>
               <div className="exp-corner">
-                <Link className="exp-chip exp-back" href="/explains" title="返回专题列表">
+                <Link className="exp-chip exp-back" href="/architecture#case-studies" title="返回架构案例">
                   <svg className="ui-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path d="M19 12H5m6-6-6 6 6 6" />
                   </svg>
-                  全部专题
+                  架构案例
                 </Link>
                 {data.demo && (
                   <Link className="exp-chip exp-demo" href={data.demo} title="打开这套架构的交互原型">

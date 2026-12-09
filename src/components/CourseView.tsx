@@ -8,7 +8,6 @@ import TermBody, { type Term } from "./TermBody";
 type ListPage = { title: string; kind: "list"; mainHtml: string };
 type ReaderChapter = { title: string; kind: "reader"; readerHtml: string };
 type CoursesData = {
-  index: ListPage;
   "product-website": ListPage;
   "git-workflow": ListPage;
   chapters: Record<string, ReaderChapter>;
@@ -21,7 +20,7 @@ const TERM_BY_SLUG = new Map(TERMS.map((t) => [t.slug, t]));
 const MIN_SHARE = 29;
 const MAX_SHARE = 77;
 
-/** /courses 与 /courses/{course} 这类纯目录页：整段 HTML 直出 */
+/** 单门课程的章节目录。 */
 export function CourseListMain({ pageKey }: { pageKey: string }) {
   useEffect(() => {
     const shell = document.querySelector(".site-shell");

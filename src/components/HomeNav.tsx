@@ -19,7 +19,6 @@ type Counts = {
   prompts: number;
   skills: number;
   products: number;
-  playbooks: number;
 };
 
 type NavItem = {
@@ -50,9 +49,7 @@ function getNav(locale: Locale, counts?: Counts): NavItem[] {
             { label: "提示词", href: "/prompts", note: c ? `${c.prompts} 条` : undefined },
             { label: "设计", href: "/design", note: c ? `${c.styles} 个界面参考` : undefined },
             { label: "动效", href: "/distill", note: "能玩的交互" },
-            { label: "专题", href: "/explains", note: "深度长文" },
-            { label: "手册", href: "/playbooks", note: c ? `${c.playbooks} 本` : undefined },
-            { label: "路径", href: "/paths" },
+            { label: "项目路径", href: "/paths" },
           ],
         },
         {
@@ -60,7 +57,6 @@ function getNav(locale: Locale, counts?: Counts): NavItem[] {
           items: [
             { label: "BuildHub Skill", href: "/buildhub-skill", note: "装进 AI 工具" },
             { label: "练习", href: "/practice", note: "动手做" },
-            { label: "AI Slop", href: "/anti-ai-flavor", note: "识别与修改" },
           ],
         },
       ]

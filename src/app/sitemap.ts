@@ -110,9 +110,6 @@ function zh(): MetadataRoute.Sitemap {
     ...entries("/architecture", ARCHITECTURE_PLATFORMS.map((p) => p.id)),
     { url: `${SITE_URL}/engineering`, lastModified: new Date() },
     ...entries("/engineering", ENGINEERING_PRACTICES.map((p) => p.id)),
-    { url: `${SITE_URL}/explains`, lastModified: new Date() },
-    { url: `${SITE_URL}/playbooks`, lastModified: new Date() },
-    { url: `${SITE_URL}/courses`, lastModified: new Date() },
     { url: `${SITE_URL}/paths`, lastModified: new Date() },
     ...entries(
       "/paths",

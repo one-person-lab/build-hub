@@ -106,7 +106,7 @@ export default function BookChapter({
 
           <header className="book-chapter-head">
             <nav className="book-crumb" aria-label="面包屑">
-              <Link href="/explains">专题</Link>
+              <Link href="/architecture#case-studies">架构案例</Link>
               <span>/</span>
               <Link href={`/explains/${bookId}`}>{book.title}</Link>
             </nav>

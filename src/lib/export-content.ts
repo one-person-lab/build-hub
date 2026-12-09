@@ -589,8 +589,6 @@ function agentKitMarkdown(locale: Locale): string {
   const icons = iconStyles(locale);
   const pathTasks: Record<string, [string, string]> = {
     "first-website": ["上线第一个官网", "Ship the first product site"],
-    "agent-workflow": ["让 AI 按流程干活", "Give the agent a workflow"],
-    "ui-quality": ["让界面有质感", "Raise UI quality"],
     "first-ai-app": ["上线第一个 AI 应用", "Ship the first AI app"],
   };
   const prompts = (PROMPTS[locale] ?? PROMPTS.zh) as AnyRecord[];

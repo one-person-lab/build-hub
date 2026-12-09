@@ -8,7 +8,6 @@ import zhSkills from "@/data/skills.json";
 import enSkills from "@/data/en-skills.json";
 import zhTerms from "@/data/terms.json";
 import enTerms from "@/data/en-terms.json";
-import playbooks from "@/data/playbooks.json";
 import pathsData from "@/data/paths.json";
 
 type Locale = "zh" | "en";
@@ -18,7 +17,6 @@ type RawTerm = {
   name: string;
   en?: string;
   tagline?: string;
-  quote?: string;
   demoHtml?: string;
   demoClass?: string;
 };
@@ -68,11 +66,10 @@ const SHOWCASE_PICKS = [
   { zone: "technology", slug: "terminal" },
   { zone: "ai", slug: "vibe-coding" },
   { zone: "git", slug: "branch" },
-  { zone: "design", slug: "style-journal-cards" },
+  { zone: "design", slug: "style-minimal" },
 ];
 
 const STYLE_PICKS = [
-  "style-journal-cards",
   "style-paywall",
   "style-minimal",
   "style-apple",
@@ -85,21 +82,8 @@ const STYLE_PICKS = [
 const HERO_SHOTS = [
   "style-apple",
   "style-notion",
-  "style-journal-cards",
   "style-brutalism",
   "style-glass",
-];
-
-const QUOTE_PICKS = [
-  "frontend",
-  "deployment",
-  "token",
-  "terminal",
-  "https",
-  "context-window",
-  "data-validation",
-  "react",
-  "ai-agent",
 ];
 
 function uniqueTerms(catalogs: RawCatalog[]): RawTerm[] {
@@ -123,12 +107,6 @@ function buildLocale(locale: Locale) {
   const base = locale === "en" ? "/en" : "";
   const terms = uniqueTerms(catalogs);
   const termBySlug = new Map(terms.map((t) => [t.slug, t]));
-  const zoneBySlug = new Map<string, string>();
-  for (const c of catalogs) {
-    for (const g of c.groups) {
-      for (const t of g.terms ?? []) zoneBySlug.set(t.slug, c.key);
-    }
-  }
   const allTerms = terms;
 
   const designTerms = catalogs
@@ -156,7 +134,6 @@ function buildLocale(locale: Locale) {
     skills: skills.categories.reduce((n, c) => n + (c.skills?.length ?? 0), 0),
     products: products.categories.reduce((n, c) => n + c.products.length, 0),
     paths: pathsData.paths.length,
-    playbooks: Object.keys(playbooks).length,
     motion: catalogs.find((c) => c.key === "motion")?.groups.flatMap((g) => g.terms).length ?? 0,
     dictZh: zhTerms.length,
     dictEn: enTerms.length,
@@ -189,22 +166,6 @@ function buildLocale(locale: Locale) {
     return t ? toCard(t, "design") : null;
   }).filter((x): x is NonNullable<typeof x> => Boolean(x));
 
-  const fullTerms = (locale === "en" ? enTerms : zhTerms) as unknown as RawTerm[];
-  const fullBySlug = new Map(fullTerms.map((t) => [t.slug, t]));
-  const quotes = QUOTE_PICKS.map((slug) => {
-    const t = fullBySlug.get(slug);
-    const zone = zoneBySlug.get(slug) ?? "frontend";
-    if (!t?.quote) return null;
-    return {
-      quote: t.quote,
-      name: t.name,
-      en: t.en ?? "",
-      zoneLabel: labels[zone] ?? zone,
-      href: `${base}/${slug}`,
-      initial: (labels[zone] ?? zone).slice(0, 1),
-    };
-  }).filter((x): x is NonNullable<typeof x> => Boolean(x));
-
   const zoneChips = catalogs
     .filter((c) => labels[c.key])
     .map((c) => ({
@@ -213,7 +174,7 @@ function buildLocale(locale: Locale) {
       count: c.groups.flatMap((g) => g.terms).length,
     }));
 
-  return { counts, showcase, styles, heroShots, quotes, zoneChips, labels, base };
+  return { counts, showcase, styles, heroShots, zoneChips, base };
 }
 
 const CACHE = new Map<Locale, ReturnType<typeof buildLocale>>();

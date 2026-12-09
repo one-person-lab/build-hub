@@ -53,10 +53,9 @@ const COPY = {
       {
         title: "学习",
         links: [
-          { label: "路径", href: "/paths" },
+          { label: "项目路径", href: "/paths" },
           { label: "提示词", href: "/prompts" },
           { label: "技能", href: "/skills" },
-          { label: "手册", href: "/playbooks" },
           { label: "练习", href: "/practice" },
         ],
       },
@@ -64,10 +63,9 @@ const COPY = {
         title: "资源",
         links: [
           { label: "动效", href: "/distill" },
-          { label: "专题", href: "/explains" },
+          { label: "架构与案例", href: "/architecture" },
           { label: "更新日志", href: "/changelog" },
           { label: "BuildHub Skill", href: "/buildhub-skill" },
-          { label: "AI Slop", href: "/anti-ai-flavor" },
         ],
       },
       {
@@ -113,7 +111,6 @@ const COPY = {
           { label: "Motion", href: "/en/distill" },
           { label: "Practice", href: "/en/practice" },
           { label: "BuildHub Skill", href: "/en/buildhub-skill" },
-          { label: "AI Slop", href: "/en/anti-ai-flavor" },
         ],
       },
       {

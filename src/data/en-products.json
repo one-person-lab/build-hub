@@ -1,6 +1,6 @@
 {
   "title": "Showcase",
-  "subtitle": "Websites, desktop tools, apps and open-source projects: why they are good and who they fit.",
+  "subtitle": "Browse websites, desktop tools, apps, and open-source projects by use case.",
   "categories": [
     {
       "key": "ai",
@@ -75,16 +75,15 @@
           "name": "BuildHub",
           "category": "ai",
           "type": "web",
-          "tagline": "The Vibe Coding field guide — learn the words, then build",
-          "overview": "BuildHub is this very site: high-frequency frontend, backend, product, AI and Git jargon explained in plain language with interactive examples, plus practice, a skill library, prompts and this showcase. Made for people who want to build with AI but keep getting stopped by the vocabulary.",
+          "tagline": "A glossary, UI references, and project paths for building with AI",
+          "overview": "Look up software terms or follow a project path from planning and design to deployment. BuildHub also offers prompts, interactive examples, and an installable terminology skill.",
           "highlights": [
-            "Every term ships with a live example you can play with on the page",
-            "Fully bilingual zh/en site with one-click switching",
-            "Skill entries carry verified install commands — read it, run it",
-            "Open source end to end: terms and code welcome contributions"
+            "Definitions and examples for common software concepts",
+            "A website path from requirements to deployment",
+            "An installable terminology skill and project exports"
           ],
-          "bestFor": "Anyone who was once scared off by jargon yet seriously wants to build things with AI.",
-          "pricing": "Free & open source",
+          "bestFor": "People building their first site with AI or looking up terms and examples while working.",
+          "pricing": "Free to read. Offline packs and advanced exports require PRO.",
           "platform": "Web",
           "url": "https://github.com/one-person-lab/build-hub",
           "logo": "/assets/buildhub-mark.png",
@@ -258,15 +257,14 @@
           "name": "Linear",
           "category": "productivity",
           "type": "both",
-          "tagline": "The taste-maker among project management tools",
-          "overview": "Blazing keyboard-driven operation, restrained UI and a workflow with opinions baked in — Linear turned issue tracking from an obligatory form into something pleasurable. Many teams study it as a benchmark of software taste.",
+          "tagline": "Track issues, development cycles, and project roadmaps",
+          "overview": "Track a task as an issue, schedule it in a cycle, and group related work in a project. To study the interaction, compare how many steps it takes to create, assign, and close an issue with a keyboard and a mouse.",
           "highlights": [
-            "Sub-second responses and a full keyboard flow that never blocks thinking",
-            "Cycles and Roadmaps encode modern engineering process into the product",
-            "Git branch status syncs automatically — code and tasks stay connected",
-            "Restraint in UI and motion at textbook level"
+            "Create, find, and edit issues with keyboard shortcuts",
+            "Plan work by development cycle",
+            "Link code changes to issues"
           ],
-          "bestFor": "Product and engineering teams who care about speed and aesthetic taste.",
+          "bestFor": "Teams tracking engineering work and iteration progress.",
           "pricing": "Free for small teams; paid per member",
           "platform": "Web / macOS / iOS",
           "url": "https://linear.app",
@@ -279,15 +277,14 @@
           "name": "Raycast",
           "category": "productivity",
           "type": "app",
-          "tagline": "The second brain for your Mac",
-          "overview": "A Spotlight replacement where one command bar runs everything — window management, clipboard history, QuickLinks — plus an extension store for GitHub, Notion and calendars, and AI commands on any selected text. Hard to go back once adopted.",
+          "tagline": "Launch apps, arrange windows, and search clipboard history from the keyboard",
+          "overview": "Use one command panel to find apps, open saved links, manage windows, and search clipboard history. Assign shortcuts to commands you use often.",
           "highlights": [
-            "One command palette for the whole system, fingers never leave the keyboard",
-            "AI always near: ask, translate or rewrite any selected text",
-            "Community-built extension store covering the SaaS you use daily",
-            "Snippets and window layouts are great products on their own"
+            "Search apps and extension commands",
+            "Find previous clipboard items",
+            "Set up saved links and text snippets"
           ],
-          "bestFor": "Every Mac user chasing keyboard-driven efficiency.",
+          "bestFor": "People who use keyboard shortcuts for frequent actions.",
           "pricing": "Core features free; Pro is paid",
           "platform": "macOS",
           "url": "https://www.raycast.com",
@@ -402,7 +399,7 @@
           "name": "AppFlowy",
           "category": "opensource",
           "type": "app",
-          "tagline": "The leading open-source Notion alternative",
+          "tagline": "An open-source workspace for documents and databases, with self-hosting",
           "overview": "Built with Flutter + Rust, AppFlowy is a collaborative AI workspace where your data stays yours. Documents, Grid/Board/Calendar database views and team spaces all work fully offline; for sync and collaboration you can self-host AppFlowy Cloud or use the managed one.",
           "highlights": [
             "Local-first: content lives on your own devices by default",

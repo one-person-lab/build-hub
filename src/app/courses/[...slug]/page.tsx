@@ -6,10 +6,6 @@ import coursesData from "@/data/courses.json";
 type Chapter = { title: string; kind: "reader"; readerHtml: string };
 type ListPage = { title: string; kind: "list"; mainHtml: string };
 
-const DATA = coursesData as unknown as {
-  index: ListPage;
-  [course: string]: ListPage | { chapters?: unknown } | Record<string, Chapter>;
-};
 const CHAPTERS = (coursesData as unknown as { chapters: Record<string, Chapter> })
   .chapters;
 
@@ -58,5 +54,3 @@ export default async function CoursePage({
   }
   notFound();
 }
-
-void DATA;

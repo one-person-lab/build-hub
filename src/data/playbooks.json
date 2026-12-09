@@ -393,7 +393,7 @@
     "next": [
       {
         "text": "想按顺序把这套做法跑起来，本站有一条路径排好了：",
-        "link": { "href": "/paths/agent-workflow", "label": "给 AI 装一套工作流" }
+        "link": { "href": "/paths/first-ai-app#step-1", "label": "用项目练习 AI 编程" }
       },
       {
         "text": "第 06 节那份任务模板要按自己的项目改，提示词库里有同类可以对着抄：",

@@ -1,6 +1,6 @@
 {
   "title": "路径",
-  "subtitle": "别再从词条列表里自己找顺序。选一个你真正想要的结果，按步骤走完。",
+  "subtitle": "选一个要上线的项目，按步骤查看材料和完成标准。",
   "paths": [
     {
       "id": "first-website",
@@ -36,12 +36,13 @@
         },
         {
           "title": "定一个视觉方向",
-          "why": "不要边写边想风格。先选参考，再把主色、圆角、字号写成规则，后面全部照规则来。",
+          "why": "选一个主要参考，把颜色、字体和间距写进项目设计规范。用同一套规则检查首屏、内容区和表单。",
           "assets": [
             { "type": "chapter", "id": "product-website/02-visual-direction" },
             { "type": "style", "id": "style-saas", "note": "偏商业转化" },
             { "type": "style", "id": "style-minimal", "note": "偏克制" },
-            { "type": "term", "id": "design-token" }
+            { "type": "term", "id": "design-token" },
+            { "type": "skill", "id": "frontend-design", "note": "需要 Agent 帮忙定排版和交互时使用。" }
           ],
           "done": "选定 1 个主参考，写下 3 条视觉规则；页面里不再出现规则之外的颜色和字号。"
         },
@@ -77,7 +78,7 @@
             { "type": "prompt", "id": "refactor-mobile" },
             { "type": "term", "id": "responsive-design" }
           ],
-          "done": "390px 宽从头滑到尾不横向滚动；表单填错有具体提示，提交成功和失败都有反馈。"
+          "done": "390px 宽从头滑到尾不横向滚动；表单填错有具体提示，提交成功和失败都有反馈。 用键盘走完表单，检查焦点、加载和错误状态。"
         },
         {
           "title": "改乱了要能退回去",
@@ -107,7 +108,8 @@
           "assets": [
             { "type": "prompt", "id": "ship-prelaunch" },
             { "type": "skill", "id": "web-design-guidelines" },
-            { "type": "term", "id": "accessibility" }
+            { "type": "term", "id": "accessibility" },
+            { "type": "skill", "id": "impeccable", "note": "上线前检查排版、间距和状态。" }
           ],
           "done": "清单每一项都打勾，并且你真的用手机走完了一遍「打开 → 看懂 → 提交」。"
         }
@@ -118,202 +120,11 @@
         "陌生人 3 秒内能说出你是做什么的",
         "表单提交后，你能收到内容",
         "分享到微信或社媒，有标题、描述和封面"
-      ],
-      "next": "agent-workflow"
-    },
-    {
-      "id": "agent-workflow",
-      "order": 2,
-      "kicker": "从救火到稳定",
-      "name": "给 AI 装一套工作流",
-      "tagline": "让 AI 从「一问一答」变成「先想清楚、再计划、动手、自检」的固定流程，换新项目也不用重新教。",
-      "outcome": "项目里有一套写下来的规则和几个真正在用的技能：新任务开始时 AI 会先问清目标、给计划；出错时能定位；交付前有清单。",
-      "outcomeShort": "一套换项目也能带走的开工流程",
-      "audience": "已经在用 Claude Code、Cursor 或 Codex，但每次都要重新解释背景、经常返工的人",
-      "prereq": "装好一个能跑命令的 AI 编程工具；会复制粘贴命令",
-      "duration": "约 2–3 小时，装完当天就能用",
-      "steps": [
-        {
-          "title": "先装「找技能」的元技能",
-          "why": "你不需要背安装命令。装一个会搜索的元技能，缺什么让它自己去找。",
-          "assets": [
-            { "type": "skill", "id": "find-skills" },
-            { "type": "term", "id": "skill" }
-          ],
-          "done": "对 Agent 说「我想做 X」，它会先给出候选技能和安装命令，而不是直接瞎写。"
-        },
-        {
-          "title": "给开工加上纪律",
-          "why": "AI 最大的浪费不是写错，是没想清楚就写了一大堆。先用流程把它按住。",
-          "assets": [
-            { "type": "skill", "id": "superpowers" },
-            { "type": "skill", "id": "grill-me" }
-          ],
-          "done": "新任务开始时，Agent 会先复述目标、给计划、等你确认，再动代码。"
-        },
-        {
-          "title": "把你的项目规矩写下来",
-          "why": "每次重新解释背景，是最贵的重复劳动。规矩写进文件，Agent 每次开工自动读。",
-          "assets": [
-            { "type": "term", "id": "project-rules" },
-            { "type": "skill", "id": "skill-creator" },
-            { "type": "prompt", "id": "clarify-acceptance" }
-          ],
-          "done": "仓库里有一份项目规则文件，新会话不用再讲一遍技术栈、目录和禁区。"
-        },
-        {
-          "title": "需求没定，就别让它写",
-          "why": "「帮我做个功能」这种输入，AI 只能猜。先要一份写清范围和验收的需求。",
-          "assets": [
-            { "type": "prompt", "id": "clarify-spec" },
-            { "type": "prompt", "id": "clarify-scope" }
-          ],
-          "done": "每次开工前都有一页需求：做什么、不做什么、怎么算完成。"
-        },
-        {
-          "title": "出错时，给够信息",
-          "why": "「跑不起来」四个字，AI 只能猜。报错原文、复现步骤、期望结果，缺一个就会来回猜。",
-          "assets": [
-            { "type": "prompt", "id": "debug-error" },
-            { "type": "prompt", "id": "debug-notworking" },
-            { "type": "term", "id": "agent-loop" }
-          ],
-          "done": "问题能定位到具体文件和行；修完后同一个问题有办法验证没复发。"
-        },
-        {
-          "title": "交付前跑同一套自检",
-          "why": "靠记忆验收，每次都会漏。把清单固定下来，让 Agent 和你都照同一套标准。",
-          "assets": [
-            { "type": "prompt", "id": "refactor-review" },
-            { "type": "prompt", "id": "ship-prelaunch" },
-            { "type": "skill", "id": "skill-up" }
-          ],
-          "done": "每次交付前都跑一遍清单，结果可复述，不靠「我感觉可以了」。"
-        },
-        {
-          "title": "让项目知识随时可查",
-          "why": "会话一长，AI 就忘了前面定过什么。把项目结构变成可查询的图谱，比反复贴代码省。",
-          "assets": [
-            { "type": "skill", "id": "graphify" },
-            { "type": "term", "id": "context-engineering" },
-            { "type": "term", "id": "mcp" },
-            { "type": "explainer", "id": "drone-copilot", "note": "看一个 Agent 项目怎么从 0 跑通" }
-          ],
-          "done": "新会话里问「这个功能在哪、谁调用了它」，Agent 能给出位置，不用你重新讲。"
-        }
-      ],
-      "finish": [
-        "项目里有一份 Agent 每次都会读的规则文件",
-        "至少装了 3 个真正用上的技能，而不是装完就忘",
-        "新任务有「计划 → 确认 → 实现 → 验证」四步",
-        "交付前有一份固定清单，不靠记忆",
-        "换一个新项目，能在 10 分钟内把这套流程搬过去"
-      ],
-      "next": "ui-quality"
-    },
-    {
-      "id": "ui-quality",
-      "order": 3,
-      "kicker": "从能用到像样",
-      "name": "把界面做出质感",
-      "tagline": "不靠换模板，而是从参考、规则、状态到验收，把页面一步步推到「像正经产品」。",
-      "outcome": "一套写下来的视觉规则，加上一个经得起截图对比的页面：层级清楚、状态齐全、手机上也体面。",
-      "outcomeShort": "一个经得起截图对比的页面",
-      "audience": "页面已经能跑，但看起来像 demo；知道「土」，却说不清哪里不对的人",
-      "prereq": "有一个能打开的页面，本地或线上都行",
-      "duration": "约 3–5 小时",
-      "steps": [
-        {
-          "title": "先选参考，别凭感觉改",
-          "why": "「高级感」不是可执行的意见。选一个具体参考站，拆它的间距、字号、颜色，才知道改哪里。",
-          "assets": [
-            { "type": "style", "id": "style-saas", "note": "商业产品页" },
-            { "type": "style", "id": "style-notion", "note": "内容型产品" },
-            { "type": "style", "id": "style-minimal", "note": "克制型界面" },
-            { "type": "skill", "id": "clone-website" }
-          ],
-          "done": "选定 1 个主参考和 1 个辅助参考，写下要借鉴的 3 个具体点，每个都能落到数值或结构。"
-        },
-        {
-          "title": "把视觉规则写成文件",
-          "why": "没有规则，AI 每次生成都换一套颜色和间距，页面越改越花。",
-          "assets": [
-            { "type": "chapter", "id": "product-website/02-visual-direction" },
-            { "type": "term", "id": "design-token" },
-            { "type": "term", "id": "typography" },
-            { "type": "term", "id": "space" }
-          ],
-          "done": "主色、背景、三档文字灰、圆角、间距写成一份规则，页面只引用规则里的值。"
-        },
-        {
-          "title": "装上设计技能，别让 AI 自由发挥",
-          "why": "通用大模型默认输出「模板脸」。把设计规范和项目约束交给它，结果才稳定。",
-          "assets": [
-            { "type": "skill", "id": "frontend-design" },
-            { "type": "skill", "id": "web-design-guidelines" },
-            { "type": "skill", "id": "vercel-react-best-practices" }
-          ],
-          "done": "改界面前 Agent 会先读规范；新生成的区块和已有页面是同一套语言。"
-        },
-        {
-          "title": "把首屏和层级做对",
-          "why": "质感首先来自「一眼知道看哪」。层级乱了，再精致的阴影也救不回来。",
-          "assets": [
-            { "type": "chapter", "id": "product-website/03-hero-cta" },
-            { "type": "term", "id": "visual-hierarchy" },
-            { "type": "term", "id": "contrast" },
-            { "type": "term", "id": "hero" }
-          ],
-          "done": "遮住正文只看首屏，仍能说出：这是什么、给谁、下一步点哪。"
-        },
-        {
-          "title": "补上交互状态和动效",
-          "why": "真实产品有一半时间处在 hover、加载、空、出错这些状态里。只做「正常态」就像 demo。",
-          "assets": [
-            { "type": "skill", "id": "interaction-design" },
-            { "type": "term", "id": "transition" },
-            { "type": "term", "id": "hover" },
-            { "type": "term", "id": "focus" },
-            { "type": "term", "id": "skeleton" }
-          ],
-          "done": "每个可点元素有 hover、focus、禁用态；列表有加载和空状态，不是白屏。"
-        },
-        {
-          "title": "做最后一轮打磨",
-          "why": "到这一步不缺大结构，缺的是不一致：这里 12px 那里 14px，这里有阴影那里没有。",
-          "assets": [
-            { "type": "skill", "id": "impeccable" },
-            { "type": "prompt", "id": "refactor-review" },
-            { "type": "term", "id": "shadow" },
-            { "type": "term", "id": "border-radius" },
-            { "type": "term", "id": "dark-mode" }
-          ],
-          "done": "对照参考截图逐项过：间距、字重、颜色、圆角，全部收敛到规则里。"
-        },
-        {
-          "title": "用清单验收，不靠肉眼",
-          "why": "「我觉得还行」不是验收。用同一套标准在手机上、键盘上各走一遍。",
-          "assets": [
-            { "type": "prompt", "id": "ship-prelaunch" },
-            { "type": "skill", "id": "web-design-guidelines" },
-            { "type": "term", "id": "accessibility" }
-          ],
-          "done": "390px 不横向滚动；键盘能走完主流程；文字对比度过关；深浅色都不破版。"
-        }
-      ],
-      "finish": [
-        "视觉规则写在一份文件里，页面没有规则外的颜色和字号",
-        "遮住正文，首屏 3 秒能看懂",
-        "交互状态齐全：hover / focus / 禁用 / 加载 / 空 / 出错",
-        "390px 手机宽度不横向滚动",
-        "键盘能走完主流程，对比度过关",
-        "对照参考截图，差距能具体说出来并改掉"
-      ],
-      "next": "first-ai-app"
+      ]
     },
     {
       "id": "first-ai-app",
-      "order": 4,
+      "order": 2,
       "kicker": "从想法到可用",
       "name": "做出第一个 AI 应用",
       "tagline": "从一个具体需求出发，接上模型，让它能回答、能查你的资料，需要时还能动手，最后变成一个别人打开链接就能用的小工具。",
@@ -330,7 +141,8 @@
             { "type": "term", "id": "ai-basics", "note": "先搞清它做得到什么、做不到什么" },
             { "type": "prompt", "id": "clarify-spec" },
             { "type": "prompt", "id": "clarify-scope" },
-            { "type": "prompt", "id": "clarify-acceptance" }
+            { "type": "prompt", "id": "clarify-acceptance" },
+            { "type": "guide", "id": "ai-coding-guide", "note": "开工前写清项目约定和验收标准。" }
           ],
           "done": "一页需求说明：给谁用、输入什么、期望输出什么、三个验收场景，外加这一版明确不做的清单。"
         },
@@ -372,7 +184,8 @@
             { "type": "term", "id": "ai-agent" },
             { "type": "term", "id": "agent-loop" },
             { "type": "term", "id": "harness-engineering", "note": "能动手之后，边界怎么框住" },
-            { "type": "explainer", "id": "drone-copilot", "note": "带工具执行的助手，照这个案例起手" }
+            { "type": "explainer", "id": "drone-copilot", "note": "带工具执行的助手，照这个案例起手" },
+            { "type": "guide", "id": "agent-engineering-guide", "note": "开始接工具前，先确定权限、状态和评测。" }
           ],
           "done": "至少一个工具真能跑通：提问、模型发起调用、工具返回结果走一遍；修改或删除这类操作，执行前会先让你确认。"
         },
@@ -417,8 +230,7 @@
         "接了工具调用的：至少一个工具真能执行，高风险操作有确认",
         "有等待和流式状态，失败之后能重试",
         "密钥保存在服务端，能查看调用用量，常见报错和异常输入都有提示"
-      ],
-      "next": "first-website"
+      ]
     }
   ]
 }

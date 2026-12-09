@@ -343,16 +343,14 @@ const MOTION_EN = countByCatalog(enCatalogs, "motion");
 
 const SECTIONS: Record<Locale, { label: string; title: string; subtitle: string; href: string }[]> = {
   zh: [
-    { label: "路径", title: "路径", subtitle: `${PATH_COUNT} 条排好顺序的动手路线`, href: "/paths" },
+    { label: "路径", title: "项目路径", subtitle: `${PATH_COUNT} 条从需求到上线的项目路线`, href: "/paths" },
     { label: "概念", title: "概念", subtitle: `${zhTerms.length} 个词条，每条配能跑的示例`, href: "/topics/frontend" },
-    { label: "课程", title: "课程", subtitle: "成体系地走完一遍", href: "/courses" },
+    { label: "案例", title: "架构案例", subtitle: "系统架构、请求链路和实现取舍", href: "/architecture#case-studies" },
     { label: "技能", title: "技能库", subtitle: "精选 Agent Skills，附安装命令", href: "/skills" },
     { label: "产品", title: "产品图鉴", subtitle: "真实用过的工具与网站", href: "/products" },
     { label: "提示词", title: "提示词库", subtitle: "可直接复制的全流程提示词", href: "/prompts" },
     { label: "设计", title: "设计", subtitle: "可点开看的界面风格", href: "/design" },
     { label: "动效", title: "动效", subtitle: `${MOTION_ZH} 个轮播与交互动效，卡片上直接播放演示`, href: "/distill" },
-    { label: "专题", title: "专题", subtitle: "从 0 到 1 的完整拆解", href: "/explains" },
-    { label: "手册", title: "手册", subtitle: "什么时候用、怎么做、做到什么程度算过", href: "/playbooks" },
   ],
   en: [
     { label: "concepts", title: "Concepts", subtitle: `${enTerms.length} plain-word entries, each with a demo`, href: "/en/topics/frontend" },

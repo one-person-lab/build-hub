@@ -34,7 +34,7 @@ const UI = {
   copied: "已复制",
   copyFail: "复制失败",
   verified: "最后核对",
-  back: "返回手册",
+  back: "返回参考资料",
   result: "你的自查结果",
   resultEmpty: "还没开始核对。逐问往下看，每问右上角标一下过没过。",
   resultPartial: (n: number) => `还有 ${n} 问没核对。`,
@@ -437,7 +437,7 @@ export default function PlaybookView({ data, slug }: { data: Playbook; slug: str
           ) : null}
 
           <p className="pb-back">
-            <Link href="/playbooks">← {UI.back}</Link>
+            <Link href="/paths#references">← {UI.back}</Link>
           </p>
         </div>
       </div>

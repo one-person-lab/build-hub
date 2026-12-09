@@ -35,32 +35,6 @@
   color: var(--text-2);
 }
 
-.pth-index-rule {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 26px;
-  margin: 30px 0 0;
-  padding: 18px 0 0;
-  border-top: 1px solid var(--border-light);
-  font-size: 13px;
-  color: var(--text-3);
-}
-
-.pth-index-rule span {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.pth-index-rule span::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--brand);
-  opacity: 0.7;
-}
-
 /* ── 索引卡片 ── */
 .pth-list {
   display: grid;
@@ -474,110 +448,8 @@
 }
 
 /* ── 资产清单 ── */
-.pth-manifest {
-  margin-top: 56px;
-  padding-top: 36px;
-  border-top: 1px solid var(--border-light);
-}
-
-.pth-manifest-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 22px;
-}
-
-.pth-manifest-head h2 {
-  margin: 0;
-  font-size: 19px;
-  font-weight: 670;
-  letter-spacing: -0.015em;
-}
-
-.pth-manifest-head span {
-  font-size: 12.5px;
-  color: var(--text-3);
-  font-variant-numeric: tabular-nums;
-}
-
-.pth-group + .pth-group {
-  margin-top: 22px;
-}
-
-.pth-group h3 {
-  margin: 0 0 10px;
-  font-size: 11.5px;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  color: var(--text-3);
-}
-
-.pth-group-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.pth-group-links a {
-  padding: 7px 12px;
-  border: 1px solid var(--border-light);
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--text-2);
-  font-size: 12.5px;
-  text-decoration: none;
-  transition: color 0.18s var(--ease), border-color 0.18s var(--ease);
-}
-
-.pth-group-links a:hover {
-  color: var(--text);
-  border-color: color-mix(in srgb, var(--brand) 40%, var(--border));
-}
 
 /* ── 下一条路径 ── */
-.pth-next {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-top: 56px;
-  padding: 26px 30px;
-  border: 1px solid var(--border-light);
-  border-radius: 16px;
-  background: var(--bg-soft);
-  color: inherit;
-  text-decoration: none;
-  transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
-}
-
-.pth-next:hover {
-  border-color: color-mix(in srgb, var(--brand) 34%, var(--border));
-  background: color-mix(in srgb, var(--brand) 3%, var(--bg-soft));
-}
-
-.pth-next span {
-  display: block;
-  margin-bottom: 5px;
-  font-size: 11.5px;
-  font-weight: 620;
-  letter-spacing: 0.08em;
-  color: var(--text-3);
-}
-
-.pth-next strong {
-  font-size: 18px;
-  font-weight: 660;
-  letter-spacing: -0.015em;
-}
-
-.pth-next em {
-  flex: none;
-  font-style: normal;
-  font-size: 13.5px;
-  font-weight: 650;
-  color: var(--brand);
-}
 
 /* ── 首页入口条 ── */
 .pth-home-start {
@@ -591,45 +463,6 @@
   font-weight: 650;
   letter-spacing: 0.1em;
   color: var(--text-3);
-}
-
-.pth-home-links {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 0;
-  max-width: 720px;
-}
-
-.pth-home-links a {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 13px 15px;
-  border: 1px solid var(--border-light);
-  border-radius: 10px;
-  background: var(--bg);
-  color: inherit;
-  text-decoration: none;
-  transition: border-color 0.18s var(--ease), background 0.18s var(--ease);
-}
-
-.pth-home-links a:hover {
-  border-color: color-mix(in srgb, var(--brand) 34%, var(--border));
-  background: color-mix(in srgb, var(--brand) 3%, var(--bg));
-}
-
-.pth-home-links small {
-  font-size: 10.5px;
-  font-weight: 650;
-  letter-spacing: 0.06em;
-  color: var(--text-3);
-}
-
-.pth-home-links b {
-  font-size: 13.5px;
-  font-weight: 620;
-  color: var(--text);
 }
 
 @media (max-width: 860px) {
@@ -722,16 +555,6 @@
   .pth-finish {
     padding: 24px 20px;
   }
-  .pth-manifest-head {
-    flex-direction: column;
-    gap: 5px;
-  }
-  .pth-next {
-    padding: 22px 20px;
-  }
-  .pth-home-links {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -745,79 +568,10 @@
   }
 }
 
-/* ── 教材入口（课程已从菜单收进路径，这里是唯一入口） ── */
-.pth-textbook {
-  margin-top: 26px;
-  padding: 18px 20px 16px;
-  border: 1px solid var(--border-light);
-  border-left: 2px solid color-mix(in srgb, var(--brand) 55%, var(--border));
-  border-radius: 14px;
-  background: var(--bg-soft);
-}
-
-.pth-textbook-k {
-  margin: 0 0 12px;
-  font-size: 11.5px;
-  font-weight: 650;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-3);
-}
-
-.pth-textbook-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.pth-textbook-link {
-  display: grid;
-  gap: 3px;
-  min-width: 260px;
-  padding: 12px 14px;
-  border: 1px solid var(--border);
-  border-radius: 11px;
-  background: var(--bg);
-  text-decoration: none;
-  transition: border-color 0.2s var(--ease);
-}
-
-.pth-textbook-link:hover {
-  border-color: color-mix(in srgb, var(--brand) 45%, var(--border));
-}
-
-.pth-textbook-link:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
-}
-
-.pth-textbook-link b {
-  font-size: 15px;
-  font-weight: 660;
-  letter-spacing: -0.01em;
-  color: var(--text);
-}
-
-.pth-textbook-link span {
-  font-size: 12.5px;
-  color: var(--text-3);
-}
-
-.pth-textbook-link em {
-  font-size: 12.5px;
-  font-style: normal;
-  font-weight: 620;
-  color: var(--brand);
-}
-
-.pth-textbook-hint {
-  margin: 12px 0 0;
-  font-size: 12.5px;
-  line-height: 1.65;
-  color: var(--text-3);
-}
+/* 项目参考资料 */
 
 .pth-textbooks {
+  scroll-margin-top: calc(var(--site-nav-height, 56px) + 16px);
   margin-top: 54px;
   padding-top: 30px;
   border-top: 1px solid var(--border-light);
@@ -882,13 +636,6 @@
   font-style: normal;
   font-weight: 630;
   color: var(--brand);
-}
-
-@media (max-width: 720px) {
-  .pth-textbook-link {
-    min-width: 0;
-    width: 100%;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -29,6 +29,11 @@ const nextConfig: NextConfig = {
       { source: "/en/topics/assets", destination: "/en/design", permanent: true },
       { source: "/vibehub-skill", destination: "/buildhub-skill", permanent: true },
       { source: "/en/vibehub-skill", destination: "/en/buildhub-skill", permanent: true },
+      { source: "/paths/ui-quality", destination: "/paths/first-website#step-3", permanent: true },
+      { source: "/paths/agent-workflow", destination: "/playbooks/ai-coding-guide", permanent: true },
+      { source: "/courses", destination: "/paths#references", permanent: true },
+      { source: "/playbooks", destination: "/paths#references", permanent: true },
+      { source: "/explains", destination: "/architecture#case-studies", permanent: true },
       { source: "/pro", destination: "/?pro=1", permanent: true },
       { source: "/en/pro", destination: "/en?pro=1", permanent: true },
     ];

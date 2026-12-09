@@ -1,6 +1,6 @@
 {
   "title": "Skill Library",
-  "subtitle": "A curated set of mainstream Agent Skills that actually earn their place, grouped by purpose. Every entry ships a one-click install command.",
+  "subtitle": "Find agent skills by task, with usage notes and installation commands.",
   "categories": [
     {
       "key": "meta",

@@ -10,12 +10,9 @@ export type QuickLink = {
 /** 搜索弹窗的默认列表：前后端共用，打开即可渲染，不经过网络 */
 export const QUICK_LINKS: Record<"zh" | "en", QuickLink[]> = {
   zh: [
-    { key: "go:paths", title: "四条路径", subtitle: "做出官网 / 装好工作流 / 做出质感 / 做出 AI 应用", type: "入口", href: "/paths", kind: "path" },
-    { key: "go:course", title: "从零做一个产品官网", subtitle: "9 章 · 从需求到上线", type: "课程", href: "/courses/product-website", kind: "course" },
-    { key: "go:git", title: "Git 工作流与版本管理", subtitle: "6 章 · 从提交到协作", type: "课程", href: "/courses/git-workflow", kind: "course" },
+    { key: "go:paths", title: "项目路径", subtitle: "做出第一个产品官网或 AI 应用", type: "入口", href: "/paths", kind: "path" },
     { key: "go:skills", title: "技能库", subtitle: "精选 Agent Skills，附安装命令", type: "入口", href: "/skills", kind: "skill" },
     { key: "go:prompts", title: "提示词库", subtitle: "可直接复制的全流程提示词", type: "入口", href: "/prompts", kind: "prompt" },
-    { key: "go:playbooks", title: "手册", subtitle: "什么时候用、怎么做、做到什么程度算过", type: "入口", href: "/playbooks", kind: "playbook" },
     { key: "go:engineering", title: "工程实践", subtitle: "四个栏目 · 可展示的工程能力作品集", type: "入口", href: "/engineering", kind: "path" },
   ],
   en: [

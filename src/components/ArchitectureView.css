@@ -69,3 +69,37 @@
   font-size: 13px;
   color: var(--text-2);
 }
+.arc-case-section {
+  scroll-margin-top: calc(var(--site-nav-height, 56px) + 64px);
+}
+
+.arc-case-list {
+  display: grid;
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.arc-case-list > li {
+  padding: 16px;
+  border: 1px solid var(--line, #8884);
+  border-radius: 12px;
+}
+
+.arc-case-list h3,
+.arc-case-list p {
+  margin: 0 0 8px;
+}
+
+.arc-case-list ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.arc-case-list a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

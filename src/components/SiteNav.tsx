@@ -43,9 +43,7 @@ const SECTIONS: Record<Locale, { href: string; label: string }[]> = {
 };
 
 const MORE_SECTIONS = [
-  { href: "/explains", label: "专题" },
-  { href: "/playbooks", label: "手册" },
-  { href: "/paths", label: "路径" },
+  { href: "/paths", label: "项目路径" },
 ];
 
 const UI = {

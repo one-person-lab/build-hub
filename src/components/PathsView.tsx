@@ -2,36 +2,21 @@ import Link from "next/link";
 import "./PathsView.css";
 import {
   allPaths,
-  assetGroups,
   courseList,
-  nextPath,
-  pathCourses,
   resolvePath,
   type PathEntry,
 } from "@/lib/paths";
 
-function Arrow() {
-  return <span aria-hidden>→</span>;
-}
-
 export function PathsIndex() {
   const paths = allPaths().map(resolvePath);
-  const totalSteps = paths.reduce((n, p) => n + p.steps.length, 0);
 
   return (
     <main className="pth-main">
       <header className="pth-hero">
-        <p className="pth-eyebrow">路径 · PATHS</p>
-        <h1>从想法到上线，走这四条</h1>
+        <h1>项目路径</h1>
         <p className="pth-hero-lead">
-          四条路径把顺序排好了：每条只奔一个结果，每一步都写清做完是什么样。
+          选一个要上线的项目。每一步都附参考材料和完成标准。
         </p>
-        <div className="pth-index-rule">
-          <span>{paths.length} 条路径</span>
-          <span>{totalSteps} 步</span>
-          <span>每一步都能直接点开用</span>
-          <span>全部免费看</span>
-        </div>
       </header>
 
       <div className="pth-list">
@@ -59,10 +44,10 @@ export function PathsIndex() {
         ))}
       </div>
 
-      <section className="pth-textbooks" aria-label="全部教材">
-        <h2>想把一门课从头读完</h2>
+      <section className="pth-textbooks" id="references" aria-labelledby="path-references-title">
+        <h2 id="path-references-title">参考资料</h2>
         <p className="pth-textbooks-lead">
-          这些课是路径的教材源：路径管顺序，课程管把一件事从头讲透。
+          课程可按章节阅读。开发时遇到具体问题，可以查实践指南。
         </p>
         <div className="pth-textbooks-grid">
           {courseList().map((c) => (
@@ -72,18 +57,22 @@ export function PathsIndex() {
               <em>从第一章开始 →</em>
             </Link>
           ))}
+          <Link className="pth-textbook-card" href="/playbooks/ai-coding-guide">
+            <b>AI 编程最佳实践</b>
+            <span>项目约定、任务拆分与交付检查</span>
+          </Link>
+          <Link className="pth-textbook-card" href="/playbooks/agent-engineering-guide">
+            <b>Agent 应用工程实践</b>
+            <span>工具调用、任务状态与评测</span>
+          </Link>
         </div>
       </section>
-
     </main>
   );
 }
 
 export function PathDetail({ path }: { path: PathEntry }) {
   const resolved = resolvePath(path);
-  const groups = assetGroups(resolved.assets);
-  const courses = pathCourses(resolved);
-  const next = nextPath(path);
 
   return (
     <main className="pth-detail-main">
@@ -114,24 +103,6 @@ export function PathDetail({ path }: { path: PathEntry }) {
             <p>{path.outcome}</p>
           </div>
         </div>
-
-        {courses.length > 0 ? (
-          <div className="pth-textbook" aria-label="完整教材">
-            <p className="pth-textbook-k">这门路径背后的完整教材</p>
-            <div className="pth-textbook-links">
-              {courses.map((c) => (
-                <Link className="pth-textbook-link" href={c.href} key={c.href}>
-                  <b>{c.title}</b>
-                  <span>{c.chapters} 章 · 这条路径点了 {c.usedChapters} 章</span>
-                  <em>整门读完 →</em>
-                </Link>
-              ))}
-            </div>
-            <p className="pth-textbook-hint">
-              不用从头读到尾。路径指到哪一章就翻哪一章；想一门课全读完，从这里进。
-            </p>
-          </div>
-        ) : null}
 
         <a className="pth-start" href="#step-1">
           从第 1 步开始 <span aria-hidden>↓</span>
@@ -178,37 +149,6 @@ export function PathDetail({ path }: { path: PathEntry }) {
           ))}
         </ul>
       </section>
-
-      <section className="pth-manifest" aria-label="这条路径要用的材料">
-        <div className="pth-manifest-head">
-          <h2>这条路径要用的材料</h2>
-          <span>{resolved.assets.length} 份 · 按类型分组</span>
-        </div>
-        {groups.map((group) => (
-          <div className="pth-group" key={group.type}>
-            <h3>{group.label}</h3>
-            <div className="pth-group-links">
-              {group.items.map((asset) => (
-                <Link href={asset.href} key={asset.key}>
-                  {asset.title}
-                </Link>
-              ))}
-            </div>
-          </div>
-        ))}
-      </section>
-
-      {next ? (
-        <Link className="pth-next" href={`/paths/${next.id}`}>
-          <div>
-            <span>走完这条，接着走</span>
-            <strong>{next.name}</strong>
-          </div>
-          <em>
-            下一条 <Arrow />
-          </em>
-        </Link>
-      ) : null}
     </main>
   );
 }

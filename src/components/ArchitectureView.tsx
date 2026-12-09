@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ARCHITECTURE_PLATFORMS, DIAGRAM_CATEGORIES } from "@/data/architecture-diagrams";
 import type { ArchitecturePlatform } from "@/lib/architecture-types";
 import IcePanelDiagram, { DiagramStatic } from "./IcePanelDiagram";
@@ -35,7 +35,7 @@ function useSectionSpy(ids: string[]) {
 const INDEX_SECTION_IDS = ["cat-arc-platforms"];
 
 /** 平台列表页：外壳与动效图鉴一致（筛选条 + 左侧目录 + 卡片网格） */
-export function ArchitectureIndex() {
+export function ArchitectureIndex({ children }: { children: ReactNode }) {
   const active = useSectionSpy(INDEX_SECTION_IDS);
 
   // 与图鉴同款：筛选条贴上导航栏时加毛玻璃底
@@ -97,6 +97,7 @@ export function ArchitectureIndex() {
                 <span>平台架构</span>
                 <em>{ARCHITECTURE_PLATFORMS.length}</em>
               </button>
+              <Link className="cat-live-toc-item" href="#case-studies">项目案例</Link>
             </nav>
           </aside>
           <div className="grid-wrap">
@@ -133,6 +134,7 @@ export function ArchitectureIndex() {
                 })}
               </div>
             </section>
+            {children}
           </div>
         </div>
       </div>
