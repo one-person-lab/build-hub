@@ -1,5 +1,5 @@
 import { getDb } from "./db";
-import { TEST_PLAN, getPlan, getSku, planDays, type Sku } from "./plans";
+import { TEST_PLAN, getSku, planDays, type Sku } from "./plans";
 import { yuanToFen } from "./wxpay";
 import { ownsPathSku } from "./entitlements";
 

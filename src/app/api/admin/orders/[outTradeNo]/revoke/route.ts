@@ -1,5 +1,9 @@
 import { adminFail, adminOk, requireAdminToken } from "@/lib/admin-auth";
 import { revokePaidOrder } from "@/lib/settle";
+import { PATH_SKUS } from "@/lib/plans";
+import { firstDownloadedAt } from "@/lib/entitlements";
+import { trackServer } from "@/lib/track-server";
+import { getDb } from "@/lib/db";
 
 type Ctx = { params: Promise<{ outTradeNo: string }> };
 
@@ -23,6 +27,21 @@ export async function POST(req: Request, ctx: Ctx) {
           ? 409
           : 400;
     return adminFail(status, r.reason);
+  }
+
+  /* order_refunded：退款真正完成（权益回滚）时发，带 sku 与是否已下载过 */
+  const order = getDb()
+    .prepare(`select user_id, plan from orders where out_trade_no = ?`)
+    .get(outTradeNo) as { user_id: number; plan: string } | undefined;
+  if (order) {
+    const pathId = PATH_SKUS.find((s) => s.kind === "path" && s.key === order.plan)
+      ?.pathId;
+    trackServer("order_refunded", {
+      sku: order.plan,
+      downloaded_before_refund: pathId
+        ? !!firstDownloadedAt(order.user_id, pathId)
+        : false,
+    });
   }
 
   return adminOk({

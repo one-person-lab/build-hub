@@ -287,8 +287,15 @@ export default function ProModal({
         return;
       }
       const d = await r.json();
-      // 验证单不埋点：付费漏斗的数得只算真用户
-      if (!testMode) track("order_create", { plan: plan.key, amount: plan.money });
+      // 验证单不埋点：付费漏斗的数得只算真用户；sku/amount_fen 是新看板口径，amount 保留兼容
+      if (!testMode)
+        track("order_create", {
+          plan: plan.key,
+          amount: plan.money,
+          sku: plan.key,
+          amount_fen: Math.round(Number(plan.money) * 100),
+          channel: "wx",
+        });
       setQr({ outTradeNo: d.outTradeNo, dataUrl: d.qr, codeUrl: d.codeUrl });
       setStep("qr");
     } catch {
@@ -313,7 +320,13 @@ export default function ProModal({
         return;
       }
       const d = await r.json();
-      track("manual_order_create", { plan: plan.key, amount: plan.money });
+      track("manual_order_create", {
+        plan: plan.key,
+        amount: plan.money,
+        sku: plan.key,
+        amount_fen: Math.round(Number(plan.money) * 100),
+        channel: "manual",
+      });
       setManual({ outTradeNo: d.outTradeNo, money: d.money, name: d.name });
       setStep("manual");
     } catch {
@@ -371,7 +384,14 @@ export default function ProModal({
         if (!d.paid || stop) return;
         stop = true;
         clearInterval(t);
-        if (!testMode) track("pay_success", { plan: plan?.key ?? "", amount: plan?.money ?? "" });
+        if (!testMode)
+          track("pay_success", {
+            plan: plan?.key ?? "",
+            amount: plan?.money ?? "",
+            sku: plan?.key ?? "",
+            amount_fen: plan ? Math.round(Number(plan.money) * 100) : 0,
+            channel: "wx",
+          });
         const me2 = await fetch("/api/me").then((x) => x.json());
         setMe(me2);
         setQr(null);
@@ -400,7 +420,14 @@ export default function ProModal({
         if (d.status !== "paid" || stop) return;
         stop = true;
         clearInterval(t);
-        track("pay_success", { plan: plan?.key ?? "", amount: manual.money, via: "manual" });
+        track("pay_success", {
+          plan: plan?.key ?? "",
+          amount: manual.money,
+          sku: plan?.key ?? "",
+          amount_fen: Math.round(Number(manual.money) * 100),
+          channel: "manual",
+          via: "manual",
+        });
         setMe(await fetch("/api/me").then((x) => x.json()));
         setManual(null);
         setJustPaid(true);

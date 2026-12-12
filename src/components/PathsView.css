@@ -643,3 +643,169 @@
     transform: none;
   }
 }
+
+/* ---- 单项付费卡与价格对比（item 66） ---- */
+
+.pth-paycard {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 40px 0 0;
+  padding: 26px 28px;
+  border: 1px solid color-mix(in srgb, var(--brand) 30%, var(--border));
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--brand) 6%, var(--bg));
+}
+
+.pth-paycard-main h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.pth-paycard-price {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 640;
+  color: var(--brand);
+}
+
+.pth-paycard-meta {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+.pth-paycard-actions {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.pth-pay-btn {
+  padding: 12px 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 640;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.pth-pay-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.pth-pay-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.pth-pay-upgrade {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.pth-pay-upgrade:hover {
+  color: var(--text);
+}
+
+.pth-paycard-fine {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-3);
+}
+
+.pth-packlist {
+  margin: 4px 0 10px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.pth-packlist summary {
+  cursor: pointer;
+  font-weight: 620;
+}
+
+.pth-packlist ol {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  max-height: 260px;
+  overflow: auto;
+}
+
+.pth-packlist ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+.pth-compare {
+  margin: 56px 0 0;
+}
+
+.pth-compare h2 {
+  margin: 0 0 18px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.pth-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.pth-compare-grid > div {
+  padding: 20px 22px;
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  background: var(--bg);
+}
+
+.pth-compare-grid b {
+  display: block;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.pth-compare-grid span {
+  display: block;
+  margin: 4px 0 8px;
+  font-size: 14px;
+  font-weight: 640;
+  color: var(--brand);
+}
+
+.pth-compare-grid p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+
+.pth-compare-note {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--text-3);
+}

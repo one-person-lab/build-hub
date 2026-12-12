@@ -1,5 +1,6 @@
 import Link from "next/link";
 import "./PathsView.css";
+import PathPay from "./PathPay";
 import {
   allPaths,
   courseList,
@@ -71,7 +72,14 @@ export function PathsIndex() {
   );
 }
 
-export function PathDetail({ path }: { path: PathEntry }) {
+export function PathDetail({
+  path,
+  forSale = false,
+}: {
+  path: PathEntry;
+  /** 这个路径有对应的付费 SKU（目前只有 first-ai-app）时挂付费卡与价格对比区 */
+  forSale?: boolean;
+}) {
   const resolved = resolvePath(path);
 
   return (
@@ -149,6 +157,38 @@ export function PathDetail({ path }: { path: PathEntry }) {
           ))}
         </ul>
       </section>
+
+      {forSale ? (
+        <>
+          <PathPay
+            locale="zh"
+            pathId={path.id}
+            pathName={path.name}
+            steps={resolved.steps.map((s) => ({
+              title: s.title,
+              assets: s.assets.map((a) => ({ typeLabel: a.typeLabel, title: a.title })),
+            }))}
+          />
+          <section className="pth-compare" aria-label="价格对比">
+            <h2>单项买断，还是整个站？</h2>
+            <div className="pth-compare-grid">
+              <div>
+                <b>单项路径包</b>
+                <span>¥29 一次买断</span>
+                <p>只有这一条路径的完整离线包：8 步 + 32 份材料 + 上线清单。</p>
+              </div>
+              <div>
+                <b>PRO 终身</b>
+                <span>¥168 一次买断</span>
+                <p>全库离线包、SKILL.md、无限复制与收藏；已购单项补 ¥139 即可升级，合计仍 ¥168。</p>
+              </div>
+            </div>
+            <p className="pth-compare-note">
+              先买单项，之后补 ¥139 升 PRO 终身，合计 ¥168。PRO 也可按月 ¥9.9 / 按年 ¥58 开通，到期不续费即停；想一次买断全库选终身。
+            </p>
+          </section>
+        </>
+      ) : null}
     </main>
   );
 }
