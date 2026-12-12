@@ -1,6 +1,7 @@
 import { getDb } from "./db";
-import { TEST_PLAN, getPlan, planDays } from "./plans";
+import { TEST_PLAN, getPlan, getSku, planDays, type Sku } from "./plans";
 import { yuanToFen } from "./wxpay";
+import { ownsPathSku } from "./entitlements";
 
 export function newOutTradeNo(): string {
   return (
@@ -15,10 +16,13 @@ export function createOrder(input: {
   name: string;
   money: string;
   channel?: "wx" | "manual";
+  codeUrl?: string;
+  refOutTradeNo?: string;
 }): void {
   getDb()
     .prepare(
-      `insert into orders (out_trade_no, user_id, plan, name, money, channel) values (?, ?, ?, ?, ?, ?)`
+      `insert into orders (out_trade_no, user_id, plan, name, money, channel, code_url, ref_out_trade_no)
+       values (?, ?, ?, ?, ?, ?, ?, ?)`
     )
     .run(
       input.outTradeNo,
@@ -26,8 +30,29 @@ export function createOrder(input: {
       input.plan,
       input.name,
       input.money,
-      input.channel ?? "wx"
+      input.channel ?? "wx",
+      input.codeUrl ?? null,
+      input.refOutTradeNo ?? null
     );
+}
+
+/** 同一用户同一 SKU 还没关掉的待支付单：渠道不限，防止双渠道各下一单被重复支付 */
+export function findOpenOrder(
+  userId: number,
+  plan: string
+): { outTradeNo: string; channel: string; codeUrl: string | null } | null {
+  const row = getDb()
+    .prepare(
+      `select out_trade_no, channel, code_url from orders
+       where user_id = ? and plan = ? and status = 'pending'
+       order by created_at desc limit 1`
+    )
+    .get(userId, plan) as
+    | { out_trade_no: string; channel: string; code_url: string | null }
+    | undefined;
+  return row
+    ? { outTradeNo: row.out_trade_no, channel: row.channel, codeUrl: row.code_url }
+    : null;
 }
 
 export type ManualOrder = {
@@ -39,18 +64,6 @@ export type ManualOrder = {
   money: string;
   createdAt: string;
 };
-
-/** 手机上人工开通的单：同一笔没关掉之前复用，免得用户手里攥着好几个订单号 */
-export function findOpenManualOrder(userId: number, plan: string): string | null {
-  const row = getDb()
-    .prepare(
-      `select out_trade_no from orders
-       where user_id = ? and plan = ? and channel = 'manual' and status = 'pending'
-       order by created_at desc limit 1`
-    )
-    .get(userId, plan) as { out_trade_no: string } | undefined;
-  return row?.out_trade_no ?? null;
-}
 
 export function listOpenManualOrders(): ManualOrder[] {
   return getDb()
@@ -95,8 +108,8 @@ export function manualOrderState(
 }
 
 /**
- * 人工收款后由站长手动核销：金额按下单时写死的套餐价记，
- * 到账与否是人在微信里看过的，所以这里只保证「同一笔单只核销一次、只加一次天数」。
+ * 人工收款后由站长手动核销：金额按下单时写死的 SKU 价记，
+ * 到账与否是人在微信里看过的，所以这里只保证「同一笔单只核销一次、只发一次权益」。
  */
 export function settleManualOrder(outTradeNo: string): SettleResult {
   const db = getDb();
@@ -109,29 +122,82 @@ export function settleManualOrder(outTradeNo: string): SettleResult {
     | { out_trade_no: string; user_id: number; plan: string; money: string }
     | undefined;
   if (!order) return { ok: false, reason: "order_not_found" };
-  const plan = getPlan(order.plan);
-  if (!plan) return { ok: false, reason: "unknown_plan" };
+  const sku = getSku(order.plan);
+  if (!sku) return { ok: false, reason: "unknown_plan" };
 
-  db.transaction(() => {
-    const upd = db
+  return markPaidAndGrant({
+    db,
+    outTradeNo: order.out_trade_no,
+    userId: order.user_id,
+    sku,
+    tradeNo: "manual",
+  });
+}
+
+/**
+ * 到账后的权益发放：pending→paid 单次翻转保证幂等。
+ * path 类 SKU 不加 pro 天数——权益就是这笔 paid 订单本身；
+ * pro_upgrade 结算时再核一次原单还在有效期内，退款过就不发。
+ */
+function grantSku(
+  db: ReturnType<typeof getDb>,
+  userId: number,
+  sku: Sku
+): { granted: boolean; skipped?: string } {
+  if (sku.kind === "path") return { granted: true };
+  if (
+    sku.kind === "pro_upgrade" &&
+    sku.requiresPathSku &&
+    !ownsPathSku(userId, sku.requiresPathSku)
+  ) {
+    return { granted: false, skipped: "upgrade_source_refunded" };
+  }
+  if (sku.days === 0) return { granted: true };
+  db.prepare(
+    `update users set pro_until = datetime(
+       max(
+         coalesce(pro_until, datetime('now')),
+         datetime('now')
+       ),
+       '+' || ? || ' days'
+     ) where id = ?`
+  ).run(planDays(sku), userId);
+  return { granted: true };
+}
+
+function markPaidAndGrant(input: {
+  db: ReturnType<typeof getDb>;
+  outTradeNo: string;
+  userId: number;
+  sku: Sku;
+  tradeNo: string;
+}): SettleResult {
+  let skipped: string | undefined;
+  input.db.transaction(() => {
+    const upd = input.db
       .prepare(
-        `update orders set status = 'paid', trade_no = 'manual', paid_at = datetime('now')
+        `update orders set status = 'paid', trade_no = ?, paid_at = datetime('now')
          where out_trade_no = ? and status = 'pending'`
       )
-      .run(order.out_trade_no);
+      .run(input.tradeNo, input.outTradeNo);
     if (upd.changes === 0) return;
-    db.prepare(
-      `update users set pro_until = datetime(
-         max(
-           coalesce(pro_until, datetime('now')),
-           datetime('now')
-         ),
-         '+' || ? || ' days'
-       ) where id = ?`
-    ).run(planDays(plan), order.user_id);
+    const g = grantSku(input.db, input.userId, input.sku);
+    if (!g.granted) skipped = g.skipped;
   }).immediate();
+  return skipped ? { ok: true, skipped } : { ok: true };
+}
 
-  return { ok: true };
+/** 微信下单失败时关掉本地 pending 单；只动 pending，已支付的绝不碰 */
+export function cancelPendingOrder(outTradeNo: string): void {
+  getDb()
+    .prepare(`update orders set status = 'cancelled' where out_trade_no = ? and status = 'pending'`)
+    .run(outTradeNo);
+}
+
+export function setOrderCodeUrl(outTradeNo: string, codeUrl: string): void {
+  getDb()
+    .prepare(`update orders set code_url = ? where out_trade_no = ?`)
+    .run(codeUrl, outTradeNo);
 }
 
 /** 用户不想要了 / 站长判定这笔是误操作：关掉待核销的单，不动已核销的 */
@@ -146,7 +212,7 @@ export function closeManualOrder(outTradeNo: string, userId: number): boolean {
 }
 
 export type SettleResult =
-  | { ok: true }
+  | { ok: true; skipped?: string }
   | { ok: false; reason: "order_not_found" | "amount_mismatch" | "unknown_plan" };
 
 /** 两个支付渠道共用的到账写入：金额校验 + pending→paid 单次翻转，重复通知不会重复续期 */
@@ -157,35 +223,24 @@ export function settleOrder(input: {
 }): SettleResult {
   const db = getDb();
   const order = db
-    .prepare(`select out_trade_no, user_id, plan, money from orders where out_trade_no = ?`)
+    .prepare(
+      `select out_trade_no, user_id, plan, money from orders where out_trade_no = ?`
+    )
     .get(input.outTradeNo) as
     | { out_trade_no: string; user_id: number; plan: string; money: string }
     | undefined;
   if (!order) return { ok: false, reason: "order_not_found" };
   if (yuanToFen(order.money) !== input.paidFen) return { ok: false, reason: "amount_mismatch" };
-  const plan = getPlan(order.plan);
-  if (!plan) return { ok: false, reason: "unknown_plan" };
+  const sku = getSku(order.plan);
+  if (!sku) return { ok: false, reason: "unknown_plan" };
 
-  db.transaction(() => {
-    const upd = db
-      .prepare(
-        `update orders set status = 'paid', trade_no = ?, paid_at = datetime('now')
-         where out_trade_no = ? and status = 'pending'`
-      )
-      .run(input.tradeNo, order.out_trade_no);
-    if (upd.changes === 0) return;
-    db.prepare(
-      `update users set pro_until = datetime(
-         max(
-           coalesce(pro_until, datetime('now')),
-           datetime('now')
-         ),
-         '+' || ? || ' days'
-       ) where id = ?`
-    ).run(planDays(plan), order.user_id);
-  }).immediate();
-
-  return { ok: true };
+  return markPaidAndGrant({
+    db,
+    outTradeNo: order.out_trade_no,
+    userId: order.user_id,
+    sku,
+    tradeNo: input.tradeNo,
+  });
 }
 
 export function isPaid(outTradeNo: string): boolean {
@@ -237,10 +292,11 @@ export function revokePaidOrder(outTradeNo: string): RevokePaidResult {
     | undefined;
   if (!order) return { ok: false, reason: "order_not_found" };
   if (order.status !== "paid") return { ok: false, reason: "not_paid" };
-  const plan = getPlan(order.plan);
-  if (!plan) return { ok: false, reason: "unknown_plan" };
+  const sku = getSku(order.plan);
+  if (!sku) return { ok: false, reason: "unknown_plan" };
 
-  const days = planDays(plan);
+  /* 路径包不加过 pro 天数，撤销时也不用扣；权益随 status 离开 paid 自动失效 */
+  const days = sku.kind === "path" ? 0 : planDays(sku);
   const back = `-${days} days`;
   db.transaction(() => {
     const upd = db
@@ -249,13 +305,14 @@ export function revokePaidOrder(outTradeNo: string): RevokePaidResult {
       )
       .run(order.out_trade_no);
     if (upd.changes === 0) return;
-    db.prepare(
-      `update users set pro_until = case
-         when pro_until is null then null
-         when datetime(pro_until, ?) <= datetime('now') then null
-         else datetime(pro_until, ?)
-       end where id = ?`,
-    ).run(back, back, order.user_id);
+    if (days > 0)
+      db.prepare(
+        `update users set pro_until = case
+           when pro_until is null then null
+           when datetime(pro_until, ?) <= datetime('now') then null
+           else datetime(pro_until, ?)
+         end where id = ?`,
+      ).run(back, back, order.user_id);
   }).immediate();
 
   return { ok: true, days, userId: order.user_id, plan: order.plan };

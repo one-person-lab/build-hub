@@ -1,5 +1,7 @@
 import { getDb } from "@/lib/db";
 import { adminFail, adminOk, requireAdminToken } from "@/lib/admin-auth";
+import { PATH_SKUS } from "@/lib/plans";
+import { firstDownloadedAt } from "@/lib/entitlements";
 
 type Ctx = { params: Promise<{ outTradeNo: string }> };
 
@@ -23,12 +25,28 @@ export async function GET(req: Request, ctx: Ctx) {
     .prepare(
       `select o.out_trade_no, o.user_id, ${ACCOUNT_EXPR} as account,
               o.plan, o.name, o.money, o.status, o.channel, o.trade_no,
-              o.paid_at, o.created_at
+              o.paid_at, o.created_at, o.ref_out_trade_no
        from orders o join users u on u.id = o.user_id
        where o.out_trade_no = ?`,
     )
-    .get(outTradeNo);
+    .get(outTradeNo) as
+    | {
+        out_trade_no: string;
+        user_id: number;
+        plan: string;
+        [k: string]: unknown;
+      }
+    | undefined;
 
   if (!row) return adminFail(404, "order_not_found");
-  return adminOk({ order: row });
+  const pathId = PATH_SKUS.find((s) => s.kind === "path" && s.key === row.plan)
+    ?.pathId;
+  return adminOk({
+    order: {
+      ...row,
+      first_downloaded_at: pathId
+        ? firstDownloadedAt(row.user_id, pathId)
+        : null,
+    },
+  });
 }

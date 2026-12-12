@@ -1,8 +1,15 @@
 import { NextResponse } from "next/server";
 import QRCode from "qrcode";
 import { currentUser } from "@/lib/session";
-import { TEST_PLAN, getPlan, isOwner } from "@/lib/plans";
-import { createOrder, newOutTradeNo } from "@/lib/settle";
+import { TEST_PLAN, getSku, isOwner } from "@/lib/plans";
+import { checkSkuPurchasable, paidPathOrderNo } from "@/lib/entitlements";
+import {
+  cancelPendingOrder,
+  createOrder,
+  findOpenOrder,
+  newOutTradeNo,
+  setOrderCodeUrl,
+} from "@/lib/settle";
 import { nativeOrder, wxConfigured, yuanToFen } from "@/lib/wxpay";
 
 export async function POST(req: Request) {
@@ -11,28 +18,67 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
   const body = await req.json().catch(() => null);
-  const plan = getPlan(String(body?.plan || ""));
+  const sku = getSku(String(body?.plan || ""));
   // 藏在前端不算门禁：非白名单要验证单，跟一个普通坏套餐一样回 400，不透露这道门存在
-  if (!plan || (plan.key === TEST_PLAN.key && !isOwner(user.email))) {
+  if (!sku || (sku.key === TEST_PLAN.key && !isOwner(user.email))) {
     return NextResponse.json({ error: "invalid_plan" }, { status: 400 });
   }
+  // 单项/补差的资格校验在微信配置之前：本地没配商户也能验证拦截逻辑
+  const allowed = checkSkuPurchasable(user, sku);
+  if (!allowed.ok) {
+    return NextResponse.json({ error: allowed.reason }, { status: 409 });
+  }
+
+  // 同 SKU 已有待支付单：直接把原单的付款码再发一次，不另开新单防双扣
+  const open = findOpenOrder(user.id, sku.key);
+  if (open && open.channel === "wx" && open.codeUrl) {
+    const qr = await QRCode.toDataURL(open.codeUrl, { margin: 1, width: 320 });
+    return NextResponse.json({
+      outTradeNo: open.outTradeNo,
+      codeUrl: open.codeUrl,
+      qr,
+      reused: true,
+    });
+  }
+  if (open) {
+    return NextResponse.json(
+      { error: "pending_order_exists", outTradeNo: open.outTradeNo, channel: open.channel },
+      { status: 409 }
+    );
+  }
+
   if (!wxConfigured()) {
     return NextResponse.json({ error: "wxpay_not_configured" }, { status: 503 });
   }
 
   const outTradeNo = newOutTradeNo();
-  createOrder({ outTradeNo, userId: user.id, plan: plan.key, name: plan.name, money: plan.money });
-
+  createOrder({
+    outTradeNo,
+    userId: user.id,
+    plan: sku.key,
+    name: sku.name,
+    money: sku.money,
+    // 补差单回指它抵扣的那笔单项订单，后台核单时两边能对上
+    refOutTradeNo:
+      sku.kind === "pro_upgrade" && sku.requiresPathSku
+        ? (paidPathOrderNo(user.id, sku.requiresPathSku) ?? undefined)
+        : undefined,
+  });
+  let codeUrl: string;
   try {
-    const codeUrl = await nativeOrder({
+    codeUrl = await nativeOrder({
       outTradeNo,
-      description: plan.name,
-      totalFen: yuanToFen(plan.money),
+      description: sku.name,
+      totalFen: yuanToFen(sku.money),
     });
-    const qr = await QRCode.toDataURL(codeUrl, { margin: 1, width: 320 });
-    return NextResponse.json({ outTradeNo, codeUrl, qr });
   } catch (err) {
+    // 下单失败把本地这笔 pending 关掉，免得它把后续重试卡成 pending_order_exists
+    cancelPendingOrder(outTradeNo);
     console.error("wx native order failed:", err);
     return NextResponse.json({ error: "order_failed" }, { status: 502 });
   }
+  // code_url 落库：重复点购买时才能原样重发同一张付款码
+  setOrderCodeUrl(outTradeNo, codeUrl);
+  const qr = await QRCode.toDataURL(codeUrl, { margin: 1, width: 320 });
+  return NextResponse.json({ outTradeNo, codeUrl, qr });
 }

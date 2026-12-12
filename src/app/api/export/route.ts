@@ -8,10 +8,13 @@ import {
   buildFavoritesMarkdown,
   buildLibraryMarkdown,
   buildPackMarkdown,
+  buildPathPackMarkdown,
   buildSampleMarkdown,
   exportFilename,
   type PackInput,
 } from "@/lib/export-content";
+import { hasPathEntitlement, recordPathDownload } from "@/lib/entitlements";
+import { PATH_SKUS } from "@/lib/plans";
 
 type Locale = "zh" | "en";
 
@@ -47,6 +50,29 @@ export async function GET(req: Request) {
 
   const user = await currentUser();
   if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+
+  /* 单项路径包：PRO 或已购未退款的单项用户可下；其余 kind 仍要完整 PRO */
+  if (kind === "path") {
+    const id = url.searchParams.get("id") ?? "";
+    const sku = PATH_SKUS.find((s) => s.kind === "path" && s.pathId === id);
+    if (!sku) return NextResponse.json({ error: "invalid_path" }, { status: 400 });
+    if (!hasPathEntitlement(user, id)) {
+      return NextResponse.json({ error: "path_purchase_required" }, { status: 403 });
+    }
+    const markdown = buildPathPackMarkdown(id, locale);
+    if (!markdown) return NextResponse.json({ error: "invalid_path" }, { status: 400 });
+    // 首次成功下载落库：退款「未下载 7 天内可退」的核验依据；响应头告诉前端是不是首次
+    const first = recordPathDownload(user.id, id);
+    return new NextResponse(markdown, {
+      headers: {
+        "content-type": "text/markdown; charset=utf-8",
+        "content-disposition": `attachment; filename="${exportFilename("path", id)}"`,
+        "cache-control": "no-store",
+        "x-first-download": first ? "1" : "0",
+      },
+    });
+  }
+
   if (!isPro(user)) return NextResponse.json({ error: "pro_required" }, { status: 403 });
 
   if (kind === "library") {

@@ -26,6 +26,54 @@ export function getPlan(key: string): Plan | undefined {
   return [...PLANS, TEST_PLAN].find((p) => p.key === key);
 }
 
+/* ============================================================
+   可售 SKU：PRO 三档 + 验证单照旧；单项路径包与升级补差是 item 66 的新商品。
+   orders.plan 直接存 sku key，退款/核销都按 sku 走。
+   ============================================================ */
+
+export type SkuKind = "pro" | "path" | "pro_upgrade";
+
+export type Sku = Plan & {
+  kind: SkuKind;
+  /** kind=path 时对应的路径 id（/paths/<pathId>） */
+  pathId?: string;
+  /** kind=pro_upgrade 时要求用户已持有的路径 sku key */
+  requiresPathSku?: string;
+};
+
+/** 单项路径包：¥29 一次买断，只解锁这一条路径的离线包，不含 PRO 权益 */
+export const PATH_FIRST_AI_APP: Sku = {
+  key: "path_first_ai_app",
+  name: "BuildHub 路径包 · 做出第一个 AI 应用",
+  money: "29.00",
+  days: 0,
+  kind: "path",
+  pathId: "first-ai-app",
+};
+
+/** 已购单项的用户升级 PRO 终身只补差：¥168 - ¥29 = ¥139，不抵扣月/年卡 */
+export const PRO_UPGRADE_FROM_PATH: Sku = {
+  key: "pro_upgrade_from_first_ai_app",
+  name: "BuildHub PRO 终身（单项补差）",
+  money: "139.00",
+  days: "lifetime",
+  kind: "pro_upgrade",
+  requiresPathSku: PATH_FIRST_AI_APP.key,
+};
+
+export const PATH_SKUS: Sku[] = [PATH_FIRST_AI_APP, PRO_UPGRADE_FROM_PATH];
+
+export function getSku(key: string): Sku | undefined {
+  const plan = getPlan(key);
+  if (plan) return { ...plan, kind: "pro" };
+  return PATH_SKUS.find((s) => s.key === key);
+}
+
+/** 这个 sku 成交后要不要给 pro_until 加天数；路径包本身不加 */
+export function skuGrantsProDays(sku: Sku): boolean {
+  return sku.kind !== "path";
+}
+
 /** 终身 = 40 年（与数据库 datetime('+N days') 兼容的有限值） */
 export function planDays(plan: Plan): number {
   return plan.days === "lifetime" ? 40 * 365 : plan.days;

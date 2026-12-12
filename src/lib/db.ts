@@ -105,6 +105,14 @@ function migrate(d: Database.Database) {
       stars_at INTEGER NOT NULL,
       checked_at INTEGER NOT NULL
     );
+    /* 单项路径包首次成功下载时间：退款「未下载 7 天内可退」的核验依据，
+       与 orders 分开存是因为 PRO 用户没买单项也会下载 */
+    CREATE TABLE IF NOT EXISTS path_downloads (
+      user_id INTEGER NOT NULL REFERENCES users(id),
+      path_id TEXT NOT NULL,
+      first_downloaded_at TEXT NOT NULL,
+      PRIMARY KEY (user_id, path_id)
+    );
   `);
   /* 老库补列：orders 原来只有微信一条渠道，人工开通的单要能被单独捞出来核对 */
   const cols = d.prepare(`pragma table_info(orders)`).all() as { name: string }[];
@@ -117,6 +125,16 @@ function migrate(d: Database.Database) {
   /* GitHub 登录：老库补列；新建表已带这些列 */
   ensureGithubColumns(d);
   ensureAvatarColumn(d);
+  /* 单项付费 MVP：微信 native 码要能复用待支付单，升级补差单要能回指原单 */
+  ensureOrderColumns(d);
+}
+
+function ensureOrderColumns(d: Database.Database) {
+  const cols = d.prepare(`pragma table_info(orders)`).all() as { name: string }[];
+  const names = new Set(cols.map((c) => c.name));
+  if (!names.has("code_url")) d.exec(`alter table orders add column code_url text`);
+  if (!names.has("ref_out_trade_no"))
+    d.exec(`alter table orders add column ref_out_trade_no text`);
 }
 
 function ensureGithubColumns(d: Database.Database) {

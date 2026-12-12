@@ -289,6 +289,272 @@ function explainerMarkdown(e: AnyRecord, locale: Locale): string {
   return lines.filter((x) => x !== "").join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 
+/* ============================================================
+   单项路径包导出（kind=path）：8 步 + 关联资产全文内联 + 上线清单
+   ============================================================ */
+
+/** 专题页正文比 explainerMarkdown 的摘要版厚得多，路径包要的是全文 */
+function explainerFullMarkdown(e: AnyRecord, locale: Locale): string {
+  const L = (zh: string, en: string) => (locale === "en" ? en : zh);
+  const lines: string[] = [`# ${e.title}`, e.oneLiner ? `> ${e.oneLiner}` : ""];
+  if (e.forWhom) lines.push("", `## ${L("写给谁", "Who it is for")}`, "", e.forWhom);
+  if (e.memory?.line) lines.push("", `> ${e.memory.line}`);
+
+  const block = (title: string, intro: unknown, items: unknown, fmt: (x: AnyRecord) => string[]) => {
+    if (!intro && !Array.isArray(items)) return;
+    lines.push("", `## ${title}`);
+    if (typeof intro === "string" && intro) lines.push("", intro);
+    if (Array.isArray(items)) for (const x of items) lines.push("", ...fmt(x));
+  };
+
+  if (e.background)
+    block(L("背景", "Background"), e.background.intro, e.background.chain, (c) => [
+      `### ${c.step ?? ""}`.trim(),
+      c.text ?? "",
+    ]);
+  if (e.problem)
+    block(L("要解决的问题", "The problem"), e.problem.intro, e.problem.items, (i) => [
+      `- **${i.area ?? ""}**: ${i.issue ?? ""}`,
+    ]);
+  if (e.goal)
+    block(L("目标", "Goals"), e.goal.intro, e.goal.items, (i) => [
+      `- **${i.area ?? ""}**: ${i.issue ?? ""}`,
+    ]);
+
+  if (Array.isArray(e.nodes) && e.nodes.length) {
+    lines.push("", `## ${L("系统拆解", "Architecture")}`);
+    for (const n of e.nodes) {
+      lines.push("", `### ${n.label ?? n.id ?? ""}${n.sublabel ? ` · ${n.sublabel}` : ""}`);
+      if (n.oneLine) lines.push("", n.oneLine);
+      if (n.thirtySec) lines.push("", n.thirtySec);
+      if (n.deep) lines.push("", n.deep);
+      if (n.impl) lines.push("", `**${L("实现口径", "Implementation")}**: ${n.impl}`);
+      if (Array.isArray(n.followups) && n.followups.length) {
+        lines.push("", `**${L("追问", "Follow-ups")}**`);
+        for (const f of n.followups) lines.push(`- **Q: ${f.q ?? ""}** A: ${f.a ?? ""}`);
+      }
+    }
+  }
+
+  if (e.techStack) {
+    lines.push("", `## ${L("技术栈与参数", "Tech stack & parameters")}`);
+    if (e.techStack.intro) lines.push("", e.techStack.intro);
+    for (const g of Array.isArray(e.techStack.groups) ? e.techStack.groups : []) {
+      lines.push("", `### ${g.title ?? ""}`);
+      for (const it of Array.isArray(g.items) ? g.items : []) {
+        lines.push(`- **${it.k ?? ""}**: ${it.v ?? ""}`);
+      }
+    }
+  }
+
+  if (e.walkthrough)
+    block(L("走一遍", "Walkthrough"), e.walkthrough.intro, e.walkthrough.steps, (s) => [
+      `- ${s.text ?? ""}`,
+    ]);
+  if (e.pitfalls) {
+    lines.push("", `## ${L("常见坑", "Pitfalls")}`);
+    if (e.pitfallsIntro) lines.push("", e.pitfallsIntro);
+    for (const p of e.pitfalls) {
+      lines.push("", `### ${p.title ?? ""}`, "", p.text ?? "");
+      if (p.fix) lines.push("", `**${L("怎么避", "Fix")}**: ${p.fix}`);
+    }
+  }
+  if (Array.isArray(e.boundaries) && e.boundaries.length) {
+    lines.push("", `## ${L("边界", "Boundaries")}`);
+    for (const b of e.boundaries) lines.push(`- **${b.title ?? ""}**: ${b.text ?? ""}`);
+  }
+  if (e.impact) {
+    lines.push("", `## ${L("影响面与验收", "Impact & gates")}`);
+    if (e.impact.intro) lines.push("", e.impact.intro);
+    if (e.impact.note) lines.push("", `> ${e.impact.note}`);
+    for (const m of Array.isArray(e.impact.metrics) ? e.impact.metrics : [])
+      lines.push(`- **${m.k ?? ""}**: ${m.v ?? ""}`);
+    for (const g of Array.isArray(e.impact.gates) ? e.impact.gates : [])
+      lines.push(`- [ ] **${g.k ?? ""}**: ${g.v ?? ""}`);
+  }
+  if (e.learning)
+    block(L("能带走的判断", "What carries over"), e.learning.intro, e.learning.items, (i) => [
+      `### ${i.title ?? ""}`, i.text ?? "",
+    ]);
+  if (e.review)
+    block(L("复盘自问", "Review"), e.review.intro, e.review.items, (i) => [
+      `- **${i.area ?? ""}** ${i.issue ?? ""}`,
+    ]);
+  if (Array.isArray(e.questions) && e.questions.length) {
+    lines.push("", `## ${L("常见问题", "FAQ")}`);
+    for (const q of e.questions) lines.push(`### ${q.q ?? ""}`, "", q.a ?? "");
+  }
+  return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+
+/** 资产类型 → 全文渲染器；返回 null 表示这个类型还没有离线正文 */
+function assetFullMarkdown(
+  type: string,
+  id: string,
+  locale: Locale
+): { title: string; markdown: string } | null {
+  const pick = <T,>(list: T[], fn: (x: T) => string | undefined): T | undefined =>
+    list.find((x) => fn(x) === id);
+
+  if (type === "term" || type === "style") {
+    const t = findTerm(id, locale) ?? findTerm(id, "zh");
+    if (!t) return null;
+    return { title: t.name, markdown: termMarkdown(t, locale) };
+  }
+  if (type === "prompt") {
+    const p = pick(PROMPTS[locale] ?? PROMPTS.zh, (x) => x.id) ??
+      pick(PROMPTS.zh, (x) => x.id);
+    if (!p) return null;
+    return { title: p.name, markdown: promptMarkdown(p, locale) };
+  }
+  if (type === "skill") {
+    const s = pick(SKILLS[locale] ?? SKILLS.zh, (x) => x.id) ??
+      pick(SKILLS.zh, (x) => x.id);
+    if (!s) return null;
+    return { title: s.name, markdown: skillMarkdown(s, locale) };
+  }
+  if (type === "guide" || type === "playbook") {
+    const g = PLAYBOOKS[id];
+    if (!g) return null;
+    return { title: g.title, markdown: playbookMarkdown(g, locale) };
+  }
+  if (type === "explainer") {
+    const e = EXPLAINERS[id];
+    if (!e) return null;
+    return { title: e.title, markdown: explainerFullMarkdown(e, locale) };
+  }
+  return null;
+}
+
+const LAUNCH_CHECKLIST: Record<Locale, string[]> = {
+  zh: [
+    "有一个能通过网址访问的 AI 应用，手机和电脑都能打开",
+    "提问能得到回答，回答和输入对得上",
+    "接了资料问答的：回答能指出依据，资料里没有答案时直说",
+    "接了工具调用的：至少一个工具真能执行，高风险操作有确认",
+    "有等待和流式状态，失败之后能重试",
+    "密钥保存在服务端，能查看调用用量，常见报错和异常输入都有提示",
+    "域名解析正常、HTTPS 证书有效，http 自动跳 https",
+    "环境变量（模型密钥、数据库等）只在服务端配置，没进前端代码和仓库",
+    "核心链路冒烟：提问 → 回答 → 刷新页面数据还在",
+    "用另一个浏览器/无痕窗口打开公开网址，确认不登录也能用",
+  ],
+  en: [
+    "A working AI app reachable by URL on phone and desktop",
+    "Asking a question returns an answer that matches the input",
+    "If you wired your own docs: answers cite sources and admit when nothing matches",
+    "If you wired tools: at least one tool really executes, risky actions need confirmation",
+    "Loading and streaming states exist; failures can be retried",
+    "Keys live server-side; usage is visible; common errors and bad input are handled",
+    "Domain resolves, HTTPS cert is valid, http redirects to https",
+    "Env vars (model keys, database) are server-side only — not in frontend code or the repo",
+    "Smoke the core loop: ask → answer → reload and data persists",
+    "Open the public URL in a fresh/private browser without login and confirm it works",
+  ],
+};
+
+export function buildPathPackMarkdown(
+  pathId: string,
+  locale: Locale = "zh"
+): string | null {
+  const L = (zh: string, en: string) => (locale === "en" ? en : zh);
+  const raw = PATHS.find((p: AnyRecord) => p.id === pathId);
+  if (!raw) return null;
+  const date = new Date().toISOString().slice(0, 10);
+
+  // 与站内 resolvePath 同一套资产表；这里直接读原始 assets，逐个取全文
+  const steps: { title: string; why: string; done: string; assets: AnyRecord[] }[] =
+    Array.isArray(raw.steps) ? raw.steps : [];
+
+  const out: string[] = [
+    `# ${raw.name} · ${L("路径包", "path pack")} · ${date}`,
+    "",
+    `> ${raw.tagline ?? ""}`,
+    "",
+    `## ${L("这个包怎么用", "How to use this pack")}`,
+    "",
+    L(
+      "这是「做出第一个 AI 应用」的完整离线包：8 步每步写清做什么、怎么算完成，32 份关联材料（提示词、概念、案例、手册、技能）全文内联在对应步骤下面，离线可读、可以直接喂给 AI 编程助手按步执行。",
+      "The complete offline pack for this path: 8 steps with a definition of done each, and all 32 related materials (prompts, concepts, stories, playbooks, skills) inlined in full under their steps. Readable offline and safe to hand to a coding agent."
+    ),
+    "",
+    `- ${L("用法", "Usage")}: ${L("把本文件交给 AI 编程助手，按「第 1 步 → 第 8 步」顺序执行；每步末尾的「完成标志」就是验收标准，没达到就回到这一步。", "Hand this file to your coding agent and work through steps 1 to 8 in order. The done-check at the end of each step is the acceptance test — if it fails, redo that step.")}`,
+    `- ${L("边界", "Scope")}: ${L("本包只含这一条路径：不含其他路径、全库离线包和总 SKILL.md；站内阅读仍免费。", "This pack covers this one path only — no other paths, no full-library pack, no global SKILL.md. Reading on the site stays free.")}`,
+    `- ${L("来源", "Source")}: ${SITE}/paths/${pathId}`,
+    "",
+    `## ${L("目录", "Contents")}`,
+    "",
+  ];
+
+  steps.forEach((s, i) => {
+    out.push(`- [${L(`第 ${i + 1} 步`, `Step ${i + 1}`)} · ${s.title}](#step-${i + 1})`);
+  });
+  out.push("");
+
+  let assetCount = 0;
+  const missing: string[] = [];
+  steps.forEach((s, i) => {
+    out.push(`<a id="step-${i + 1}"></a>`, "", `## ${L(`第 ${i + 1} 步`, `Step ${i + 1}`)} · ${s.title}`, "");
+    if (s.why) out.push(s.why, "");
+    if (s.done)
+      out.push(`**${L("完成标志", "Done when")}**: ${s.done}`, "");
+
+    const assets = Array.isArray(s.assets) ? s.assets : [];
+    if (assets.length) {
+      out.push(`### ${L("本步材料", "Materials for this step")}`, "");
+      for (const a of assets) {
+        const type = String(a?.type ?? "");
+        const id = String(a?.id ?? "");
+        const hit = assetFullMarkdown(type, id, locale);
+        if (!hit) {
+          missing.push(`${type}:${id}`);
+          continue;
+        }
+        assetCount += 1;
+        const anchor = `asset-${type}-${id}`.replace(/[^a-zA-Z0-9_-]+/g, "-");
+        out.push(`<a id="${anchor}"></a>`, "");
+        // 渲染器产物以「# 标题」开头，这里降成三级标题，避免把包的层级冲掉
+        const body = hit.markdown.replace(/^#\s+[^\n]+\n?/, "");
+        const typeLabel =
+          type === "term" || type === "style"
+            ? L("概念", "Concept")
+            : type === "prompt"
+              ? L("提示词", "Prompt")
+              : type === "skill"
+                ? L("技能", "Skill")
+                : type === "explainer"
+                  ? L("案例", "Story")
+                  : L("手册", "Playbook");
+        out.push(`#### ${typeLabel} · ${hit.title}`, "", body, "", "---", "");
+        if (a?.note) out.push(`> ${L("这一步为什么要它", "Why it's here")}: ${a.note}`, "");
+      }
+    }
+  });
+
+  out.push(
+    `<a id="launch-checklist"></a>`,
+    "",
+    `## ${L("上线检查清单", "Launch checklist")}`,
+    "",
+    L("第 8 步走完后逐条核对，全部打勾才算真的上线了。", "Check every box after step 8 — all of them must pass before you call it launched."),
+    "",
+    ...LAUNCH_CHECKLIST[locale].map((item) => `- [ ] ${item}`),
+    "",
+    "---",
+    "",
+    L(
+      `本包共 ${assetCount} 份内联材料。持续更新：重新下载最新版即可，文件名带日期。`,
+      `This pack inlines ${assetCount} materials. Updates: download the latest pack again; the filename carries the date.`
+    ),
+    ""
+  );
+
+  if (missing.length)
+    console.error(`path pack ${pathId}: unresolved assets`, missing);
+
+  return out.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
+}
+
 type Resolved = {
   title: string;
   typeLabel: string;

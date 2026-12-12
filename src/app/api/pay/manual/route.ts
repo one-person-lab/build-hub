@@ -1,51 +1,68 @@
 import { NextResponse } from "next/server";
 import { currentUser } from "@/lib/session";
-import { getPlan, TEST_PLAN } from "@/lib/plans";
+import { TEST_PLAN, getSku } from "@/lib/plans";
+import { checkSkuPurchasable, paidPathOrderNo } from "@/lib/entitlements";
 import {
   closeManualOrder,
   createOrder,
-  findOpenManualOrder,
+  findOpenOrder,
   manualOrderState,
   newOutTradeNo,
 } from "@/lib/settle";
 
 /**
  * 手机端的人工开通单：微信 Native 码在自己手机上扫不了，所以这里只落一张待核销的订单，
- * 金额按套餐价写死，用户在微信里转账，站长在账号页核销。
+ * 金额按 SKU 价写死，用户在微信里转账，站长在账号页核销。
  */
 export async function POST(req: Request) {
   const user = await currentUser();
   if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
   const body = await req.json().catch(() => null);
-  const plan = getPlan(String(body?.plan || ""));
-  if (!plan || plan.key === TEST_PLAN.key)
+  const sku = getSku(String(body?.plan || ""));
+  if (!sku || sku.key === TEST_PLAN.key)
     return NextResponse.json({ error: "invalid_plan" }, { status: 400 });
+  const allowed = checkSkuPurchasable(user, sku);
+  if (!allowed.ok) {
+    return NextResponse.json({ error: allowed.reason }, { status: 409 });
+  }
 
-  const reused = findOpenManualOrder(user.id, plan.key);
-  if (reused)
+  // 同 SKU 待支付单复用：manual 直接回原单；wx 渠道的单让用户回电脑付，别双渠道双扣
+  const open = findOpenOrder(user.id, sku.key);
+  if (open?.channel === "manual") {
     return NextResponse.json({
-      outTradeNo: reused,
-      money: plan.money,
-      name: plan.name,
-      plan: plan.key,
+      outTradeNo: open.outTradeNo,
+      money: sku.money,
+      name: sku.name,
+      plan: sku.key,
       reused: true,
     });
+  }
+  if (open) {
+    return NextResponse.json(
+      { error: "pending_order_exists", outTradeNo: open.outTradeNo, channel: open.channel },
+      { status: 409 }
+    );
+  }
 
   const outTradeNo = newOutTradeNo();
   createOrder({
     outTradeNo,
     userId: user.id,
-    plan: plan.key,
-    name: plan.name,
-    money: plan.money,
+    plan: sku.key,
+    name: sku.name,
+    money: sku.money,
     channel: "manual",
+    refOutTradeNo:
+      sku.kind === "pro_upgrade" && sku.requiresPathSku
+        ? (paidPathOrderNo(user.id, sku.requiresPathSku) ?? undefined)
+        : undefined,
   });
   return NextResponse.json({
     outTradeNo,
-    money: plan.money,
-    name: plan.name,
-    plan: plan.key,
+    money: sku.money,
+    name: sku.name,
+    plan: sku.key,
     reused: false,
   });
 }
