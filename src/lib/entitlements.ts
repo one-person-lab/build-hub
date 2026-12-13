@@ -104,6 +104,32 @@ export function firstDownloadedAt(
 }
 
 /**
+ * 内测赠送：给指定用户直接落一笔 paid 的 path 订单。
+ * 不走支付链路、不发 order_create/pay_success 埋点；is_test=1 统计剔除，
+ * 之后可用 /api/admin/orders/:outTradeNo/revoke 原路收回权益。
+ */
+export function grantPathSku(
+  userId: number,
+  skuKey: string
+):
+  | { ok: true; outTradeNo: string }
+  | { ok: false; reason: "unknown_sku" | "not_path_sku" | "already_owned" } {
+  const sku = PATH_SKUS.find((s) => s.key === skuKey);
+  if (!sku) return { ok: false, reason: "unknown_sku" };
+  if (sku.kind !== "path") return { ok: false, reason: "not_path_sku" };
+  if (ownsPathSku(userId, sku.key)) return { ok: false, reason: "already_owned" };
+
+  const outTradeNo = `grant-${Date.now()}${Math.floor(Math.random() * 1e6)}`;
+  getDb()
+    .prepare(
+      `insert into orders (out_trade_no, user_id, plan, name, money, status, trade_no, channel, paid_at, is_test)
+       values (?, ?, ?, ?, '0.00', 'paid', 'grant', 'manual', ?, 1)`
+    )
+    .run(outTradeNo, userId, sku.key, `${sku.name}·内测赠送`, nowIso());
+  return { ok: true, outTradeNo };
+}
+
+/**
  * ¥0.01 联调测试单资格：OWNER_EMAIL 白名单账号，或管理员在后台给
  * users.test_buyer 置 1 的账号。测试单按真实 SKU 走全流程，金额 0.01、is_test=1。
  */

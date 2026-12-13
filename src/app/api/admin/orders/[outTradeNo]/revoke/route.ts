@@ -31,13 +31,16 @@ export async function POST(req: Request, ctx: Ctx) {
 
   /* order_refunded：退款真正完成（权益回滚）时发，带 sku 与是否已下载过 */
   const order = getDb()
-    .prepare(`select user_id, plan from orders where out_trade_no = ?`)
-    .get(outTradeNo) as { user_id: number; plan: string } | undefined;
+    .prepare(`select user_id, plan, is_test from orders where out_trade_no = ?`)
+    .get(outTradeNo) as
+    | { user_id: number; plan: string; is_test: number }
+    | undefined;
   if (order) {
     const pathId = PATH_SKUS.find((s) => s.kind === "path" && s.key === order.plan)
       ?.pathId;
     trackServer("order_refunded", {
       sku: order.plan,
+      is_test: order.is_test === 1,
       downloaded_before_refund: pathId
         ? !!firstDownloadedAt(order.user_id, pathId)
         : false,

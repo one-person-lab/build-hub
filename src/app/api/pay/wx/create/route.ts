@@ -39,13 +39,16 @@ export async function POST(req: Request) {
   const name = isTest ? `${sku.name}·0.01联调` : sku.name;
 
   // 同 SKU 已有待支付单：直接把原单的付款码再发一次，不另开新单防双扣
-  const open = findOpenOrder(user.id, sku.key);
+  const open = findOpenOrder(user.id, sku.key, isTest);
   if (open && open.channel === "wx" && open.codeUrl) {
     const qr = await QRCode.toDataURL(open.codeUrl, { margin: 1, width: 320 });
     return NextResponse.json({
       outTradeNo: open.outTradeNo,
       codeUrl: open.codeUrl,
       qr,
+      money,
+      name,
+      test: isTest,
       reused: true,
     });
   }

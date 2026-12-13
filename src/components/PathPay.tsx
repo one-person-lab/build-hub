@@ -264,7 +264,7 @@ export default function PathPay({
           offer={offer}
           testAllowed={!!me?.testPurchase}
           onClose={() => setModal(null)}
-          onPaid={(sku, money) => {
+          onPaid={(sku, money, isTest) => {
             setMe(null);
             setModal(null);
             window.dispatchEvent(new Event("vh-me-changed"));
@@ -276,6 +276,7 @@ export default function PathPay({
               track("pro_upgraded_from_path", {
                 from_sku: "path_first_ai_app",
                 diff_amount_fen: fen(money),
+                is_test: isTest,
               });
             }
           }}
@@ -303,7 +304,7 @@ function PathPurchaseModal({
   /** 白名单/手动授权账号可见的 ¥0.01 联调入口 */
   testAllowed: boolean;
   onClose: () => void;
-  onPaid: (sku: string, money: string) => void;
+  onPaid: (sku: string, money: string, isTest: boolean) => void;
 }) {
   const U = COPY[locale];
   const base = locale === "en" ? "/en" : "";
@@ -358,7 +359,7 @@ function PathPurchaseModal({
           sku: skuKey,
           amount_fen: fen(orderMoney),
           channel: "wx",
-          ...(testMode ? { test: true } : {}),
+          is_test: testMode,
         });
         setQr({ outTradeNo: d.outTradeNo, dataUrl: d.qr, codeUrl: d.codeUrl });
         setStep("qr");
@@ -367,7 +368,7 @@ function PathPurchaseModal({
           sku: skuKey,
           amount_fen: fen(orderMoney),
           channel: "manual",
-          ...(testMode ? { test: true } : {}),
+          is_test: testMode,
         });
         setManual({ outTradeNo: d.outTradeNo, money: d.money, name: d.name });
         setStep("manual");
@@ -412,9 +413,9 @@ function PathPurchaseModal({
           sku: skuKey,
           amount_fen: fen(paidMoney),
           channel: "wx",
-          ...(testMode ? { test: true } : {}),
+          is_test: testMode,
         });
-        onPaid(skuKey, paidMoney);
+        onPaid(skuKey, paidMoney, testMode);
       } catch {
         /* 下一轮再试 */
       }
@@ -439,9 +440,9 @@ function PathPurchaseModal({
           sku: skuKey,
           amount_fen: fen(manual.money),
           channel: "manual",
-          ...(testMode ? { test: true } : {}),
+          is_test: testMode,
         });
-        onPaid(skuKey, manual.money);
+        onPaid(skuKey, manual.money, testMode);
       } catch {
         /* 下一轮再试 */
       }

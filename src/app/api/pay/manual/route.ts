@@ -36,13 +36,14 @@ export async function POST(req: Request) {
   const name = isTest ? `${sku.name}·0.01联调` : sku.name;
 
   // 同 SKU 待支付单复用：manual 直接回原单；wx 渠道的单让用户回电脑付，别双渠道双扣
-  const open = findOpenOrder(user.id, sku.key);
+  const open = findOpenOrder(user.id, sku.key, isTest);
   if (open?.channel === "manual") {
     return NextResponse.json({
       outTradeNo: open.outTradeNo,
-      money: sku.money,
-      name: sku.name,
+      money,
+      name,
       plan: sku.key,
+      test: isTest,
       reused: true,
     });
   }

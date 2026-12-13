@@ -39,13 +39,17 @@ export async function GET(req: Request) {
       .get() as { n: number }
   ).n;
 
+  /* 测试单口径与 admin-series 一致：is_test 标记，或历史验证单特征
+     （plan=test / money<=0.01 / verify- 前缀）——老库没标 is_test 的单也不能漏进营收 */
+  const TEST_ORDER = `(is_test = 1 or plan = 'test' or cast(money as real) <= 0.01 or out_trade_no like 'verify-%')`;
+
   /* is_test=1 的联调测试单（真实金额、非经营收入）不进营收 KPI，单列 test* 供审计 */
   const paidTest = (window: string) =>
     db
       .prepare(
         `select count(*) as n, coalesce(sum(cast(money as real)), 0) as amount
          from orders
-         where status = 'paid' and is_test = 1 and ${window}`,
+         where status = 'paid' and ${TEST_ORDER} and ${window}`,
       )
       .get() as { n: number; amount: number };
 
@@ -53,7 +57,7 @@ export async function GET(req: Request) {
     .prepare(
       `select count(*) as n, coalesce(sum(cast(money as real)), 0) as amount
        from orders
-       where status = 'paid' and is_test = 0 and date(paid_at) = date('now')`,
+       where status = 'paid' and not ${TEST_ORDER} and date(paid_at) = date('now')`,
     )
     .get() as { n: number; amount: number };
 
@@ -61,7 +65,7 @@ export async function GET(req: Request) {
     .prepare(
       `select count(*) as n, coalesce(sum(cast(money as real)), 0) as amount
        from orders
-       where status = 'paid' and is_test = 0 and datetime(paid_at) >= datetime('now', '-7 days')`,
+       where status = 'paid' and not ${TEST_ORDER} and datetime(paid_at) >= datetime('now', '-7 days')`,
     )
     .get() as { n: number; amount: number };
 
@@ -69,7 +73,7 @@ export async function GET(req: Request) {
     .prepare(
       `select count(*) as n, coalesce(sum(cast(money as real)), 0) as amount
        from orders
-       where status = 'paid' and is_test = 0 and date(paid_at) >= date('now', 'start of month')`,
+       where status = 'paid' and not ${TEST_ORDER} and date(paid_at) >= date('now', 'start of month')`,
     )
     .get() as { n: number; amount: number };
 

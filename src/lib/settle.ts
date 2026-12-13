@@ -39,18 +39,22 @@ export function createOrder(input: {
     );
 }
 
-/** 同一用户同一 SKU 还没关掉的待支付单：渠道不限，防止双渠道各下一单被重复支付 */
+/**
+ * 同一用户同一 SKU 还没关掉的待支付单：渠道不限，防止双渠道各下一单被重复支付。
+ * 测试单（is_test=1）与正式单互不占位：联调的 ¥0.01 单不该卡住真钱购买，反之亦然。
+ */
 export function findOpenOrder(
   userId: number,
-  plan: string
+  plan: string,
+  isTest = false
 ): { outTradeNo: string; channel: string; codeUrl: string | null } | null {
   const row = getDb()
     .prepare(
       `select out_trade_no, channel, code_url from orders
-       where user_id = ? and plan = ? and status = 'pending'
+       where user_id = ? and plan = ? and status = 'pending' and is_test = ?
        order by created_at desc limit 1`
     )
-    .get(userId, plan) as
+    .get(userId, plan, isTest ? 1 : 0) as
     | { out_trade_no: string; channel: string; code_url: string | null }
     | undefined;
   return row
