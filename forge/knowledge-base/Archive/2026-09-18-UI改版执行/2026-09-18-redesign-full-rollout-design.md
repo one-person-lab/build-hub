@@ -1,3 +1,13 @@
+---
+title: BuildHub UI 全面铺开（深色图鉴风 + 图鉴式导航）设计文档
+type: design-standard
+status: deprecated
+created: 2026-09-18
+updated: 2026-09-18
+sources: []
+tags: [UI改版]
+---
+
 # BuildHub UI 全面铺开（深色图鉴风 + 图鉴式导航）设计文档
 
 日期：2026-09-18 · 分支基线：`redesign-baseline`（af485a7）· 样张出处：`redesign/ui-v2`（http://localhost:3001/redesign）

@@ -1,3 +1,13 @@
+---
+title: BuildHub 市场调研：已走通的流程与可抄作业
+type: research
+status: active
+created: 2026-09-16
+updated: 2026-09-16
+sources: []
+tags: [市场调研, BuildHub]
+---
+
 # BuildHub 市场调研：已走通的流程与可抄作业
 
 > 调研日期：2026-09-15 ｜ 目的：验证「开源免费内容 + 视频引流 + 付费核心 + 受益人导向」模型，提取市场上**真实跑通过程**的具体机制，避免闭门造车。

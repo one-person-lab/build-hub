@@ -1,3 +1,13 @@
+---
+title: BuildHub UI 全面铺开实施计划
+type: method
+status: deprecated
+created: 2026-09-18
+updated: 2026-09-18
+sources: []
+tags: [UI改版]
+---
+
 # BuildHub UI 全面铺开实施计划
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
