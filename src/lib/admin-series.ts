@@ -91,6 +91,7 @@ type PaidRow = {
   money: number | null;
   plan: string | null;
   outTradeNo: string | null;
+  isTest: number | null;
 };
 
 type TimeRow = { ms: number | null };
@@ -142,7 +143,7 @@ export function buildSeries(
   const paidRows = db
     .prepare(
       `SELECT unixepoch(paid_at) * 1000 AS ms, cast(money AS real) AS money,
-              plan, out_trade_no AS outTradeNo
+              plan, out_trade_no AS outTradeNo, is_test AS isTest
          FROM orders WHERE status = 'paid' AND paid_at IS NOT NULL`,
     )
     .all() as PaidRow[];
@@ -154,7 +155,8 @@ export function buildSeries(
     const isTest =
       amount <= 0.01 ||
       row.plan === 'test' ||
-      /^verify-/i.test(row.outTradeNo ?? '');
+      /^verify-/i.test(row.outTradeNo ?? '') ||
+      row.isTest === 1;
     if (isTest) {
       bucket.testOrders += 1;
       bucket.testRevenue = round2(bucket.testRevenue + amount);

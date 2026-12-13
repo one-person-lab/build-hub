@@ -20,6 +20,7 @@ type Me = {
   ownedPaths: string[];
   canUpgradeProDiff: boolean;
   pathOffers: PathOfferInfo[];
+  testPurchase?: boolean;
 };
 
 type Step = "confirm" | "qr" | "manual";
@@ -261,6 +262,7 @@ export default function PathPay({
           pathName={pathName}
           steps={steps}
           offer={offer}
+          testAllowed={!!me?.testPurchase}
           onClose={() => setModal(null)}
           onPaid={(sku, money) => {
             setMe(null);
@@ -289,6 +291,7 @@ function PathPurchaseModal({
   pathName,
   steps,
   offer,
+  testAllowed,
   onClose,
   onPaid,
 }: {
@@ -297,6 +300,8 @@ function PathPurchaseModal({
   pathName: string;
   steps: { title: string; assets: { typeLabel: string; title: string }[] }[];
   offer: PathOfferInfo | null;
+  /** 白名单/手动授权账号可见的 ¥0.01 联调入口 */
+  testAllowed: boolean;
   onClose: () => void;
   onPaid: (sku: string, money: string) => void;
 }) {
@@ -309,6 +314,9 @@ function PathPurchaseModal({
   const [siteHost, setSiteHost] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  // 联调模式：真实 SKU 全流程、金额 0.01、订单 is_test=1 统计剔除
+  const [testMode, setTestMode] = useState(false);
+  const [paidMoney, setPaidMoney] = useState(money);
   const [qr, setQr] = useState<{ outTradeNo: string; dataUrl: string; codeUrl: string } | null>(null);
   const [manual, setManual] = useState<{ outTradeNo: string; money: string; name: string } | null>(null);
 
@@ -335,7 +343,7 @@ function PathPurchaseModal({
       const r = await fetch(via === "wx" ? "/api/pay/wx/create" : "/api/pay/manual", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ plan: skuKey }),
+        body: JSON.stringify({ plan: skuKey, test: testMode || undefined }),
       });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) {
@@ -343,19 +351,23 @@ function PathPurchaseModal({
         setErr(key ? U[key] : U.errGeneric);
         return;
       }
+      const orderMoney = String(d.money ?? money);
+      setPaidMoney(orderMoney);
       if (via === "wx") {
         track("order_create", {
           sku: skuKey,
-          amount_fen: fen(d.money ?? money),
+          amount_fen: fen(orderMoney),
           channel: "wx",
+          ...(testMode ? { test: true } : {}),
         });
         setQr({ outTradeNo: d.outTradeNo, dataUrl: d.qr, codeUrl: d.codeUrl });
         setStep("qr");
       } else {
         track("order_create", {
           sku: skuKey,
-          amount_fen: fen(d.money ?? money),
+          amount_fen: fen(orderMoney),
           channel: "manual",
+          ...(testMode ? { test: true } : {}),
         });
         setManual({ outTradeNo: d.outTradeNo, money: d.money, name: d.name });
         setStep("manual");
@@ -396,8 +408,13 @@ function PathPurchaseModal({
         if (!d.paid || stop) return;
         stop = true;
         clearInterval(t);
-        track("pay_success", { sku: skuKey, amount_fen: fen(money), channel: "wx" });
-        onPaid(skuKey, money);
+        track("pay_success", {
+          sku: skuKey,
+          amount_fen: fen(paidMoney),
+          channel: "wx",
+          ...(testMode ? { test: true } : {}),
+        });
+        onPaid(skuKey, paidMoney);
       } catch {
         /* 下一轮再试 */
       }
@@ -418,7 +435,12 @@ function PathPurchaseModal({
         if (d.status !== "paid" || stop) return;
         stop = true;
         clearInterval(t);
-        track("pay_success", { sku: skuKey, amount_fen: fen(manual.money), channel: "manual" });
+        track("pay_success", {
+          sku: skuKey,
+          amount_fen: fen(manual.money),
+          channel: "manual",
+          ...(testMode ? { test: true } : {}),
+        });
         onPaid(skuKey, manual.money);
       } catch {
         /* 下一轮再试 */
@@ -480,9 +502,34 @@ function PathPurchaseModal({
             )}
             <p className="fineprint">{U.notIncluded}</p>
             {err && <p className="rd-pro-err">{err}</p>}
-            <button className="rd-btn rd-btn-block" disabled={busy} onClick={() => void startPay()}>
-              {isUpgrade ? U.upgradeCta : U.payCta}
-            </button>
+            {!testMode ? (
+              <button className="rd-btn rd-btn-block" disabled={busy} onClick={() => void startPay()}>
+                {isUpgrade ? U.upgradeCta : U.payCta}
+              </button>
+            ) : null}
+            {testAllowed && !testMode ? (
+              <button
+                type="button"
+                className="rd-btn-ghost rd-btn-block"
+                disabled={busy}
+                onClick={() => {
+                  setTestMode(true);
+                  setPaidMoney("0.01");
+                }}
+              >
+                {locale === "zh" ? "¥0.01 联调测试（真实流程，统计剔除）" : "¥0.01 integration test"}
+              </button>
+            ) : null}
+            {testMode ? (
+              <button
+                type="button"
+                className="rd-btn rd-btn-block"
+                disabled={busy}
+                onClick={() => void startPay()}
+              >
+                {locale === "zh" ? "微信支付 ¥0.01（测试）" : "Pay ¥0.01 (test)"}
+              </button>
+            ) : null}
             <p className="fineprint">{U.refundHint}</p>
             <button type="button" className="rd-pro-later" onClick={onClose}>
               {U.later}
@@ -497,7 +544,8 @@ function PathPurchaseModal({
           <>
             <h3>{U.scan}</h3>
             <p className="sub">
-              {U.payAmount} <b className="rd-pay-amount">¥{fmtMoney(money)}</b>
+              {U.payAmount} <b className="rd-pay-amount">¥{fmtMoney(paidMoney)}</b>
+              {testMode ? " · 联调测试单" : ""}
             </p>
             <div className="rd-qr">
               {/* eslint-disable-next-line @next/next/no-img-element */}

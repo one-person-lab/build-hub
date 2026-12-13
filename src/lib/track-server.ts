@@ -22,7 +22,7 @@ export function trackServer(
           hostname: "buildhub.cn",
           url: "/api/admin",
           name: event,
-          data: data ?? {},
+          data: { env: process.env.APP_ENV || "prod", ...data },
         },
       }),
     }).catch(() => {});

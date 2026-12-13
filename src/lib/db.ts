@@ -127,6 +127,7 @@ function migrate(d: Database.Database) {
   ensureAvatarColumn(d);
   /* 单项付费 MVP：微信 native 码要能复用待支付单，升级补差单要能回指原单 */
   ensureOrderColumns(d);
+  ensureUserTestBuyer(d);
 }
 
 function ensureOrderColumns(d: Database.Database) {
@@ -135,6 +136,23 @@ function ensureOrderColumns(d: Database.Database) {
   if (!names.has("code_url")) d.exec(`alter table orders add column code_url text`);
   if (!names.has("ref_out_trade_no"))
     d.exec(`alter table orders add column ref_out_trade_no text`);
+  /* 联调测试单标记：真实金额但非经营收入，统计剔除到 test* 桶，订单本身照常结算/退款 */
+  if (!names.has("is_test"))
+    d.exec(`alter table orders add column is_test integer not null default 0`);
+  if (!names.has("test_marked_at"))
+    d.exec(`alter table orders add column test_marked_at text`);
+  if (!names.has("test_marked_by"))
+    d.exec(`alter table orders add column test_marked_by text`);
+  if (!names.has("test_note"))
+    d.exec(`alter table orders add column test_note text`);
+}
+
+/** ¥0.01 联调测试单资格：OWNER_EMAIL 白名单之外，管理员可按账号手动开 test_buyer */
+function ensureUserTestBuyer(d: Database.Database) {
+  const cols = d.prepare(`pragma table_info(users)`).all() as { name: string }[];
+  if (!cols.some((c) => c.name === "test_buyer")) {
+    d.exec(`alter table users add column test_buyer integer not null default 0`);
+  }
 }
 
 function ensureGithubColumns(d: Database.Database) {

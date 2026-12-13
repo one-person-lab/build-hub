@@ -18,11 +18,13 @@ export function createOrder(input: {
   channel?: "wx" | "manual";
   codeUrl?: string;
   refOutTradeNo?: string;
+  /** ¥0.01 联调测试单：金额非实付，统计一律剔除 */
+  isTest?: boolean;
 }): void {
   getDb()
     .prepare(
-      `insert into orders (out_trade_no, user_id, plan, name, money, channel, code_url, ref_out_trade_no)
-       values (?, ?, ?, ?, ?, ?, ?, ?)`
+      `insert into orders (out_trade_no, user_id, plan, name, money, channel, code_url, ref_out_trade_no, is_test)
+       values (?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
     .run(
       input.outTradeNo,
@@ -32,7 +34,8 @@ export function createOrder(input: {
       input.money,
       input.channel ?? "wx",
       input.codeUrl ?? null,
-      input.refOutTradeNo ?? null
+      input.refOutTradeNo ?? null,
+      input.isTest ? 1 : 0
     );
 }
 

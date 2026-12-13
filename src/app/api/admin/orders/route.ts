@@ -17,6 +17,11 @@ export type AdminOrderRow = {
   /** 单项路径包的首次成功下载时间：退款「未下载 7 天内可退」核验用 */
   first_downloaded_at: string | null;
   ref_out_trade_no: string | null;
+  /** 联调测试单标记：1 时经营统计剔除到 test* 桶 */
+  is_test: number;
+  test_marked_at: string | null;
+  test_marked_by: string | null;
+  test_note: string | null;
 };
 
 const ACCOUNT_EXPR = `coalesce(
@@ -80,7 +85,8 @@ export async function GET(req: Request) {
     .prepare(
       `select o.out_trade_no, o.user_id, ${ACCOUNT_EXPR} as account,
               o.plan, o.name, o.money, o.status, o.channel, o.trade_no,
-              o.paid_at, o.created_at, o.ref_out_trade_no
+              o.paid_at, o.created_at, o.ref_out_trade_no,
+              o.is_test, o.test_marked_at, o.test_marked_by, o.test_note
        from orders o join users u on u.id = o.user_id
        ${whereSql}
        order by coalesce(o.paid_at, o.created_at) desc

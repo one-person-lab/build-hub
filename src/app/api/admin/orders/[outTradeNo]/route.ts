@@ -25,7 +25,8 @@ export async function GET(req: Request, ctx: Ctx) {
     .prepare(
       `select o.out_trade_no, o.user_id, ${ACCOUNT_EXPR} as account,
               o.plan, o.name, o.money, o.status, o.channel, o.trade_no,
-              o.paid_at, o.created_at, o.ref_out_trade_no
+              o.paid_at, o.created_at, o.ref_out_trade_no,
+              o.is_test, o.test_marked_at, o.test_marked_by, o.test_note
        from orders o join users u on u.id = o.user_id
        where o.out_trade_no = ?`,
     )

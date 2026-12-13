@@ -41,6 +41,15 @@ function source(): string {
   return sourceCache;
 }
 
+/**
+ * 部署环境维度：beta/预览环境与生产共用同一个 Umami 站点，
+ * 靠 hostname 区分，联调数据在看板里可按 env 过滤剔除。
+ */
+function env(): string {
+  if (typeof window === "undefined") return "prod";
+  return window.location.hostname === "buildhub.cn" ? "prod" : "beta";
+}
+
 /* 首次加载就把来源写进 sessionStorage：等到 track 才抓，
    落地页的 utm 早被客户端路由换掉了 */
 if (typeof window !== "undefined") sourceCache = captureSource();
@@ -50,5 +59,5 @@ export function track(event: string, data?: Record<string, unknown>) {
   if (typeof window === "undefined") return;
   // 手机是主流量入口，也是付费断头路所在，所以每个事件都带上设备
   const device = window.matchMedia("(hover: none)").matches ? "mobile" : "desktop";
-  window.umami?.track(event, { device, source: source(), ...data });
+  window.umami?.track(event, { device, env: env(), source: source(), ...data });
 }

@@ -1,6 +1,6 @@
 import { getDb, nowIso } from "./db";
 import { isPro, type AuthUser } from "./session";
-import { PATH_SKUS, type Sku } from "./plans";
+import { PATH_SKUS, isOwner, type Sku } from "./plans";
 
 /**
  * 单项路径包权益：paid 且未 revoked 的 path 类订单即权益来源。
@@ -101,6 +101,19 @@ export function firstDownloadedAt(
     .prepare(`select first_downloaded_at from path_downloads where user_id = ? and path_id = ?`)
     .get(userId, pathId) as { first_downloaded_at: string } | undefined;
   return row?.first_downloaded_at ?? null;
+}
+
+/**
+ * ¥0.01 联调测试单资格：OWNER_EMAIL 白名单账号，或管理员在后台给
+ * users.test_buyer 置 1 的账号。测试单按真实 SKU 走全流程，金额 0.01、is_test=1。
+ */
+export function canTestPurchase(user: AuthUser | null): boolean {
+  if (!user) return false;
+  if (isOwner(user.email)) return true;
+  const row = getDb()
+    .prepare(`select test_buyer from users where id = ?`)
+    .get(user.id) as { test_buyer: number } | undefined;
+  return !!row?.test_buyer;
 }
 
 export type SkuReject =

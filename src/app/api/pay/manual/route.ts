@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { currentUser } from "@/lib/session";
 import { TEST_PLAN, getSku } from "@/lib/plans";
-import { checkSkuPurchasable, paidPathOrderNo } from "@/lib/entitlements";
+import { canTestPurchase, checkSkuPurchasable, paidPathOrderNo } from "@/lib/entitlements";
 import {
   closeManualOrder,
   createOrder,
@@ -27,6 +27,14 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: allowed.reason }, { status: 409 });
   }
 
+  // ¥0.01 联调测试单：与微信渠道同一套资格，金额锁 0.01、is_test=1
+  const isTest = body?.test === true;
+  if (isTest && !canTestPurchase(user)) {
+    return NextResponse.json({ error: "invalid_plan" }, { status: 400 });
+  }
+  const money = isTest ? "0.01" : sku.money;
+  const name = isTest ? `${sku.name}·0.01联调` : sku.name;
+
   // 同 SKU 待支付单复用：manual 直接回原单；wx 渠道的单让用户回电脑付，别双渠道双扣
   const open = findOpenOrder(user.id, sku.key);
   if (open?.channel === "manual") {
@@ -50,9 +58,10 @@ export async function POST(req: Request) {
     outTradeNo,
     userId: user.id,
     plan: sku.key,
-    name: sku.name,
-    money: sku.money,
+    name,
+    money,
     channel: "manual",
+    isTest,
     refOutTradeNo:
       sku.kind === "pro_upgrade" && sku.requiresPathSku
         ? (paidPathOrderNo(user.id, sku.requiresPathSku) ?? undefined)
@@ -60,9 +69,10 @@ export async function POST(req: Request) {
   });
   return NextResponse.json({
     outTradeNo,
-    money: sku.money,
-    name: sku.name,
+    money,
+    name,
     plan: sku.key,
+    test: isTest,
     reused: false,
   });
 }

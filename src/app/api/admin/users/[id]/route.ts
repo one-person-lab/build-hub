@@ -21,7 +21,7 @@ export async function GET(req: Request, ctx: Ctx) {
   const db = getDb();
   const user = db
     .prepare(
-      `select id, email, wx_nickname, gh_login, gh_name, avatar_url, pro_until, created_at
+      `select id, email, wx_nickname, gh_login, gh_name, avatar_url, pro_until, test_buyer, created_at
        from users where id = ?`,
     )
     .get(id) as
@@ -33,6 +33,7 @@ export async function GET(req: Request, ctx: Ctx) {
         gh_name: string | null;
         avatar_url: string | null;
         pro_until: string | null;
+        test_buyer: number;
         created_at: string;
       }
     | undefined;

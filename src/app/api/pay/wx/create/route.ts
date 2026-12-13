@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import QRCode from "qrcode";
 import { currentUser } from "@/lib/session";
 import { TEST_PLAN, getSku, isOwner } from "@/lib/plans";
-import { checkSkuPurchasable, paidPathOrderNo } from "@/lib/entitlements";
+import { canTestPurchase, checkSkuPurchasable, paidPathOrderNo } from "@/lib/entitlements";
 import {
   cancelPendingOrder,
   createOrder,
@@ -28,6 +28,15 @@ export async function POST(req: Request) {
   if (!allowed.ok) {
     return NextResponse.json({ error: allowed.reason }, { status: 409 });
   }
+
+  // ¥0.01 联调测试单：走真实 SKU 全流程，金额锁 0.01、is_test=1 统计剔除；
+  // 资格 = OWNER_EMAIL 白名单或后台手动授权的 test_buyer，藏在前端不算门禁
+  const isTest = body?.test === true;
+  if (isTest && !canTestPurchase(user)) {
+    return NextResponse.json({ error: "invalid_plan" }, { status: 400 });
+  }
+  const money = isTest ? "0.01" : sku.money;
+  const name = isTest ? `${sku.name}·0.01联调` : sku.name;
 
   // 同 SKU 已有待支付单：直接把原单的付款码再发一次，不另开新单防双扣
   const open = findOpenOrder(user.id, sku.key);
@@ -56,8 +65,9 @@ export async function POST(req: Request) {
     outTradeNo,
     userId: user.id,
     plan: sku.key,
-    name: sku.name,
-    money: sku.money,
+    name,
+    money,
+    isTest,
     // 补差单回指它抵扣的那笔单项订单，后台核单时两边能对上
     refOutTradeNo:
       sku.kind === "pro_upgrade" && sku.requiresPathSku
@@ -68,8 +78,8 @@ export async function POST(req: Request) {
   try {
     codeUrl = await nativeOrder({
       outTradeNo,
-      description: sku.name,
-      totalFen: yuanToFen(sku.money),
+      description: name,
+      totalFen: yuanToFen(money),
     });
   } catch (err) {
     // 下单失败把本地这笔 pending 关掉，免得它把后续重试卡成 pending_order_exists
@@ -80,5 +90,5 @@ export async function POST(req: Request) {
   // code_url 落库：重复点购买时才能原样重发同一张付款码
   setOrderCodeUrl(outTradeNo, codeUrl);
   const qr = await QRCode.toDataURL(codeUrl, { margin: 1, width: 320 });
-  return NextResponse.json({ outTradeNo, codeUrl, qr });
+  return NextResponse.json({ outTradeNo, codeUrl, qr, money, name, test: isTest });
 }

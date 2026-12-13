@@ -39,11 +39,21 @@ export async function GET(req: Request) {
       .get() as { n: number }
   ).n;
 
+  /* is_test=1 的联调测试单（真实金额、非经营收入）不进营收 KPI，单列 test* 供审计 */
+  const paidTest = (window: string) =>
+    db
+      .prepare(
+        `select count(*) as n, coalesce(sum(cast(money as real)), 0) as amount
+         from orders
+         where status = 'paid' and is_test = 1 and ${window}`,
+      )
+      .get() as { n: number; amount: number };
+
   const paidToday = db
     .prepare(
       `select count(*) as n, coalesce(sum(cast(money as real)), 0) as amount
        from orders
-       where status = 'paid' and date(paid_at) = date('now')`,
+       where status = 'paid' and is_test = 0 and date(paid_at) = date('now')`,
     )
     .get() as { n: number; amount: number };
 
@@ -51,7 +61,7 @@ export async function GET(req: Request) {
     .prepare(
       `select count(*) as n, coalesce(sum(cast(money as real)), 0) as amount
        from orders
-       where status = 'paid' and datetime(paid_at) >= datetime('now', '-7 days')`,
+       where status = 'paid' and is_test = 0 and datetime(paid_at) >= datetime('now', '-7 days')`,
     )
     .get() as { n: number; amount: number };
 
@@ -59,9 +69,13 @@ export async function GET(req: Request) {
     .prepare(
       `select count(*) as n, coalesce(sum(cast(money as real)), 0) as amount
        from orders
-       where status = 'paid' and date(paid_at) >= date('now', 'start of month')`,
+       where status = 'paid' and is_test = 0 and date(paid_at) >= date('now', 'start of month')`,
     )
     .get() as { n: number; amount: number };
+
+  const paidTestToday = paidTest(`date(paid_at) = date('now')`);
+  const paidTest7d = paidTest(`datetime(paid_at) >= datetime('now', '-7 days')`);
+  const paidTestMtd = paidTest(`date(paid_at) >= date('now', 'start of month')`);
 
   const manualPending = (
     db
@@ -102,6 +116,12 @@ export async function GET(req: Request) {
     paidAmount7d: Number(paid7d.amount.toFixed(2)),
     paidOrdersMtd: paidMtd.n,
     paidAmountMtd: Number(paidMtd.amount.toFixed(2)),
+    paidTestOrdersToday: paidTestToday.n,
+    paidTestAmountToday: Number(paidTestToday.amount.toFixed(2)),
+    paidTestOrders7d: paidTest7d.n,
+    paidTestAmount7d: Number(paidTest7d.amount.toFixed(2)),
+    paidTestOrdersMtd: paidTestMtd.n,
+    paidTestAmountMtd: Number(paidTestMtd.amount.toFixed(2)),
     manualPending,
     copyTop7d,
   });
