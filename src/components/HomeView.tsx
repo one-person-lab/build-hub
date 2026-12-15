@@ -429,7 +429,7 @@ export default function HomeView({ locale = "zh" }: { locale?: Locale }) {
       <HomeNav locale={locale} isLight={isLight} onToggleMode={toggleMode} counts={counts} />
 
       <main className="rb-main">
-        {/* ============ HERO ============ */}
+        {/* HERO */}
         <section className="rb-hero">
           <div className="rb-hero-bg" aria-hidden>
             <span className="rb-hero-glow rb-hero-glow-a" />
@@ -494,7 +494,7 @@ export default function HomeView({ locale = "zh" }: { locale?: Locale }) {
           </div>
         </section>
 
-        {/* ============ SIX CELLS ============ */}
+        {/* SIX CELLS */}
         <section className="rb-section">
           <div className="rb-container">
             <div className="rb-section-head rb-reveal">
@@ -525,7 +525,7 @@ export default function HomeView({ locale = "zh" }: { locale?: Locale }) {
           </div>
         </section>
 
-        {/* ============ TEMPLATE CAROUSEL ============ */}
+        {/* TEMPLATE CAROUSEL */}
         <section className="rb-section">
           <div className="rb-container">
             <div className="rb-section-head rb-reveal">
@@ -558,7 +558,7 @@ export default function HomeView({ locale = "zh" }: { locale?: Locale }) {
           </div>
         </section>
 
-        {/* ============ TABBED SHOWCASE ============ */}
+        {/* TABBED SHOWCASE */}
         <section className="rb-section">
           <div className="rb-container">
             <div className="rb-section-head rb-reveal">
@@ -621,7 +621,7 @@ export default function HomeView({ locale = "zh" }: { locale?: Locale }) {
           </div>
         </section>
 
-        {/* ============ AGENT KIT ============ */}
+        {/* AGENT KIT */}
         <section className="rb-section">
           <div className="rb-container">
             <div className="rb-section-head rb-reveal">
@@ -647,7 +647,7 @@ export default function HomeView({ locale = "zh" }: { locale?: Locale }) {
           </div>
         </section>
 
-        {/* ============ PRICING ============ */}
+        {/* PRICING */}
         <section className="rb-section rb-pricing-section">
           <div className="rb-container">
             <div className="rb-pricing-head rb-reveal">
@@ -714,7 +714,7 @@ export default function HomeView({ locale = "zh" }: { locale?: Locale }) {
           </div>
         </section>
 
-        {/* ============ FAQ ============ */}
+        {/* FAQ */}
         <section className="rb-section rb-faq">
           <div className="rb-container">
             <div className="rb-faq-left rb-reveal">
@@ -779,7 +779,7 @@ export default function HomeView({ locale = "zh" }: { locale?: Locale }) {
           </div>
         </section>
 
-        {/* ============ FINAL CTA ============ */}
+        {/* FINAL CTA */}
         <section className="rb-final">
           <div className="rb-container rb-final-inner">
             <h2>

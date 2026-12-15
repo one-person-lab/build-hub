@@ -20,7 +20,7 @@ export const DELIVERY_STEPS = [
 
 export const ENGINEERING_PRACTICES: Practice[] = [
 
-  /* ============ 01 · AI 编程实践 ============ */
+  /* 01 · AI 编程实践 */
   {
     id: "ai-coding",
     no: "01",
@@ -205,7 +205,7 @@ export const ENGINEERING_PRACTICES: Practice[] = [
     },
   },
 
-  /* ============ 02 · 架构设计实践 ============ */
+  /* 02 · 架构设计实践 */
   {
     id: "architecture",
     no: "02",
@@ -385,7 +385,7 @@ Revisit：设备量超过 5 万或需要双向强一致时重新评估`,
     },
   },
 
-  /* ============ 03 · 自动化测试 ============ */
+  /* 03 · 自动化测试 */
   {
     id: "testing",
     no: "03",
@@ -560,7 +560,7 @@ Revisit：设备量超过 5 万或需要双向强一致时重新评估`,
     },
   },
 
-  /* ============ 04 · 质量与交付 ============ */
+  /* 04 · 质量与交付 */
   {
     id: "delivery",
     no: "04",

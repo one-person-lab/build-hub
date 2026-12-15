@@ -26,10 +26,8 @@ export function getPlan(key: string): Plan | undefined {
   return [...PLANS, TEST_PLAN].find((p) => p.key === key);
 }
 
-/* ============================================================
-   可售 SKU：PRO 三档 + 验证单照旧；单项路径包与升级补差是 item 66 的新商品。
-   orders.plan 直接存 sku key，退款/核销都按 sku 走。
-   ============================================================ */
+/* 可售 SKU：PRO 三档 + 验证单照旧；单项路径包与升级补差是 item 66 的新商品。
+   orders.plan 直接存 sku key，退款/核销都按 sku 走。 */
 
 export type SkuKind = "pro" | "path" | "pro_upgrade";
 

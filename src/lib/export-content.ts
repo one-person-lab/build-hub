@@ -289,9 +289,7 @@ function explainerMarkdown(e: AnyRecord, locale: Locale): string {
   return lines.filter((x) => x !== "").join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 
-/* ============================================================
-   单项路径包导出（kind=path）：8 步 + 关联资产全文内联 + 上线清单
-   ============================================================ */
+/* 单项路径包导出（kind=path）：8 步 + 关联资产全文内联 + 上线清单 */
 
 /** 专题页正文比 explainerMarkdown 的摘要版厚得多，路径包要的是全文 */
 function explainerFullMarkdown(e: AnyRecord, locale: Locale): string {
@@ -810,9 +808,7 @@ export function buildPackMarkdown(input: PackInput, locale: Locale = "zh"): stri
   return out.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
 }
 
-/* ============================================================
-   PRO 离线包 / SKILL.md
-   ============================================================ */
+/* PRO 离线包 / SKILL.md */
 
 const DESIGN_CATALOG: Record<Locale, AnyRecord | undefined> = {
   zh: (catalogs as unknown as AnyRecord[]).find((c) => c.key === "design"),

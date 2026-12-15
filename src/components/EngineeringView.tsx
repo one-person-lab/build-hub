@@ -68,7 +68,7 @@ function SpecBlock({ block }: { block: ContentBlock }) {
   );
 }
 
-/* ============================ 列表页 ============================ */
+/* 列表页 */
 
 export function EngineeringIndex() {
   const ids = useMemo(() => INDEX_SECTIONS.map((s) => s.id), []);
@@ -158,7 +158,7 @@ export function EngineeringIndex() {
   );
 }
 
-/* ============================ 详情页 ============================ */
+/* 详情页 */
 
 export function PracticeDetail({ practice }: { practice: Practice }) {
   const ids = useMemo(() => PRACTICE_SECTIONS.map((s) => s.id), []);

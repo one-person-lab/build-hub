@@ -28,7 +28,7 @@ description: 当用户用大白话描述界面、交互、状态或报错（"鼠
 不要把用户的原话整句丢进搜索接口。先从语境里推断出 1–3 个候选术语的英文名，再用一次批量查询验证名称和链接：
 
 ```bash
-node scripts/resolve.mjs --query Tooltip --query Hover
+node scripts/resolve.mjs resolve --query Tooltip --query Hover
 ```
 
 英文对话加 `--locale en`，链接会指向英文术语页。其他参数见 `node scripts/resolve.mjs --help`。
