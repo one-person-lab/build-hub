@@ -16,6 +16,8 @@ knowledge-base/
 ├── Projects/          项目资料固定层级（项目规划/版本迭代/运营活动/工作记录/项目复盘）
 ├── Resources/         外部原件，按 商业/产品/技术/运营 四领域分区
 ├── Archive/           归档：已失效或暂时不用的知识
+├── .order             根层与知识层展示顺序（Forge 侧栏读取）
+├── AGENTS.md          本库维护规则与写入 Schema
 ├── README.md          本索引
 ├── CHANGELOG.md       只追加的变更日志
 └── log.md             早期手工日志（新变更记 CHANGELOG.md）
