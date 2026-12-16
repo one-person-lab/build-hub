@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { currentUser, isPro } from "@/lib/session";
 import { PLANS, TEST_PLAN, isOwner } from "@/lib/plans";
-import { canTestPurchase, canUpgradeProDiff, ownedPathIds, pathOffers } from "@/lib/entitlements";
+import { canTestPurchase } from "@/lib/entitlements";
 import { ghLoginConfigured } from "@/lib/ghlogin";
 import { wxLoginConfigured } from "@/lib/wxlogin";
 import { getDb } from "@/lib/db";
@@ -23,10 +23,6 @@ export async function GET() {
     github: ghLoginConfigured(),
     pro: isPro(user),
     plans: PLANS.map(({ key, name, money, days }) => ({ key, name, money, days })),
-    // 单项路径包权益：ownedPaths 只列真买过的，PRO 覆盖情况看 proCovered
-    ownedPaths: user ? ownedPathIds(user.id) : [],
-    canUpgradeProDiff: canUpgradeProDiff(user),
-    pathOffers: pathOffers(user),
     // ¥0.01 联调测试单入口：仅白名单/手动授权账号可见
     testPurchase: canTestPurchase(user),
     // 验证单不进 plans，白名单另走一个字段，付费弹窗永远不会渲染它

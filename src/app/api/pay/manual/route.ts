@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { currentUser } from "@/lib/session";
 import { TEST_PLAN, getSku } from "@/lib/plans";
-import { canTestPurchase, checkSkuPurchasable, paidPathOrderNo } from "@/lib/entitlements";
+import { canTestPurchase, checkSkuPurchasable } from "@/lib/entitlements";
 import {
   closeManualOrder,
   createOrder,
@@ -63,10 +63,6 @@ export async function POST(req: Request) {
     money,
     channel: "manual",
     isTest,
-    refOutTradeNo:
-      sku.kind === "pro_upgrade" && sku.requiresPathSku
-        ? (paidPathOrderNo(user.id, sku.requiresPathSku) ?? undefined)
-        : undefined,
   });
   return NextResponse.json({
     outTradeNo,

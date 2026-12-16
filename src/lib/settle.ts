@@ -1,5 +1,5 @@
 import { getDb } from "./db";
-import { TEST_PLAN, getSku, planDays, type Sku } from "./plans";
+import { TEST_PLAN, getSkuRecord, planDays, type Sku } from "./plans";
 import { yuanToFen } from "./wxpay";
 import { ownsPathSku } from "./entitlements";
 
@@ -129,7 +129,7 @@ export function settleManualOrder(outTradeNo: string): SettleResult {
     | { out_trade_no: string; user_id: number; plan: string; money: string }
     | undefined;
   if (!order) return { ok: false, reason: "order_not_found" };
-  const sku = getSku(order.plan);
+  const sku = getSkuRecord(order.plan);
   if (!sku) return { ok: false, reason: "unknown_plan" };
 
   return markPaidAndGrant({
@@ -238,7 +238,7 @@ export function settleOrder(input: {
     | undefined;
   if (!order) return { ok: false, reason: "order_not_found" };
   if (yuanToFen(order.money) !== input.paidFen) return { ok: false, reason: "amount_mismatch" };
-  const sku = getSku(order.plan);
+  const sku = getSkuRecord(order.plan);
   if (!sku) return { ok: false, reason: "unknown_plan" };
 
   return markPaidAndGrant({
@@ -299,7 +299,7 @@ export function revokePaidOrder(outTradeNo: string): RevokePaidResult {
     | undefined;
   if (!order) return { ok: false, reason: "order_not_found" };
   if (order.status !== "paid") return { ok: false, reason: "not_paid" };
-  const sku = getSku(order.plan);
+  const sku = getSkuRecord(order.plan);
   if (!sku) return { ok: false, reason: "unknown_plan" };
 
   /* 路径包不加过 pro 天数，撤销时也不用扣；权益随 status 离开 paid 自动失效 */

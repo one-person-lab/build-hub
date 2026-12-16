@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import BrandMark from "./BrandMark";
 import CopyButton from "./CopyButton";
 import { requireLogin } from "@/lib/auth-modal";
-import { packStats } from "@/lib/export-content";
 import { FREE_FAVORITE_LIMIT } from "@/lib/favorites";
 import { track } from "@/lib/track";
 
@@ -24,19 +23,19 @@ type Me = {
 
 const UI = {
   zh: {
-    title: "开通 PRO，下载完整离线包",
-    sub: (s: { concepts: number; prompts: number; skills: number }) =>
-      `含 ${s.concepts} 条概念、${s.prompts} 条提示词、${s.skills} 个技能。支付成功后即可下载。`,
+    title: "开通 PRO，解锁无限复制与收藏",
+    sub: "提示词不限次复制，收藏无上限并跨设备同步，合集笔记与手册进度随时可用。",
     titleCopy: "免费复制次数已用完",
-    subCopy: "开通 PRO 后可无限复制，并下载完整离线包。",
+    subCopy: "开通 PRO 后可无限复制提示词。",
     titleFav: "免费收藏已达上限",
     subFav: `免费账号最多收藏 ${FREE_FAVORITE_LIMIT} 条。开通后无上限，并支持跨设备同步。`,
     benefits: [
-      "完整 Markdown 离线包：概念、提示词、技能、设计参考与路径",
-      "SKILL.md 可导入 Cursor / Claude Code，减少重复说明",
       "提示词无限次复制，收藏无上限",
-      "有效期内可随时重新下载最新版本",
+      "收藏跨设备同步，合集笔记随手记",
+      "手册复刻与进度保存",
+      "有效期内权益持续可用",
     ],
+    yearlyWas: "¥99.9",
     monthly: "月付",
     yearly: "年付",
     lifetime: "终身",
@@ -60,8 +59,6 @@ const UI = {
     proActive: "你已是 PRO 会员",
     proUntil: "有效期至",
     proLifetime: "终身有效",
-    dlLibrary: "下载完整离线包",
-    dlKit: "下载 SKILL.md",
     fineprint: "站内阅读免费 · 到期不自动续费 · 支付成功后自动开通",
     linkTerms: "用户协议",
     linkPrivacy: "隐私政策",
@@ -94,19 +91,19 @@ const UI = {
     testRevoked: "已撤销，该账号已恢复为免费用户",
   },
   en: {
-    title: "Get PRO and download the full pack",
-    sub: (s: { concepts: number; prompts: number; skills: number }) =>
-      `${s.concepts} concepts, ${s.prompts} prompts, ${s.skills} skills. Download after payment.`,
+    title: "Get PRO for unlimited copies and favorites",
+    sub: "Unlimited prompt copies, unlimited favorites with cross-device sync, collections with notes, and saved playbook progress.",
     titleCopy: "Free copy limit reached",
-    subCopy: "PRO unlocks unlimited copies and the full offline pack.",
+    subCopy: "PRO unlocks unlimited prompt copies.",
     titleFav: "Free favorites limit reached",
     subFav: `Free accounts keep up to ${FREE_FAVORITE_LIMIT}. PRO has no limit and syncs across devices.`,
     benefits: [
-      "Full Markdown offline pack: concepts, prompts, skills, design refs, and paths",
-      "Import SKILL.md into Cursor / Claude Code to reduce repeated briefing",
       "Unlimited prompt copies and favorites",
-      "Re-download the latest version anytime while active",
+      "Cross-device sync with collections and notes",
+      "Playbook forks with saved progress",
+      "Benefits stay active for the whole period",
     ],
+    yearlyWas: "¥99.9",
     monthly: "Monthly",
     yearly: "Yearly",
     lifetime: "Lifetime",
@@ -130,8 +127,6 @@ const UI = {
     proActive: "You're already a PRO member",
     proUntil: "Valid until",
     proLifetime: "Lifetime",
-    dlLibrary: "Download the full pack",
-    dlKit: "Download SKILL.md",
     fineprint: "Reading stays free · no auto-renew · activates after payment",
     linkTerms: "Terms",
     linkPrivacy: "Privacy",
@@ -164,8 +159,6 @@ const UI = {
     testRevoked: "Revoked — this account is back on the free plan",
   },
 };
-
-const STATS = { zh: packStats("zh"), en: packStats("en") };
 
 function fmtMoney(m: string): string {
   return m.replace(/\.00$/, "").replace(/(\.\d)0$/, "$1");
@@ -457,7 +450,7 @@ export default function ProModal({
       ? U.subCopy
       : reason === "favorite"
         ? U.subFav
-        : U.sub(STATS[locale]);
+        : U.sub;
 
   if (me?.user && me.pro && (!testMode || justPaid)) {
     return (
@@ -470,12 +463,6 @@ export default function ProModal({
               ? U.proLifetime
               : me.user.proUntil?.slice(0, 10)}
           </p>
-          <a className="rd-btn rd-btn-block" href={`/api/export?kind=library&locale=${locale}`}>
-            {U.dlLibrary}
-          </a>
-          <a className="rd-btn-ghost rd-btn-block" href={`/api/export?kind=agent-kit&locale=${locale}`}>
-            {U.dlKit}
-          </a>
           <button type="button" className="rd-pro-later" onClick={onClose}>
             {U.done}
           </button>
@@ -530,6 +517,9 @@ export default function ProModal({
                           ? U.lifetime
                           : U.monthly}
                   </span>
+                  {!testMode && p.key === "yearly" ? (
+                    <s className="rd-plan-was">{U.yearlyWas}</s>
+                  ) : null}
                   <b>¥{fmtMoney(p.money)}</b>
                   <span className="rd-plan-unit">{unit}</span>
                   {note ? <span className="rd-plan-note">{note}</span> : null}

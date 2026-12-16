@@ -51,10 +51,6 @@ const UI = {
     manualWhen: "下单时间",
     manualSettle: "确认到账",
     manualDone: "已开通",
-    assetsBlock: "PRO 下载",
-    assetsSub: "离线包和 SKILL.md 随时可以重新下载，每次都是当前最新内容。",
-    assetsPack: "下载完整离线包",
-    assetsKit: "下载 SKILL.md",
   },
   en: {
     title: "Account",
@@ -89,10 +85,6 @@ const UI = {
     manualWho: "Account",
     manualWhen: "Placed",
     manualSettle: "Money received",
-    assetsBlock: "PRO downloads",
-    assetsSub: "Re-download the pack and SKILL.md anytime — the file always reflects the latest content.",
-    assetsPack: "Download the full pack",
-    assetsKit: "Download SKILL.md",
     manualDone: "Activated",
   },
 };
@@ -252,23 +244,6 @@ export default function AccountView({ locale }: { locale: "zh" | "en" }) {
                   style={{ width: `${Math.min(100, (slugs.length / FREE_FAVORITE_LIMIT) * 100)}%` }}
                 />
               </span>
-            </section>
-          )}
-
-          {me.pro && (
-            <section className="acct-block">
-              <header className="acct-block-head">
-                <h2>{U.assetsBlock}</h2>
-              </header>
-              <p className="acct-assets-sub">{U.assetsSub}</p>
-              <div className="acct-assets-actions">
-                <a className="rd-btn" href={`/api/export?kind=library&locale=${locale}`}>
-                  {U.assetsPack}
-                </a>
-                <a className="rd-btn-ghost" href={`/api/export?kind=agent-kit&locale=${locale}`}>
-                  {U.assetsKit}
-                </a>
-              </div>
             </section>
           )}
 

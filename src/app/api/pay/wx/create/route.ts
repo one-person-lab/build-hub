@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import QRCode from "qrcode";
 import { currentUser } from "@/lib/session";
 import { TEST_PLAN, getSku, isOwner } from "@/lib/plans";
-import { canTestPurchase, checkSkuPurchasable, paidPathOrderNo } from "@/lib/entitlements";
+import { canTestPurchase, checkSkuPurchasable } from "@/lib/entitlements";
 import {
   cancelPendingOrder,
   createOrder,
@@ -71,11 +71,6 @@ export async function POST(req: Request) {
     name,
     money,
     isTest,
-    // 补差单回指它抵扣的那笔单项订单，后台核单时两边能对上
-    refOutTradeNo:
-      sku.kind === "pro_upgrade" && sku.requiresPathSku
-        ? (paidPathOrderNo(user.id, sku.requiresPathSku) ?? undefined)
-        : undefined,
   });
   let codeUrl: string;
   try {

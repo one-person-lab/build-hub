@@ -148,8 +148,8 @@ function buildCopy(locale: Locale, counts: ReturnType<typeof getHomeData>["count
     pricingGrad: "",
     pricingTitleB: "",
     pricingSub: zh
-      ? "面向个人用户的简单定价。站内阅读免费；需要下载离线包时再开通 PRO。"
-      : "Simple pricing for individuals. Reading is free; upgrade to PRO when you need the offline pack.",
+      ? "面向个人用户的简单定价。站内阅读免费；需要无限复制与收藏时再开通 PRO。"
+      : "Simple pricing for individuals. Reading is free; upgrade to PRO for unlimited copies and favorites.",
     plans: [
       {
         name: zh ? "免费" : "Free",
@@ -174,8 +174,8 @@ function buildCopy(locale: Locale, counts: ReturnType<typeof getHomeData>["count
       {
         name: "PRO",
         tagline: zh
-          ? "完整离线包 + Agent 入口，约 ¥4.8 / 月。"
-          : "Full offline pack + agent entry — about ¥4.8 / month.",
+          ? "无限复制与收藏，约 ¥5.8 / 月。"
+          : "Unlimited copies and favorites — about ¥5.8 / month.",
         price: `¥${YEARLY.money}`,
         priceUnit: zh ? "/ 年" : "/ year",
         priceNote: zh
@@ -183,16 +183,14 @@ function buildCopy(locale: Locale, counts: ReturnType<typeof getHomeData>["count
           : `¥${MONTHLY.money}/mo · ¥${LIFETIME.money} lifetime`,
         features: zh
           ? [
-              "完整 Markdown 离线包",
-              "全库 Agent 入口 SKILL.md",
+              "提示词无限次复制",
               "无限收藏与跨设备同步",
-              "提示词无限次复制与导出",
+              "合集笔记与手册进度",
             ]
           : [
-              "Full Markdown offline pack",
-              "Library SKILL.md for your agent",
+              "Unlimited prompt copies",
               "Unlimited favorites and sync",
-              "Unlimited prompt copies and export",
+              "Collections, notes and playbook progress",
             ],
         cta: zh ? "开通 PRO" : "Get PRO",
         href: `${base}/pro`,
@@ -201,8 +199,8 @@ function buildCopy(locale: Locale, counts: ReturnType<typeof getHomeData>["count
       },
     ] satisfies Plan[],
     pricingNote: zh
-      ? "微信支付成功后即时开通，到期不自动扣费。免费术语 Skill 与 PRO 全库离线包是两份不同文件。"
-      : "WeChat Pay activates instantly; no auto-renew. The free terminology skill and the PRO library pack are different files.",
+      ? "微信支付成功后即时开通，到期不自动扣费。免费术语 Skill 可在 /buildhub-skill 安装。"
+      : "WeChat Pay activates instantly; no auto-renew. The free terminology skill installs from /buildhub-skill.",
     pricingFeatured: zh ? "推荐" : "Recommended",
     faqTitle: zh ? "常见问题" : "FAQ",
     faqSub: zh ? "还有问题，直接发邮件。" : "Still stuck? Email us.",
@@ -226,15 +224,15 @@ function buildCopy(locale: Locale, counts: ReturnType<typeof getHomeData>["count
           },
           {
             q: "看内容要花钱吗？",
-            a: "不用。站内阅读免费、无需登录。PRO 用于下载离线包与全库 Agent 入口 SKILL.md，并包含无限收藏、跨设备同步与导出。",
+            a: "不用。站内阅读免费、无需登录。PRO 解锁无限复制与无限收藏，并支持跨设备同步。",
           },
           {
-            q: "免费 Skill 和 PRO 的 SKILL.md 有什么区别？",
-            a: "免费 Skill（/buildhub-skill）仅用于术语补全。PRO 的 SKILL.md 是全库离线包入口，覆盖概念、提示词、技能与路径等内容。",
+            q: "免费 Skill 和 PRO 有什么区别？",
+            a: "免费 Skill（/buildhub-skill）仅用于术语补全，谁都能装。PRO 是站内会员：无限复制提示词、无限收藏与跨设备同步。",
           },
           {
             q: "内容会更新吗？",
-            a: "会。更新会记录在更新日志中；PRO 用户重新下载离线包即可获取最新版本。",
+            a: "会。更新会记录在更新日志中，站内内容持续保持最新。",
           },
           {
             q: "英文内容一样多吗？",
@@ -242,7 +240,7 @@ function buildCopy(locale: Locale, counts: ReturnType<typeof getHomeData>["count
           },
           {
             q: "可以把内容用在自己的项目里吗？",
-            a: "可以。示例和提示词可自由用于个人与商用项目；注明来源更好。不要整站转载或转售离线包。",
+            a: "可以。示例和提示词可自由用于个人与商用项目；注明来源更好。不要整站转载。",
           },
           {
             q: "找不到想要的概念怎么办？",
@@ -264,15 +262,15 @@ function buildCopy(locale: Locale, counts: ReturnType<typeof getHomeData>["count
           },
           {
             q: "Do I have to pay to read?",
-            a: "No. Reading is free without an account. PRO is the offline pack plus the library SKILL.md for your agent, with unlimited favorites, sync and export.",
+            a: "No. Reading is free without an account. PRO unlocks unlimited prompt copies and favorites with cross-device sync.",
           },
           {
-            q: "Free skill vs PRO SKILL.md?",
-            a: "The free skill (/buildhub-skill) only helps with terminology. The PRO SKILL.md is the entry to the full offline library — concepts, prompts, skills and paths.",
+            q: "Free skill vs PRO?",
+            a: "The free skill (/buildhub-skill) only helps with terminology and anyone can install it. PRO is the site membership: unlimited prompt copies, favorites and sync.",
           },
           {
             q: "Does the content get updated?",
-            a: "Yes. Changes land in the changelog; PRO users re-download the pack for the latest version.",
+            a: "Yes. Changes land in the changelog and the site content stays current.",
           },
           {
             q: "Is the English site as complete?",
@@ -280,7 +278,7 @@ function buildCopy(locale: Locale, counts: ReturnType<typeof getHomeData>["count
           },
           {
             q: "Can I use the content in my projects?",
-            a: "Yes, for personal and commercial work. Crediting BuildHub is appreciated. Do not republish the site or resell the pack.",
+            a: "Yes, for personal and commercial work. Crediting BuildHub is appreciated. Do not republish the site.",
           },
           {
             q: "What if I can't find a concept?",

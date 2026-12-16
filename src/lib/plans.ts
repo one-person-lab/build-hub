@@ -7,7 +7,7 @@ export type Plan = {
 
 export const PLANS: Plan[] = [
   { key: "monthly", name: "BuildHub PRO 月卡", money: "9.90", days: 30 },
-  { key: "yearly", name: "BuildHub PRO 年卡", money: "58.00", days: 365 },
+  { key: "yearly", name: "BuildHub PRO 年卡", money: "69.90", days: 365 },
   { key: "lifetime", name: "BuildHub PRO 终身买断", money: "168.00", days: "lifetime" },
 ];
 
@@ -26,8 +26,11 @@ export function getPlan(key: string): Plan | undefined {
   return [...PLANS, TEST_PLAN].find((p) => p.key === key);
 }
 
-/* 可售 SKU：PRO 三档 + 验证单照旧；单项路径包与升级补差是 item 66 的新商品。
-   orders.plan 直接存 sku key，退款/核销都按 sku 走。 */
+/* ============================================================
+   已下线 SKU（item 113，2026-12-15 老大拍板）：单项路径包与 PRO 补差
+   不再出售，getSku 不再返回它们；保留定义只为历史订单的
+   结算/撤销/后台展示能解析 plan → sku。新订单一律走 getSku。
+   ============================================================ */
 
 export type SkuKind = "pro" | "path" | "pro_upgrade";
 
@@ -61,10 +64,15 @@ export const PRO_UPGRADE_FROM_PATH: Sku = {
 
 export const PATH_SKUS: Sku[] = [PATH_FIRST_AI_APP, PRO_UPGRADE_FROM_PATH];
 
+/** 在售 SKU：仅 PRO 三档与 ¥0.01 验证单。已下线 SKU 见 PATH_SKUS，历史订单用 getSkuRecord 解析。 */
 export function getSku(key: string): Sku | undefined {
   const plan = getPlan(key);
-  if (plan) return { ...plan, kind: "pro" };
-  return PATH_SKUS.find((s) => s.key === key);
+  return plan ? { ...plan, kind: "pro" } : undefined;
+}
+
+/** 含已下线 SKU 的解析：只给订单结算/撤销/后台历史数据用，绝不能用于新下单 */
+export function getSkuRecord(key: string): Sku | undefined {
+  return getSku(key) ?? PATH_SKUS.find((s) => s.key === key);
 }
 
 /** 这个 sku 成交后要不要给 pro_until 加天数；路径包本身不加 */

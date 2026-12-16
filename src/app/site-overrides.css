@@ -931,6 +931,7 @@ a.rd-gopro.is-pro { color: var(--brand); }
   box-shadow: 0 0 0 1px var(--brand);
 }
 .rd-plan-label { display: block; }
+.rd-plan-was { display: block; font-size: 10.5px; color: var(--text-3); text-decoration-color: var(--text-3); }
 .rd-plan b { display: block; font-size: 20px; color: var(--text); margin-top: 3px; letter-spacing: -0.02em; }
 .rd-plan-unit { display: block; font-size: 11px; color: var(--text-2); margin-top: 2px; }
 .rd-plan-note { display: block; font-size: 10.5px; color: var(--brand); margin-top: 4px; font-weight: 650; }
@@ -1002,8 +1003,6 @@ a.rd-gopro.is-pro { color: var(--brand); }
 .acct-block-head h2 { font-size: 19px; margin: 0; color: var(--text); }
 .acct-block-head a { margin-left: auto; font-size: 14px; font-weight: 650; color: var(--brand); text-decoration: none; }
 .acct-block-head a:hover { text-decoration: none; opacity: .8; }
-.acct-assets-sub { font-size: 13.5px; color: var(--text-3); margin: 0 0 14px; }
-.acct-assets-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .acct-empty { font-size: 14px; color: var(--text-3); margin: 0; padding: 28px 28px; border: 1px dashed var(--border); border-radius: 16px; }
 .acct-rows { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 16px; background: var(--bg); overflow: hidden; }
 .acct-rows li + li { border-top: 1px solid var(--border); }

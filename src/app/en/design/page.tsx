@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import CatalogView from "@/components/CatalogView";
-import { designCounts } from "@/lib/export-content";
+import { designCounts } from "@/lib/design-counts";
 
 const D = designCounts("en");
 

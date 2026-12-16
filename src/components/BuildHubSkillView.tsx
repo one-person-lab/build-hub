@@ -68,7 +68,7 @@ const COPY: Record<"zh" | "en", Copy> = {
   zh: {
     label: "BuildHub Skill · 免费",
     title: "为 Agent 补全准确的前端术语",
-    sub: "免费安装到 Claude Code、Cursor 等 Agent：把模糊描述改成规范术语，并链到站内词条。这和 PRO 的整库离线包 / SKILL.md 不是同一份文件。",
+    sub: "免费安装到 Claude Code、Cursor 等 Agent：把模糊描述改成规范术语，并链到站内词条。",
     facts: [
       { n: "terms", label: "个术语词条" },
       { n: "demos", label: "个带可玩示例" },
@@ -135,7 +135,7 @@ const COPY: Record<"zh" | "en", Copy> = {
   en: {
     label: "BuildHub Skill · free",
     title: "Accurate frontend terminology for your agent",
-    sub: "Free to install in Claude Code, Cursor or any agent. Rewrites vague descriptions into precise terms and links to BuildHub entries. Separate from the PRO offline pack / SKILL.md.",
+    sub: "Free to install in Claude Code, Cursor or any agent. Rewrites vague descriptions into precise terms and links to BuildHub entries.",
     facts: [
       { n: "terms", label: " term entries" },
       { n: "demos", label: " with a live demo" },

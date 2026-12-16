@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   ),
   title: "BuildHub｜软件构建知识库",
   description:
-    "概念、界面参考、提示词、技能和动手路径。站内阅读免费；PRO 可下载离线包和给 AI 用的入口文件。",
+    "概念、界面参考、提示词、技能和动手路径。站内阅读免费；PRO 解锁无限复制与收藏。",
   icons: {
     icon: [{ url: "/favicon.ico", type: "image/x-icon" }, "/icon.svg"],
     apple: "/assets/buildhub-mark-180.png",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     siteName: "BuildHub",
     title: "BuildHub｜把会的东西，变成可用的材料。",
     description:
-      "概念、界面参考、提示词、技能和动手路径。站内阅读免费；PRO 可下载离线包和给 AI 用的入口文件。",
+      "概念、界面参考、提示词、技能和动手路径。站内阅读免费；PRO 解锁无限复制与收藏。",
     images: ["/assets/social-card-zh-v2.png"],
   },
 };

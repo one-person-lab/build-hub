@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useFlatTerms } from "@/components/CommandPalette";
-import ExportButton from "@/components/ExportButton";
 import { requireLogin } from "@/lib/auth-modal";
 import { openProModal } from "@/lib/pro-modal";
 import {
@@ -58,12 +57,12 @@ const UI = {
     proSync: "跨设备自动同步",
     proCollections: "多个收藏夹",
     proNotes: "给条目写备注",
-    proExport: "一键导出 Markdown",
+    proExport: "提示词不限次复制",
     usage: "收藏",
     usageUnit: "条",
     usageCta: "PRO 无限收藏",
     capNote: "免费收藏已到 20 条上限，开通 PRO 可以继续加。",
-    freeHook: "PRO 还能：多个收藏夹、给条目写备注、一键导出 Markdown。",
+    freeHook: "PRO 还能：多个收藏夹、给条目写备注、提示词不限次复制。",
     newCollection: "新建收藏夹",
     collectionName: "收藏夹名字",
     create: "创建",
@@ -74,9 +73,6 @@ const UI = {
     backAll: "回到全部收藏",
     deleteCollection: "删除这个收藏夹",
     confirmDelete: "确认删除",
-    exportAll: "导出为 Markdown",
-    exportPack: "下载完整离线包",
-    exportCollection: "导出这个收藏夹",
     note: "写备注",
     addTo: "加入收藏夹",
     save: "保存",
@@ -109,12 +105,12 @@ const UI = {
     proSync: "Syncs across devices",
     proCollections: "Multiple collections",
     proNotes: "Notes on any entry",
-    proExport: "One-click Markdown export",
+    proExport: "Unlimited prompt copies",
     usage: "Saves",
     usageUnit: "",
     usageCta: "Unlimited with PRO",
     capNote: "You have used all 20 free saves — go PRO to keep adding.",
-    freeHook: "PRO also adds collections, notes and one-click Markdown export.",
+    freeHook: "PRO also adds collections, notes and unlimited prompt copies.",
     newCollection: "New collection",
     collectionName: "Collection name",
     create: "Create",
@@ -125,9 +121,6 @@ const UI = {
     backAll: "Back to all favorites",
     deleteCollection: "Delete this collection",
     confirmDelete: "Confirm delete",
-    exportAll: "Export as Markdown",
-    exportPack: "Download the full pack",
-    exportCollection: "Export this collection",
     note: "Add a note",
     addTo: "Add to collection",
     save: "Save",
@@ -433,27 +426,6 @@ export default function FavoritesView({
             >
               {U.newCollection}
             </button>
-          )}
-          {!signedOut && totalSaved > 0 && (
-            <ExportButton
-              locale={locale}
-              kind={active === "all" ? "favorites" : "collection"}
-              id={active === "all" ? undefined : active}
-              pro={pro}
-              onNeedPro={() => openProModal({ reason: "favorite" })}
-              className="rd-btn-ghost fav-head-btn"
-              label={active === "all" ? U.exportAll : U.exportCollection}
-            />
-          )}
-          {!!me?.user && (
-            <ExportButton
-              locale={locale}
-              kind="pack"
-              pro={pro}
-              onNeedPro={() => openProModal({ reason: "favorite" })}
-              className="rd-btn-ghost fav-head-btn"
-              label={U.exportPack}
-            />
           )}
         </div>
       </header>
