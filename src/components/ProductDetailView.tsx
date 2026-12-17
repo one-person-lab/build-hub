@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import SkillAvatar from "./SkillAvatar";
 import PronunciationButton from "./PronunciationButton";
 import RelatedSection from "./RelatedSection";
@@ -26,45 +27,6 @@ export type ProductDetail = {
 
 export type ProductDetailLocale = "zh" | "en";
 
-const UI_TEXT = {
-  zh: {
-    back: "返回产品图鉴",
-    type: "类型",
-    platform: "平台",
-    pricing: "收费",
-    category: "分类",
-    overview: "详细介绍",
-    highlights: "值得关注的地方",
-    bestFor: "适合谁",
-    visit: "访问官网",
-    categories: "相关分类",
-    web: "网站",
-    app: "App",
-    both: "网站 + App",
-    lib: "代码库",
-    license: "开源协议",
-    source: "查看源码",
-  },
-  en: {
-    back: "Back to Showcase",
-    type: "Type",
-    platform: "Platform",
-    pricing: "Pricing",
-    category: "Category",
-    overview: "Overview",
-    highlights: "Why it stands out",
-    bestFor: "Best for",
-    visit: "Visit website",
-    categories: "Browse categories",
-    web: "Website",
-    app: "App",
-    both: "Web + App",
-    lib: "Library",
-    license: "License",
-    source: "View source",
-  },
-} as const;
-
 export default function ProductDetailView({
   product,
   locale = "zh",
@@ -82,7 +44,7 @@ export default function ProductDetailView({
   currentCategory: string;
   related?: RelatedItem[];
 }) {
-  const T = UI_TEXT[locale];
+  const t = useTranslations("productDetail");
 
   return (
     <main>
@@ -90,10 +52,10 @@ export default function ProductDetailView({
         <div className="grid-wrap product-detail">
           <div className="product-detail-cover" aria-hidden="true">
             <span className="product-detail-cover-cat">{categoryLabel}</span>
-            <span className="product-detail-cover-type">{T[product.type]}</span>
+            <span className="product-detail-cover-type">{t(product.type)}</span>
           </div>
           <a className="product-detail-back" href={backHref}>
-            ← {T.back}
+            ← {t("back")}
           </a>
 
           <header className="product-detail-hero">
@@ -125,7 +87,7 @@ export default function ProductDetailView({
                   target="_blank"
                   rel="noreferrer"
                 >
-                  {T.visit} ↗
+                  {t("visit")} ↗
                 </a>
               ) : null}
             </div>
@@ -133,32 +95,32 @@ export default function ProductDetailView({
 
           <dl className="product-detail-meta">
             <div>
-              <dt>{T.type}</dt>
-              <dd>{T[product.type]}</dd>
+              <dt>{t("type")}</dt>
+              <dd>{t(product.type)}</dd>
             </div>
             <div>
-              <dt>{T.platform}</dt>
+              <dt>{t("platform")}</dt>
               <dd>{product.platform}</dd>
             </div>
             <div>
-              <dt>{T.pricing}</dt>
+              <dt>{t("pricing")}</dt>
               <dd>{product.pricing}</dd>
             </div>
             {product.license ? (
               <div>
-                <dt>{T.license}</dt>
+                <dt>{t("license")}</dt>
                 <dd>{product.license}</dd>
               </div>
             ) : null}
           </dl>
 
           <section className="product-detail-section">
-            <h2>{T.overview}</h2>
+            <h2>{t("overview")}</h2>
             <p className="product-detail-overview">{product.overview}</p>
           </section>
 
           <section className="product-detail-section">
-            <h2>{T.highlights}</h2>
+            <h2>{t("highlights")}</h2>
             <ul className="product-detail-highlights">
               {product.highlights.map((f, i) => (
                 <li key={i}>
@@ -172,15 +134,15 @@ export default function ProductDetailView({
           </section>
 
           <section className="product-detail-best">
-            <span className="product-detail-best-label">{T.bestFor}</span>
+            <span className="product-detail-best-label">{t("bestFor")}</span>
             <p>{product.bestFor}</p>
           </section>
 
-          <RelatedSection items={related} locale={locale} />
+          <RelatedSection items={related} />
 
           {categories.length > 0 ? (
             <section className="product-detail-section">
-              <h2>{T.categories}</h2>
+              <h2>{t("categories")}</h2>
               <div className="product-detail-related">
                 {categories.map((c) => (
                   <a
@@ -208,7 +170,7 @@ export default function ProductDetailView({
                   target="_blank"
                   rel="noreferrer"
                 >
-                  {T.source} ↗
+                  {t("source")} ↗
                 </a>
               ) : null}
               {product.url ? (
@@ -218,7 +180,7 @@ export default function ProductDetailView({
                   target="_blank"
                   rel="noreferrer"
                 >
-                  {T.visit} ↗
+                  {t("visit")} ↗
                 </a>
               ) : null}
             </section>

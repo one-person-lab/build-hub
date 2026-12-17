@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import productsData from "@/data/products.json";
 import enProductsData from "@/data/en-products.json";
@@ -28,34 +29,9 @@ const EN = enProductsData as unknown as ProductLibrary;
 
 const sectionId = (key: string) => `cat-${key}`;
 
-const UI_TEXT = {
-  zh: {
-    all: "全部",
-    count: "个",
-    empty: "这个分类还在收集中，敬请期待。",
-    web: "网站",
-    app: "App",
-    both: "网站 + App",
-    lib: "代码库",
-    liveToc: "实时目录",
-    filterCatalog: "筛选分类",
-  },
-  en: {
-    all: "All",
-    count: "",
-    empty: "Still collecting for this category — stay tuned.",
-    web: "Website",
-    app: "App",
-    both: "Web + App",
-    lib: "Library",
-    liveToc: "On this page",
-    filterCatalog: "Filter categories",
-  },
-} as const;
-
 export default function ProductLibraryView({ locale = "zh" }: { locale?: "zh" | "en" }) {
   const lib = locale === "en" ? EN : ZH;
-  const T = UI_TEXT[locale];
+  const t = useTranslations("productLibrary");
   const total = useMemo(
     () => lib.categories.reduce((n, c) => n + c.products.length, 0),
     [lib]
@@ -144,7 +120,7 @@ export default function ProductLibraryView({ locale = "zh" }: { locale?: "zh" | 
       <div className="catalog-page catalog-directory-page">
         <div className="catalog-layout catalog-directory-layout">
           <span className="catalog-finder-sentinel" aria-hidden="true" />
-          <section className="catalog-finder" aria-label={T.filterCatalog}>
+          <section className="catalog-finder" aria-label={t("filterCatalog")}>
             <div className="catalog-finder-row">
               <div className="catalog-filter-list">
                 <button
@@ -153,7 +129,7 @@ export default function ProductLibraryView({ locale = "zh" }: { locale?: "zh" | 
                   aria-pressed={active === "all"}
                   onClick={() => selectCat("all")}
                 >
-                  {T.all}
+                  {t("all")}
                   <span>{total}</span>
                 </button>
                 {lib.categories.map((c) => (
@@ -171,7 +147,7 @@ export default function ProductLibraryView({ locale = "zh" }: { locale?: "zh" | 
               </div>
             </div>
           </section>
-          <aside className="cat-live-toc" aria-label={T.liveToc}>
+          <aside className="cat-live-toc" aria-label={t("liveToc")}>
             <nav className="cat-live-toc-nav">
               {visible.map((c) => (
                 <button
@@ -204,11 +180,11 @@ export default function ProductLibraryView({ locale = "zh" }: { locale?: "zh" | 
                 <h2 className="cat-title">
                   {c.label}
                   <span>
-                    {c.products.length} {T.count}
+                    {c.products.length} {t("count")}
                   </span>
                 </h2>
                 {c.products.length === 0 ? (
-                  <p className="product-lib-empty">{T.empty}</p>
+                  <p className="product-lib-empty">{t("empty")}</p>
                 ) : (
                   <div className="grid">
                     {c.products.map((p) => (
@@ -231,7 +207,7 @@ export default function ProductLibraryView({ locale = "zh" }: { locale?: "zh" | 
                           </div>
                           <div className="card-tagline card-quote">{p.tagline}</div>
                           <ul className="product-card-tags">
-                            <li className="product-card-type">{T[p.type]}</li>
+                            <li className="product-card-type">{t(p.type)}</li>
                             {p.tags?.map((tg) => (
                               <li key={tg}>{tg}</li>
                             ))}

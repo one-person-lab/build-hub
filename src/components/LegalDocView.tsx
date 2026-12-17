@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { useTranslations } from "next-intl";
 import legalZh from "@/data/legal.json";
 import legalEn from "@/data/en-legal.json";
 import { SUPPORT_EMAIL } from "@/lib/site";
@@ -30,6 +31,7 @@ export default function LegalDocView({
 }) {
   const doc = (locale === "en" ? EN_DOCS : DOCS)[docKey];
   const base = locale === "en" ? "/en" : "";
+  const t = useTranslations("legal");
 
   function Para({ text }: { text: string }) {
     const parts = text.split("{email}");
@@ -53,7 +55,7 @@ export default function LegalDocView({
         <header className="legal-head">
           <h1>{doc.title}</h1>
           <p className="legal-updated">
-            {locale === "en" ? "Last updated " : "最近更新："}
+            {t("updated")}
             {doc.updated}
           </p>
         </header>
@@ -66,7 +68,7 @@ export default function LegalDocView({
             ))}
           </section>
         ))}
-        <nav className="legal-links" aria-label={locale === "en" ? "Related" : "相关页面"}>
+        <nav className="legal-links" aria-label={t("related")}>
           {LEGAL_KEYS.filter((k) => k !== docKey).map((k) => (
             <a key={k} href={`${base}/${k}`}>
               {(locale === "en" ? EN_DOCS : DOCS)[k].title}

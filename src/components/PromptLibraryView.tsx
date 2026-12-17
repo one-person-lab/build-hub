@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import promptsData from "@/data/prompts.json";
 import enPromptsData from "@/data/en-prompts.json";
+import { useTranslations } from "next-intl";
 import { copyPromptWithGate } from "@/lib/copy-gate";
 import "./AssetLibraryView.css";
 import "./PromptLibraryView.css";
@@ -34,36 +35,13 @@ const EN = enPromptsData as unknown as PromptLibrary;
 
 const sectionId = (key: string) => `cat-${key}`;
 
-const UI_TEXT = {
-  zh: {
-    all: "全部",
-    count: "条",
-    copy: "复制",
-    copied: "已复制",
-    copyFail: "复制失败",
-    empty: "这个分类还在收集中，敬请期待。",
-    liveToc: "实时目录",
-    filterCatalog: "筛选分类",
-  },
-  en: {
-    all: "All",
-    count: "",
-    copy: "Copy",
-    copied: "Copied",
-    copyFail: "Failed",
-    empty: "Still collecting for this category — stay tuned.",
-    liveToc: "On this page",
-    filterCatalog: "Filter categories",
-  },
-} as const;
-
 export default function PromptLibraryView({
   locale = "zh",
 }: {
   locale?: "zh" | "en";
 }) {
   const lib = locale === "en" ? EN : ZH;
-  const T = UI_TEXT[locale];
+  const t = useTranslations("promptLibrary");
   const total = useMemo(
     () => lib.categories.reduce((n, c) => n + c.prompts.length, 0),
     [lib]
@@ -165,7 +143,7 @@ export default function PromptLibraryView({
       <div className="catalog-page catalog-directory-page">
         <div className="catalog-layout catalog-directory-layout">
           <span className="catalog-finder-sentinel" aria-hidden="true" />
-          <section className="catalog-finder" aria-label={T.filterCatalog}>
+          <section className="catalog-finder" aria-label={t("filterCatalog")}>
             <div className="catalog-finder-row">
               <div className="catalog-filter-list">
                 <button
@@ -174,7 +152,7 @@ export default function PromptLibraryView({
                   aria-pressed={active === "all"}
                   onClick={() => selectCat("all")}
                 >
-                  {T.all}
+                  {t("all")}
                   <span>{total}</span>
                 </button>
                 {lib.categories.map((c) => (
@@ -192,7 +170,7 @@ export default function PromptLibraryView({
               </div>
             </div>
           </section>
-          <aside className="cat-live-toc" aria-label={T.liveToc}>
+          <aside className="cat-live-toc" aria-label={t("liveToc")}>
             <nav className="cat-live-toc-nav">
               {visible.map((c) => (
                 <button
@@ -225,11 +203,11 @@ export default function PromptLibraryView({
                 <h2 className="cat-title">
                   {c.label}
                   <span>
-                    {c.prompts.length} {T.count}
+                    {c.prompts.length} {t("count")}
                   </span>
                 </h2>
                 {c.prompts.length === 0 ? (
-                  <p className="prompt-lib-empty">{T.empty}</p>
+                  <p className="prompt-lib-empty">{t("empty")}</p>
                 ) : (
                   <div className="grid">
                     {c.prompts.map((p) => {
@@ -261,10 +239,10 @@ export default function PromptLibraryView({
                               (isCopied ? " is-copied" : "") +
                               (isFailed ? " is-failed" : "")
                             }
-                            aria-label={(isCopied ? T.copied : T.copy) + "：" + p.name}
+                            aria-label={(isCopied ? t("copied") : t("copy")) + "：" + p.name}
                             onClick={() => onCopy(p)}
                           >
-                            {isFailed ? T.copyFail : isCopied ? T.copied : T.copy}
+                            {isFailed ? t("copyFail") : isCopied ? t("copied") : t("copy")}
                           </button>
                         </article>
                       );

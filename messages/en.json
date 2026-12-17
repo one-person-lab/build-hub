@@ -1,0 +1,112 @@
+{
+  "related": {
+    "title": "Related picks",
+    "skill": "Skill",
+    "product": "Product"
+  },
+  "legal": {
+    "updated": "Last updated ",
+    "related": "Related"
+  },
+  "promptLibrary": {
+    "all": "All",
+    "count": "",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFail": "Failed",
+    "empty": "Still collecting here — browse another category.",
+    "liveToc": "On this page",
+    "filterCatalog": "Filter categories"
+  },
+  "skillLibrary": {
+    "all": "All",
+    "count": "",
+    "repo": "Repo",
+    "official": "Site",
+    "empty": "Still collecting here — browse another category.",
+    "installs": "installs",
+    "liveToc": "On this page",
+    "filterCatalog": "Filter categories"
+  },
+  "productLibrary": {
+    "all": "All",
+    "count": "",
+    "empty": "Still collecting here — browse another category.",
+    "web": "Website",
+    "app": "App",
+    "both": "Web + App",
+    "lib": "Library",
+    "liveToc": "On this page",
+    "filterCatalog": "Filter categories"
+  },
+  "assetDetail": {
+    "back": "Back to Design",
+    "catLogo": "Logo style",
+    "catIcon": "App icon style",
+    "cases": "Proven in the market",
+    "casesHint": "Brand logos shown for style reference only; copyright belongs to each brand. Sources linked per image.",
+    "casesHintIcon": "All icons are live App Store icons shown for style reference only; copyright belongs to each app. Sources linked per image.",
+    "why": "Why it works commercially",
+    "fits": "Best suited for",
+    "fitsIcon": "Best suited for",
+    "prompt": "Ready-to-use prompt",
+    "copy": "Copy prompt",
+    "copied": "Copied",
+    "copyFail": "Copy failed",
+    "related": "Other styles",
+    "source": "Source"
+  },
+  "productDetail": {
+    "back": "Back to Showcase",
+    "type": "Type",
+    "platform": "Platform",
+    "pricing": "Pricing",
+    "category": "Category",
+    "overview": "Overview",
+    "highlights": "Why it stands out",
+    "bestFor": "Best for",
+    "visit": "Visit website",
+    "categories": "Browse categories",
+    "web": "Website",
+    "app": "App",
+    "both": "Web + App",
+    "lib": "Library",
+    "license": "License",
+    "source": "View source"
+  },
+  "promptDetail": {
+    "back": "Back to library",
+    "copy": "Copy prompt",
+    "copied": "Copied",
+    "copyFail": "Failed",
+    "promptTitle": "The prompt",
+    "whyTitle": "Why it works",
+    "exampleTitle": "What it looks like",
+    "pitfallTitle": "Where it bites",
+    "bestFor": "When to use it",
+    "models": "Models",
+    "categories": "Browse categories",
+    "varHint": "Replace the {{}} parts with your own content",
+    "addFavorite": "Add to favorites"
+  },
+  "skillDetail": {
+    "back": "Back to library",
+    "platform": "Platform",
+    "pricing": "Pricing",
+    "category": "Category",
+    "author": "Author",
+    "install": "Install",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFail": "Copy failed",
+    "overview": "Overview",
+    "features": "Key features",
+    "useCases": "Use cases",
+    "bestFor": "Best for",
+    "official": "Visit website",
+    "repo": "GitHub repo",
+    "stars": "GitHub stars",
+    "categories": "Browse categories",
+    "addFavorite": "Add to favorites"
+  }
+}

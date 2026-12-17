@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 import CopyButton from "./CopyButton";
 import { useFavorites } from "@/lib/favorites";
@@ -21,37 +22,6 @@ export type PromptDetail = {
 };
 
 export type PromptDetailLocale = "zh" | "en";
-
-const UI_TEXT = {
-  zh: {
-    back: "返回提示词库",
-    copy: "复制提示词",
-    copied: "已复制",
-    copyFail: "复制失败",
-    promptTitle: "提示词全文",
-    whyTitle: "为什么这么写",
-    exampleTitle: "用起来的样子",
-    pitfallTitle: "常见坑",
-    bestFor: "什么时候用",
-    models: "适用模型",
-    categories: "相关分类",
-    varHint: "把 {{}} 里的部分换成你自己的内容",
-  },
-  en: {
-    back: "Back to library",
-    copy: "Copy prompt",
-    copied: "Copied",
-    copyFail: "Failed",
-    promptTitle: "The prompt",
-    whyTitle: "Why it works",
-    exampleTitle: "What it looks like",
-    pitfallTitle: "Where it bites",
-    bestFor: "When to use it",
-    models: "Models",
-    categories: "Browse categories",
-    varHint: "Replace the {{}} parts with your own content",
-  },
-} as const;
 
 // 把 {{变量}} 高亮出来，方便一眼看出哪里要改
 function renderPrompt(text: string) {
@@ -81,7 +51,7 @@ export default function PromptDetailView({
   categories: { key: string; label: string }[];
   currentCategory: string;
 }) {
-  const T = UI_TEXT[locale];
+  const t = useTranslations("promptDetail");
   const { favorites, toggle, limitHit, dismissLimit } = useFavorites();
   useEffect(() => {
     if (!limitHit) return;
@@ -95,7 +65,7 @@ export default function PromptDetailView({
       <div className="catalog-page">
         <div className="grid-wrap prompt-detail">
           <a className="prompt-detail-back" href={backHref}>
-            ← {T.back}
+            ← {t("back")}
           </a>
 
           <header className="prompt-detail-hero">
@@ -105,9 +75,9 @@ export default function PromptDetailView({
               <button
                 type="button"
                 className={`favorite-button${isFav ? " is-saved" : ""}`}
-                aria-label={locale === "en" ? "Add to favorites" : "收藏提示词"}
+                aria-label={t("addFavorite")}
                 aria-pressed={isFav}
-                title={locale === "en" ? "Add to favorites" : "收藏提示词"}
+                title={t("addFavorite")}
                 onClick={() => toggle(prompt.id)}
               >
                 <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
@@ -127,9 +97,9 @@ export default function PromptDetailView({
               <CopyButton
                 text={prompt.prompt}
                 source={`prompt:${prompt.id}`}
-                label={T.copy}
-                copiedLabel={T.copied}
-                failLabel={T.copyFail}
+                label={t("copy")}
+                copiedLabel={t("copied")}
+                failLabel={t("copyFail")}
                 className="copy-btn-primary"
               />
             </div>
@@ -137,21 +107,21 @@ export default function PromptDetailView({
 
           <section className="prompt-detail-section">
             <div className="prompt-detail-section-head">
-              <h2>{T.promptTitle}</h2>
+              <h2>{t("promptTitle")}</h2>
               <CopyButton
                 text={prompt.prompt}
                 source={`prompt:${prompt.id}`}
-                label={T.copy}
-                copiedLabel={T.copied}
-                failLabel={T.copyFail}
+                label={t("copy")}
+                copiedLabel={t("copied")}
+                failLabel={t("copyFail")}
               />
             </div>
             <pre className="prompt-code">{renderPrompt(prompt.prompt)}</pre>
-            <p className="prompt-var-hint">{T.varHint}</p>
+            <p className="prompt-var-hint">{t("varHint")}</p>
           </section>
 
           <section className="prompt-detail-section">
-            <h2>{T.whyTitle}</h2>
+            <h2>{t("whyTitle")}</h2>
             <ol className="prompt-why">
               {prompt.why.map((w, i) => (
                 <li key={i}>{w}</li>
@@ -160,12 +130,12 @@ export default function PromptDetailView({
           </section>
 
           <section className="prompt-detail-section">
-            <h2>{T.exampleTitle}</h2>
+            <h2>{t("exampleTitle")}</h2>
             <p className="prompt-example">{prompt.example}</p>
           </section>
 
           <section className="prompt-detail-section">
-            <h2>{T.pitfallTitle}</h2>
+            <h2>{t("pitfallTitle")}</h2>
             <ul className="prompt-pitfalls">
               {prompt.pitfalls.map((p, i) => (
                 <li key={i}>
@@ -180,18 +150,18 @@ export default function PromptDetailView({
 
           <dl className="prompt-detail-meta">
             <div>
-              <dt>{T.bestFor}</dt>
+              <dt>{t("bestFor")}</dt>
               <dd>{prompt.bestFor}</dd>
             </div>
             <div>
-              <dt>{T.models}</dt>
+              <dt>{t("models")}</dt>
               <dd>{prompt.models}</dd>
             </div>
           </dl>
 
           {categories.length > 0 ? (
             <section className="prompt-detail-section">
-              <h2>{T.categories}</h2>
+              <h2>{t("categories")}</h2>
               <div className="prompt-detail-related">
                 {categories.map((c) => (
                   <a
@@ -216,9 +186,9 @@ export default function PromptDetailView({
             <CopyButton
               text={prompt.prompt}
               source={`prompt:${prompt.id}`}
-              label={T.copy}
-              copiedLabel={T.copied}
-              failLabel={T.copyFail}
+              label={t("copy")}
+              copiedLabel={t("copied")}
+              failLabel={t("copyFail")}
               className="copy-btn-primary"
             />
           </section>

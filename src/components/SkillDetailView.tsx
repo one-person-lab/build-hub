@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import SkillAvatar from "./SkillAvatar";
 import SkillCover from "./SkillCover";
 import RepoStars from "./RepoStars";
@@ -37,47 +38,6 @@ export type SkillDetail = {
 
 export type SkillDetailLocale = "zh" | "en";
 
-const UI_TEXT = {
-  zh: {
-    back: "返回技能库",
-    platform: "平台",
-    pricing: "收费",
-    category: "分类",
-    author: "作者",
-    install: "安装",
-    copy: "复制",
-    copied: "已复制",
-    copyFail: "复制失败",
-    overview: "详细介绍",
-    features: "核心特性",
-    useCases: "适用场景",
-    bestFor: "适合谁",
-    official: "访问官网",
-    repo: "GitHub 仓库",
-    stars: "GitHub 星标",
-    categories: "相关分类",
-  },
-  en: {
-    back: "Back to library",
-    platform: "Platform",
-    pricing: "Pricing",
-    category: "Category",
-    author: "Author",
-    install: "Install",
-    copy: "Copy",
-    copied: "Copied",
-    copyFail: "Copy failed",
-    overview: "Overview",
-    features: "Key features",
-    useCases: "Use cases",
-    bestFor: "Best for",
-    official: "Visit website",
-    repo: "GitHub repo",
-    stars: "GitHub stars",
-    categories: "Browse categories",
-  },
-} as const;
-
 export default function SkillDetailView({
   skill,
   locale = "zh",
@@ -95,7 +55,7 @@ export default function SkillDetailView({
   currentCategory: string;
   related?: RelatedItem[];
 }) {
-  const T = UI_TEXT[locale];
+  const t = useTranslations("skillDetail");
   const primary = skill.official || skill.repo;
   const secondary = skill.repo && skill.repo !== primary ? skill.repo : null;
   const { favorites, toggle, limitHit, dismissLimit } = useFavorites();
@@ -116,7 +76,7 @@ export default function SkillDetailView({
             cover={skill.cover}
           />
           <a className="skill-detail-back" href={backHref}>
-            ← {T.back}
+            ← {t("back")}
           </a>
 
           <header className="skill-detail-hero">
@@ -133,9 +93,9 @@ export default function SkillDetailView({
                 <button
                   type="button"
                   className={`favorite-button skill-fav${isFav ? " is-saved" : ""}`}
-                  aria-label={locale === "en" ? "Add to favorites" : "收藏技能"}
+                  aria-label={t("addFavorite")}
                   aria-pressed={isFav}
-                  title={locale === "en" ? "Add to favorites" : "收藏技能"}
+                  title={t("addFavorite")}
                   onClick={() => toggle(skill.id)}
                 >
                   <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
@@ -160,7 +120,7 @@ export default function SkillDetailView({
                   target="_blank"
                   rel="noreferrer"
                 >
-                  {skill.official ? T.official : T.repo} ↗
+                  {skill.official ? t("official") : t("repo")} ↗
                 </a>
               ) : null}
               {secondary ? (
@@ -170,7 +130,7 @@ export default function SkillDetailView({
                   target="_blank"
                   rel="noreferrer"
                 >
-                  {T.repo} ↗
+                  {t("repo")} ↗
                 </a>
               ) : null}
             </div>
@@ -178,22 +138,22 @@ export default function SkillDetailView({
 
           <dl className="skill-detail-meta">
             <div>
-              <dt>{T.platform}</dt>
+              <dt>{t("platform")}</dt>
               <dd>{skill.platform}</dd>
             </div>
             <div>
-              <dt>{T.pricing}</dt>
+              <dt>{t("pricing")}</dt>
               <dd>{skill.pricing}</dd>
             </div>
             {skill.author ? (
               <div>
-                <dt>{T.author}</dt>
+                <dt>{t("author")}</dt>
                 <dd>{skill.author}</dd>
               </div>
             ) : null}
             {parseGitHubRepo(skill.repo) ? (
               <div>
-                <dt>{T.stars}</dt>
+                <dt>{t("stars")}</dt>
                 <dd>
                   <RepoStars repo={skill.repo} locale={locale} variant="inline" />
                 </dd>
@@ -203,16 +163,16 @@ export default function SkillDetailView({
 
           {skill.install ? (
             <section className="skill-detail-section">
-              <h2>{T.install}</h2>
+              <h2>{t("install")}</h2>
               <div className="skill-install-row">
                 <pre className="skill-install-cmd">
                   <code>{skill.install}</code>
                 </pre>
                 <CopyButton
                   text={skill.install}
-                  label={T.copy}
-                  copiedLabel={T.copied}
-                  failLabel={T.copyFail}
+                  label={t("copy")}
+                  copiedLabel={t("copied")}
+                  failLabel={t("copyFail")}
                   className="copy-btn-primary"
                 />
               </div>
@@ -220,12 +180,12 @@ export default function SkillDetailView({
           ) : null}
 
           <section className="skill-detail-section">
-            <h2>{T.overview}</h2>
+            <h2>{t("overview")}</h2>
             <p className="skill-detail-overview">{skill.overview}</p>
           </section>
 
           <section className="skill-detail-section">
-            <h2>{T.features}</h2>
+            <h2>{t("features")}</h2>
             <ul className="skill-detail-features">
               {skill.features.map((f, i) => (
                 <li key={i}>
@@ -239,7 +199,7 @@ export default function SkillDetailView({
           </section>
 
           <section className="skill-detail-section">
-            <h2>{T.useCases}</h2>
+            <h2>{t("useCases")}</h2>
             <ul className="skill-detail-usecases">
               {skill.useCases.map((u, i) => (
                 <li key={i}>{u}</li>
@@ -248,15 +208,15 @@ export default function SkillDetailView({
           </section>
 
           <section className="skill-detail-best">
-            <span className="skill-detail-best-label">{T.bestFor}</span>
+            <span className="skill-detail-best-label">{t("bestFor")}</span>
             <p>{skill.bestFor}</p>
           </section>
 
-          <RelatedSection items={related} locale={locale} />
+          <RelatedSection items={related} />
 
           {categories.length > 0 ? (
             <section className="skill-detail-section">
-              <h2>{T.categories}</h2>
+              <h2>{t("categories")}</h2>
               <div className="skill-detail-related">
                 {categories.map((c) => (
                   <a
@@ -283,7 +243,7 @@ export default function SkillDetailView({
                 target="_blank"
                 rel="noreferrer"
               >
-                {skill.official ? T.official : T.repo} ↗
+                {skill.official ? t("official") : t("repo")} ↗
               </a>
             ) : null}
             {secondary ? (
@@ -293,7 +253,7 @@ export default function SkillDetailView({
                 target="_blank"
                 rel="noreferrer"
               >
-                {T.repo} ↗
+                {t("repo")} ↗
               </a>
             ) : null}
           </section>

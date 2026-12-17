@@ -1,29 +1,19 @@
+import { useTranslations } from "next-intl";
 import SkillAvatar from "./SkillAvatar";
 import type { RelatedItem } from "@/lib/related";
 import "./RelatedSection.css";
 
-const UI_TEXT = {
-  zh: { title: "相似推荐", skill: "技能", product: "产品" },
-  en: {
-    title: "Related picks",
-    skill: "Skill",
-    product: "Product",
-  },
-} as const;
-
 export default function RelatedSection({
   items,
-  locale = "zh",
 }: {
   items: RelatedItem[];
-  locale?: "zh" | "en";
 }) {
+  const t = useTranslations("related");
   if (items.length === 0) return null;
-  const T = UI_TEXT[locale];
 
   return (
     <section className="related-section">
-      <h2>{T.title}</h2>
+      <h2>{t("title")}</h2>
       <div className="related-grid">
         {items.map((r) => (
           <a className="related-card" href={r.href} key={`${r.kind}-${r.id}`}>
@@ -32,7 +22,7 @@ export default function RelatedSection({
               <h3 className="related-card-name">{r.name}</h3>
               <p className="related-card-tagline">{r.tagline}</p>
               <span className="related-card-meta">
-                {T[r.kind]} · {r.categoryLabel}
+                {t(r.kind)} · {r.categoryLabel}
               </span>
             </div>
             <span className="related-card-arrow" aria-hidden="true">

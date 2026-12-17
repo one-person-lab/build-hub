@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import skillsData from "@/data/skills.json";
 import enSkillsData from "@/data/en-skills.json";
@@ -32,32 +33,9 @@ const EN = enSkillsData as unknown as SkillLibrary;
 
 const sectionId = (key: string) => `cat-${key}`;
 
-const UI_TEXT = {
-  zh: {
-    all: "全部",
-    count: "个",
-    repo: "仓库",
-    official: "官网",
-    empty: "这个分类还在收集中，敬请期待。",
-    installs: "安装",
-    liveToc: "实时目录",
-    filterCatalog: "筛选分类",
-  },
-  en: {
-    all: "All",
-    count: "",
-    repo: "Repo",
-    official: "Site",
-    empty: "Still collecting for this category — stay tuned.",
-    installs: "installs",
-    liveToc: "On this page",
-    filterCatalog: "Filter categories",
-  },
-} as const;
-
 export default function SkillLibraryView({ locale = "zh" }: { locale?: "zh" | "en" }) {
   const lib = locale === "en" ? EN : ZH;
-  const T = UI_TEXT[locale];
+  const t = useTranslations("skillLibrary");
   const total = useMemo(
     () => lib.categories.reduce((n, c) => n + c.skills.length, 0),
     [lib]
@@ -146,7 +124,7 @@ export default function SkillLibraryView({ locale = "zh" }: { locale?: "zh" | "e
       <div className="catalog-page catalog-directory-page">
         <div className="catalog-layout catalog-directory-layout">
           <span className="catalog-finder-sentinel" aria-hidden="true" />
-          <section className="catalog-finder" aria-label={T.filterCatalog}>
+          <section className="catalog-finder" aria-label={t("filterCatalog")}>
             <div className="catalog-finder-row">
               <div className="catalog-filter-list">
                 <button
@@ -155,7 +133,7 @@ export default function SkillLibraryView({ locale = "zh" }: { locale?: "zh" | "e
                   aria-pressed={active === "all"}
                   onClick={() => selectCat("all")}
                 >
-                  {T.all}
+                  {t("all")}
                   <span>{total}</span>
                 </button>
                 {lib.categories.map((c) => (
@@ -173,7 +151,7 @@ export default function SkillLibraryView({ locale = "zh" }: { locale?: "zh" | "e
               </div>
             </div>
           </section>
-          <aside className="cat-live-toc" aria-label={T.liveToc}>
+          <aside className="cat-live-toc" aria-label={t("liveToc")}>
             <nav className="cat-live-toc-nav">
               {visible.map((c) => (
                 <button
@@ -206,11 +184,11 @@ export default function SkillLibraryView({ locale = "zh" }: { locale?: "zh" | "e
                 <h2 className="cat-title">
                   {c.label}
                   <span>
-                    {c.skills.length} {T.count}
+                    {c.skills.length} {t("count")}
                   </span>
                 </h2>
                 {c.skills.length === 0 ? (
-                  <p className="skill-lib-empty">{T.empty}</p>
+                  <p className="skill-lib-empty">{t("empty")}</p>
                 ) : (
                   <div className="grid">
                     {c.skills.map((s) => (
@@ -244,7 +222,7 @@ export default function SkillLibraryView({ locale = "zh" }: { locale?: "zh" | "e
                               <RepoStars repo={s.repo} locale={locale} />
                               {s.installs ? (
                                 <span className="skill-card-installs">
-                                  {s.installs} {T.installs}
+                                  {s.installs} {t("installs")}
                                 </span>
                               ) : null}
                             </div>

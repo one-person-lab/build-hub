@@ -1,0 +1,112 @@
+{
+  "related": {
+    "title": "相似推荐",
+    "skill": "技能",
+    "product": "产品"
+  },
+  "legal": {
+    "updated": "最近更新：",
+    "related": "相关页面"
+  },
+  "promptLibrary": {
+    "all": "全部",
+    "count": "条",
+    "copy": "复制",
+    "copied": "已复制",
+    "copyFail": "复制失败",
+    "empty": "这个分类还在收集，先看看其他方向。",
+    "liveToc": "实时目录",
+    "filterCatalog": "筛选分类"
+  },
+  "skillLibrary": {
+    "all": "全部",
+    "count": "个",
+    "repo": "仓库",
+    "official": "官网",
+    "empty": "这个分类还在收集，先看看其他方向。",
+    "installs": "安装",
+    "liveToc": "实时目录",
+    "filterCatalog": "筛选分类"
+  },
+  "productLibrary": {
+    "all": "全部",
+    "count": "个",
+    "empty": "这个分类还在收集，先看看其他方向。",
+    "web": "网站",
+    "app": "App",
+    "both": "网站 + App",
+    "lib": "代码库",
+    "liveToc": "实时目录",
+    "filterCatalog": "筛选分类"
+  },
+  "assetDetail": {
+    "back": "返回设计分区",
+    "catLogo": "Logo 风格",
+    "catIcon": "App 图标风格",
+    "cases": "市场验证案例",
+    "casesHint": "以下品牌 logo 仅作风格参考，版权归各品牌所有，来源见各图链接。",
+    "casesHintIcon": "以下图标均为 App Store 在架应用官方图标，仅作风格参考，版权归各应用所有，来源见各图链接。",
+    "why": "为什么它商业化有效",
+    "fits": "适合什么样的品牌",
+    "fitsIcon": "适合什么样的 App",
+    "prompt": "可直接使用的提示词",
+    "copy": "复制提示词",
+    "copied": "已复制",
+    "copyFail": "复制失败",
+    "related": "其他风格",
+    "source": "来源"
+  },
+  "productDetail": {
+    "back": "返回产品图鉴",
+    "type": "类型",
+    "platform": "平台",
+    "pricing": "收费",
+    "category": "分类",
+    "overview": "详细介绍",
+    "highlights": "值得关注的地方",
+    "bestFor": "适合谁",
+    "visit": "访问官网",
+    "categories": "相关分类",
+    "web": "网站",
+    "app": "App",
+    "both": "网站 + App",
+    "lib": "代码库",
+    "license": "开源协议",
+    "source": "查看源码"
+  },
+  "promptDetail": {
+    "back": "返回提示词库",
+    "copy": "复制提示词",
+    "copied": "已复制",
+    "copyFail": "复制失败",
+    "promptTitle": "提示词全文",
+    "whyTitle": "为什么这么写",
+    "exampleTitle": "用起来的样子",
+    "pitfallTitle": "常见坑",
+    "bestFor": "什么时候用",
+    "models": "适用模型",
+    "categories": "相关分类",
+    "varHint": "把 {{}} 里的部分换成你自己的内容",
+    "addFavorite": "收藏提示词"
+  },
+  "skillDetail": {
+    "back": "返回技能库",
+    "platform": "平台",
+    "pricing": "收费",
+    "category": "分类",
+    "author": "作者",
+    "install": "安装",
+    "copy": "复制",
+    "copied": "已复制",
+    "copyFail": "复制失败",
+    "overview": "详细介绍",
+    "features": "核心特性",
+    "useCases": "适用场景",
+    "bestFor": "适合谁",
+    "official": "访问官网",
+    "repo": "GitHub 仓库",
+    "stars": "GitHub 星标",
+    "categories": "相关分类",
+    "addFavorite": "收藏技能"
+  }
+}
