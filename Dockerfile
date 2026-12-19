@@ -62,6 +62,10 @@ ENV NODE_ENV=production
 ARG SITE_URL
 ENV NEXT_PUBLIC_SITE_URL=$SITE_URL
 
+# 内存吃紧的构建机可通过 compose build args 注入，如 NODE_OPTIONS=--max-old-space-size=1536
+ARG NODE_OPTIONS
+ENV NODE_OPTIONS=$NODE_OPTIONS
+
 # Next.js collects completely anonymous telemetry data about general usage.
 # Learn more here: https://nextjs.org/telemetry
 # Uncomment the following line in case you want to disable telemetry during the build.
