@@ -6,9 +6,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  Code2,
   Plus,
-  Terminal,
 } from "lucide-react";
 import CardDemoThumb from "./CardDemoThumb";
 import DotField from "./DotField";
@@ -119,31 +117,6 @@ function buildCopy(locale: Locale, counts: ReturnType<typeof getHomeData>["count
     showcaseOpen: zh ? "打开这个示例" : "Open this sample",
     showcaseZone: zh ? "看整个分区" : "View the zone",
     showcaseCaption: (name: string) => (zh ? `${name} · 实时示例` : `${name} · live sample`),
-    agentTitle: zh ? "免费术语 Skill，安装到你的 Agent。" : "A free terminology skill for your agent.",
-    agentSub: zh
-      ? "把需求描述发给 Agent，它会建议更准确的术语并附上对应词条。"
-      : "Give your agent a rough brief and it suggests precise terms with links to the glossary.",
-    agentCta: zh ? "查看安装说明" : "See how to install",
-    agentCards: [
-      {
-        title: zh ? "术语补全" : "Term completion",
-        desc: zh
-          ? "把口语需求改写成带准确术语的说明，不替你选技术栈。"
-          : "Rewrites casual requests into precise language without picking your stack.",
-      },
-      {
-        title: zh ? "一条指令安装" : "One prompt to install",
-        desc: zh
-          ? "复制安装指令发给 Claude Code 或 Cursor 即可。"
-          : "Paste the install prompt into Claude Code or Cursor.",
-      },
-      {
-        title: zh ? "普通 Markdown 文件" : "Plain Markdown",
-        desc: zh
-          ? "仓库里的可读文件，可检查、可修改。"
-          : "Readable files in the repo — inspect and edit freely.",
-      },
-    ],
     pricingTitleA: zh ? "定价" : "Pricing",
     pricingGrad: "",
     pricingTitleB: "",
@@ -159,13 +132,11 @@ function buildCopy(locale: Locale, counts: ReturnType<typeof getHomeData>["count
           ? [
               "概念、提示词、路径全文可读",
               "无需登录即可浏览",
-              "可安装免费术语 Skill",
               "收藏 20 条 · 提示词复制 10 次",
             ]
           : [
               "Full text for concepts, prompts, and paths",
               "No account needed to browse",
-              "Free terminology skill to install",
               "20 favorites · 10 prompt copies",
             ],
         cta: zh ? "开始阅读" : "Start reading",
@@ -199,8 +170,8 @@ function buildCopy(locale: Locale, counts: ReturnType<typeof getHomeData>["count
       },
     ] satisfies Plan[],
     pricingNote: zh
-      ? "微信支付成功后即时开通，到期不自动扣费。免费术语 Skill 可在 /buildhub-skill 安装。"
-      : "WeChat Pay activates instantly; no auto-renew. The free terminology skill installs from /buildhub-skill.",
+      ? "微信支付成功后即时开通，到期不自动扣费。"
+      : "WeChat Pay activates instantly; no auto-renew.",
     pricingFeatured: zh ? "推荐" : "Recommended",
     faqTitle: zh ? "常见问题" : "FAQ",
     faqSub: zh ? "还有问题，直接发邮件。" : "Still stuck? Email us.",
@@ -227,16 +198,12 @@ function buildCopy(locale: Locale, counts: ReturnType<typeof getHomeData>["count
             a: "不用。站内阅读免费、无需登录。PRO 解锁无限复制与无限收藏，并支持跨设备同步。",
           },
           {
-            q: "免费 Skill 和 PRO 有什么区别？",
-            a: "免费 Skill（/buildhub-skill）仅用于术语补全，谁都能装。PRO 是站内会员：无限复制提示词、无限收藏与跨设备同步。",
-          },
-          {
             q: "内容会更新吗？",
             a: "会。更新会记录在更新日志中，站内内容持续保持最新。",
           },
           {
             q: "英文内容一样多吗？",
-            a: `英文站目前有 ${counts.dictEn} 个词条；中文站有 ${counts.dictZh} 个，覆盖更深。`,
+            a: "英文站词条比中文站少，中文站覆盖更深。",
           },
           {
             q: "可以把内容用在自己的项目里吗？",
@@ -265,16 +232,12 @@ function buildCopy(locale: Locale, counts: ReturnType<typeof getHomeData>["count
             a: "No. Reading is free without an account. PRO unlocks unlimited prompt copies and favorites with cross-device sync.",
           },
           {
-            q: "Free skill vs PRO?",
-            a: "The free skill (/buildhub-skill) only helps with terminology and anyone can install it. PRO is the site membership: unlimited prompt copies, favorites and sync.",
-          },
-          {
             q: "Does the content get updated?",
             a: "Yes. Changes land in the changelog and the site content stays current.",
           },
           {
             q: "Is the English site as complete?",
-            a: `English has ${counts.dictEn} entries; Chinese has ${counts.dictZh} and goes deeper.`,
+            a: "The English site has fewer entries; Chinese goes deeper.",
           },
           {
             q: "Can I use the content in my projects?",
@@ -400,12 +363,6 @@ export default function HomeView({ locale = "zh" }: { locale?: Locale }) {
       /* storage may be unavailable */
     }
   };
-
-  const agentIcons = [
-    <Terminal key="a1" size={20} strokeWidth={1.6} />,
-    <Check key="a2" size={20} strokeWidth={1.6} />,
-    <Code2 key="a3" size={20} strokeWidth={1.6} />,
-  ];
 
   return (
     <div ref={rootRef} className={`rb-home${isLight ? " is-light" : ""}`}>
@@ -615,32 +572,6 @@ export default function HomeView({ locale = "zh" }: { locale?: Locale }) {
                   </span>
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* AGENT KIT */}
-        <section className="rb-section">
-          <div className="rb-container">
-            <div className="rb-section-head rb-reveal">
-              <div>
-                <h2>{C.agentTitle}</h2>
-                <p>{C.agentSub}</p>
-              </div>
-              <Link className="rb-btn rb-btn-ghost rb-btn-sm" href={`${base}/buildhub-skill`}>
-                {C.agentCta}
-                <ArrowRight size={14} strokeWidth={1.9} aria-hidden />
-              </Link>
-            </div>
-
-            <div className="rb-agent rb-reveal">
-              {C.agentCards.map((card, i) => (
-                <div className="rb-agent-card" key={card.title}>
-                  <span className="rb-agent-icon">{agentIcons[i]}</span>
-                  <h4>{card.title}</h4>
-                  <p>{card.desc}</p>
-                </div>
-              ))}
             </div>
           </div>
         </section>

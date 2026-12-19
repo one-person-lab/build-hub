@@ -76,11 +76,11 @@
           "category": "ai",
           "type": "web",
           "tagline": "A glossary, UI references, and project paths for building with AI",
-          "overview": "Look up software terms or follow a project path from planning and design to deployment. BuildHub also offers prompts, interactive examples, and an installable terminology skill.",
+          "overview": "Look up software terms or follow a project path from planning and design to deployment. BuildHub also offers prompts and interactive examples.",
           "highlights": [
             "Definitions and examples for common software concepts",
             "A website path from requirements to deployment",
-            "An installable terminology skill and project exports"
+            "Project material exports"
           ],
           "bestFor": "People building their first site with AI or looking up terms and examples while working.",
           "pricing": "Free to read. Offline packs and advanced exports require PRO.",

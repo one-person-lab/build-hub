@@ -65,7 +65,6 @@ const COPY = {
           { label: "动效", href: "/distill" },
           { label: "架构与案例", href: "/architecture" },
           { label: "更新日志", href: "/changelog" },
-          { label: "BuildHub Skill", href: "/buildhub-skill" },
         ],
       },
       {
@@ -110,7 +109,6 @@ const COPY = {
           { label: "Prompts", href: "/en/prompts" },
           { label: "Motion", href: "/en/distill" },
           { label: "Practice", href: "/en/practice" },
-          { label: "BuildHub Skill", href: "/en/buildhub-skill" },
         ],
       },
       {

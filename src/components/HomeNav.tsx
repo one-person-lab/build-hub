@@ -55,7 +55,6 @@ function getNav(locale: Locale, counts?: Counts): NavItem[] {
         {
           label: "AI 工具",
           items: [
-            { label: "BuildHub Skill", href: "/buildhub-skill", note: "装进 AI 工具" },
             { label: "练习", href: "/practice", note: "动手做" },
           ],
         },
@@ -80,7 +79,6 @@ function getNav(locale: Locale, counts?: Counts): NavItem[] {
         {
           label: "Agent",
           items: [
-            { label: "BuildHub Skill", href: "/en/buildhub-skill", note: "For your agent" },
             { label: "Practice", href: "/en/practice", note: "Hands-on" },
           ],
         },

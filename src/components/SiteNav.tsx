@@ -56,7 +56,6 @@ const UI = {
     community: "交流群",
     changelog: "更新日志",
     practice: "练习",
-    skill: "BuildHub Skill",
     personalSite: "个人网站",
     favorites: "收藏",
     account: "账号",
@@ -77,7 +76,6 @@ const UI = {
     community: "Community",
     changelog: "Changelog",
     practice: "Practice",
-    skill: "BuildHub Skill",
     personalSite: "Website",
     favorites: "Favorites",
     account: "Account",
@@ -230,8 +228,6 @@ export default function SiteNav() {
     href === "/" || href === "/en"
       ? pathname === href
       : pathname === href || pathname.startsWith(href + "/");
-
-  const skillHref = locale === "en" ? "/en/buildhub-skill" : "/buildhub-skill";
 
   if (pathname.startsWith("/proto")) return null;
   if (pathname === "/" || pathname === "/en") return null;
@@ -407,7 +403,6 @@ export default function SiteNav() {
                       </a>
                     ))}
                   <a href={`${base}/practice`} role="menuitem">{U.practice}</a>
-                  <a href={skillHref} role="menuitem">{U.skill}</a>
                   <a href="https://lab.smzsapp.com/" target="_blank" rel="noreferrer" className="rd-menu-site">
                     <span className="rd-menu-site-mark" aria-hidden>✦</span>
                     {U.personalSite}

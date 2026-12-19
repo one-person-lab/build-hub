@@ -6,8 +6,6 @@ import zhPrompts from "@/data/prompts.json";
 import enPrompts from "@/data/en-prompts.json";
 import zhSkills from "@/data/skills.json";
 import enSkills from "@/data/en-skills.json";
-import zhTerms from "@/data/terms.json";
-import enTerms from "@/data/en-terms.json";
 import pathsData from "@/data/paths.json";
 
 type Locale = "zh" | "en";
@@ -135,8 +133,6 @@ function buildLocale(locale: Locale) {
     products: products.categories.reduce((n, c) => n + c.products.length, 0),
     paths: pathsData.paths.length,
     motion: catalogs.find((c) => c.key === "motion")?.groups.flatMap((g) => g.terms).length ?? 0,
-    dictZh: zhTerms.length,
-    dictEn: enTerms.length,
   };
 
   const toCard = (t: RawTerm, zone: string) => ({
