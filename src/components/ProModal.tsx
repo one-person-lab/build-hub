@@ -32,7 +32,7 @@ const UI = {
     benefits: [
       "提示词无限次复制，收藏无上限",
       "收藏跨设备同步，合集笔记随手记",
-      "手册复刻与进度保存",
+      "手册复刻不限量，进度自动保存",
       "有效期内权益持续可用",
     ],
     yearlyWas: "¥99.9",
@@ -100,7 +100,7 @@ const UI = {
     benefits: [
       "Unlimited prompt copies and favorites",
       "Cross-device sync with collections and notes",
-      "Playbook forks with saved progress",
+      "Unlimited playbook forks with saved progress",
       "Benefits stay active for the whole period",
     ],
     yearlyWas: "¥99.9",

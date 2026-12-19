@@ -24,6 +24,7 @@ type Plan = {
   name: string;
   tagline: string;
   price: string;
+  priceWas?: string;
   priceUnit?: string;
   priceNote?: string;
   features: string[];
@@ -148,6 +149,7 @@ function buildCopy(locale: Locale, counts: ReturnType<typeof getHomeData>["count
           ? "无限复制与收藏，约 ¥5.8 / 月。"
           : "Unlimited copies and favorites — about ¥5.8 / month.",
         price: `¥${YEARLY.money}`,
+        priceWas: "¥99.9",
         priceUnit: zh ? "/ 年" : "/ year",
         priceNote: zh
           ? `月付 ¥${MONTHLY.money} · 终身 ¥${LIFETIME.money}`
@@ -156,12 +158,12 @@ function buildCopy(locale: Locale, counts: ReturnType<typeof getHomeData>["count
           ? [
               "提示词无限次复制",
               "无限收藏与跨设备同步",
-              "合集笔记与手册进度",
+              "合集笔记与手册复刻不限量",
             ]
           : [
               "Unlimited prompt copies",
               "Unlimited favorites and sync",
-              "Collections, notes and playbook progress",
+              "Collections, notes and unlimited playbook forks",
             ],
         cta: zh ? "开通 PRO" : "Get PRO",
         href: `${base}/pro`,
@@ -600,6 +602,7 @@ export default function HomeView({ locale = "zh" }: { locale?: Locale }) {
                   </div>
                   <p className="rb-plan-tagline">{plan.tagline}</p>
                   <div className="rb-plan-price">
+                    {plan.priceWas ? <s className="rb-plan-was">{plan.priceWas}</s> : null}
                     <b>{plan.price}</b>
                     {plan.priceUnit ? (
                       <span className="rb-plan-price-unit">{plan.priceUnit}</span>

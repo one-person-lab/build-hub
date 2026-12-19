@@ -1446,6 +1446,13 @@ button.rb-btn {
   margin: 26px 0 26px;
 }
 
+.rb-plan-was {
+  font-size: 22px;
+  font-weight: 450;
+  letter-spacing: -0.02em;
+  color: var(--rb-muted);
+}
+
 .rb-plan-price b {
   font-size: 48px;
   font-weight: 500;

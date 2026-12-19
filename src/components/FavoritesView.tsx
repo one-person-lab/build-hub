@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useFlatTerms } from "@/components/CommandPalette";
 import { requireLogin } from "@/lib/auth-modal";
 import { openProModal } from "@/lib/pro-modal";
@@ -132,16 +132,36 @@ const UI = {
   },
 };
 
-function priceLabel(plans: PlanCard[], locale: "zh" | "en"): string {
+function PriceLabel({ plans, locale }: { plans: PlanCard[]; locale: "zh" | "en" }) {
   const fmt = (n: number) => (Number.isInteger(n) ? `${n}` : n.toFixed(1));
   const m = plans.find((p) => p.key === "monthly");
   const y = plans.find((p) => p.key === "yearly");
   const l = plans.find((p) => p.key === "lifetime");
-  const parts: string[] = [];
+  const parts: ReactNode[] = [];
   if (m) parts.push(locale === "en" ? `${fmt(+m.money)}/mo` : `月付 ¥${fmt(+m.money)}`);
-  if (y) parts.push(locale === "en" ? `${fmt(+y.money)}/yr` : `年付 ¥${fmt(+y.money)}`);
+  if (y)
+    parts.push(
+      locale === "en" ? (
+        <>
+          <s className="fav-plan-was">¥99.9</s> {fmt(+y.money)}/yr
+        </>
+      ) : (
+        <>
+          年付 <s className="fav-plan-was">¥99.9</s> ¥{fmt(+y.money)}
+        </>
+      )
+    );
   if (l) parts.push(locale === "en" ? `${fmt(+l.money)} once` : `终身 ¥${fmt(+l.money)}`);
-  return parts.join(" / ");
+  return (
+    <>
+      {parts.map((p, i) => (
+        <span key={i}>
+          {i > 0 ? " / " : null}
+          {p}
+        </span>
+      ))}
+    </>
+  );
 }
 
 /** slug → 条目；收藏列表和账号页预览共用同一份解析，两边显示的名字才不会分叉 */
@@ -460,7 +480,7 @@ export default function FavoritesView({
                   {U.goPro}
                 </button>
               </h3>
-              <p className="fav-plan-price">{priceLabel(plans, locale)}</p>
+              <p className="fav-plan-price"><PriceLabel plans={plans} locale={locale} /></p>
               <ul>
                 <li>✓ {U.proUnlimited}</li>
                 <li>✓ {U.proSync}</li>

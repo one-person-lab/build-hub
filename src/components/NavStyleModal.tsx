@@ -402,6 +402,7 @@ export default function NavStyleModal({
                 {PLANS.map((p) => (
                   <div key={p.key} className={`nsm-plan${p.key === "lifetime" ? " is-hot" : ""}`}>
                     <span className="nsm-plan-name">{p.name.replace(/^BuildHub PRO\s*/, "")}</span>
+                    {p.key === "yearly" ? <s className="nsm-plan-was">¥99.9</s> : null}
                     <b>¥{p.money}</b>
                     <span className="nsm-plan-unit">{T.planUnit[p.key]}</span>
                   </div>
